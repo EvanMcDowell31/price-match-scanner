@@ -148,6 +148,59 @@ pub fn no_home_path(files: &[File], home: Option<&str>) -> Result<()> {
     )
 }
 
+/// Fails if a wasm file still has a `name` section. Bindgen's
+/// `remove_name_section(true)` drops it; when it ships, it adds hundreds of KB
+/// of function names, which the loose gzip budgets would not notice.
+pub fn no_name_section(files: &[File]) -> Result<()> {
+    let mut problems = Vec::new();
+    for file in files.iter().filter(|file| file.name.ends_with(".wasm")) {
+        match custom_sections(&file.bytes) {
+            Ok(names) if names.iter().any(|name| name == "name") => {
+                problems.push(format!("{} still has its name section", file.name));
+            }
+            Ok(_) => {}
+            Err(err) => problems.push(format!("{}: {err}", file.name)),
+        }
+    }
+    report(problems)
+}
+
+/// The names of a wasm module's custom sections, in order.
+fn custom_sections(wasm: &[u8]) -> Result<Vec<String>> {
+    let mut rest = wasm
+        .strip_prefix(b"\0asm\x01\0\0\0")
+        .ok_or("not a version 1 wasm module")?;
+    let mut names = Vec::new();
+    while let Some((&id, after)) = rest.split_first() {
+        let (size, after) = leb128_u32(after)?;
+        let (section, after) = after
+            .split_at_checked(size)
+            .ok_or("a section runs past the end of the module")?;
+        if id == 0 {
+            let (length, name) = leb128_u32(section)?;
+            let name = name
+                .get(..length)
+                .ok_or("a custom section's name runs past the section")?;
+            names.push(String::from_utf8_lossy(name).into_owned());
+        }
+        rest = after;
+    }
+    Ok(names)
+}
+
+/// Reads an unsigned LEB128 number of up to 32 bits, and returns it with the
+/// bytes after it.
+fn leb128_u32(bytes: &[u8]) -> Result<(usize, &[u8])> {
+    let mut value = 0;
+    for (i, &byte) in bytes.iter().take(5).enumerate() {
+        value |= usize::from(byte & 0x7f) << (7 * i);
+        if byte & 0x80 == 0 {
+            return Ok((value, &bytes[i + 1..]));
+        }
+    }
+    Err("a malformed or truncated LEB128 number".to_owned())
+}
+
 fn report(problems: Vec<String>) -> Result<()> {
     if problems.is_empty() {
         Ok(())
@@ -316,6 +369,73 @@ mod tests {
         assert!(no_home_path(&files, Some("/home/other")).is_ok());
         assert!(no_home_path(&files, None).is_ok());
         assert!(no_home_path(&files, Some("")).is_ok());
+    }
+
+    fn leb128(mut n: usize, out: &mut Vec<u8>) {
+        loop {
+            let byte = u8::try_from(n & 0x7f).unwrap();
+            n >>= 7;
+            if n == 0 {
+                out.push(byte);
+                return;
+            }
+            out.push(byte | 0x80);
+        }
+    }
+
+    /// A wasm module: a type section with no types, then these custom sections.
+    fn module(custom: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut wasm = b"\0asm\x01\0\0\0\x01\x01\0".to_vec();
+        for (name, payload) in custom {
+            let mut section = Vec::new();
+            leb128(name.len(), &mut section);
+            section.extend(name.as_bytes());
+            section.extend(*payload);
+            wasm.push(0);
+            leb128(section.len(), &mut wasm);
+            wasm.extend(section);
+        }
+        wasm
+    }
+
+    #[test]
+    fn a_wasm_name_section_is_rejected() {
+        let names = vec![7; 300];
+        let named = module(&[("name", &names), ("target_features", b"\x01+\x02mv")]);
+        assert_eq!(
+            custom_sections(&named).unwrap(),
+            ["name", "target_features"]
+        );
+        let files = [
+            File::new("pms_web_bg.0.wasm", module(&[("producers", b"")]), true),
+            File::new("pms_decoder_bg.0.wasm", named, true),
+            file("name.js", "\0asm name"),
+        ];
+        let err = no_name_section(&files).unwrap_err();
+        assert!(
+            err.contains("pms_decoder_bg.0.wasm still has its name section"),
+            "{err}"
+        );
+        assert!(
+            !err.contains("pms_web") && !err.contains("name.js"),
+            "{err}"
+        );
+        assert!(no_name_section(&files[..1]).is_ok());
+    }
+
+    #[test]
+    fn a_malformed_wasm_fails_the_name_check() {
+        let mut truncated = module(&[("name", b"abc")]);
+        truncated.pop();
+        for bad in [
+            truncated,
+            b"\0asm\x02\0\0\0".to_vec(),
+            b"\0asm\x01\0\0\0\0\xff\xff\xff\xff\xff".to_vec(),
+            b"\0asm\x01\0\0\0\0\x02\x05ab".to_vec(),
+        ] {
+            let err = no_name_section(&[File::new("a.wasm", bad, true)]).unwrap_err();
+            assert!(err.contains("a.wasm: "), "{err}");
+        }
     }
 
     #[test]

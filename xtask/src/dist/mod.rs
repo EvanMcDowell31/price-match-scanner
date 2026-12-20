@@ -6,8 +6,9 @@
 //! 3. Runs wasm-bindgen, linked as a library, on each (`--target web`, no
 //!    TypeScript).
 //! 4. Names each asset by its content hash and renders the `web/` templates.
-//! 5. Checks the site (relative URLs only, no inline scripts or styles),
-//!    writes it, prints raw and gzip sizes and fails over the wasm budgets.
+//! 5. Checks the site (relative URLs only, no inline scripts or styles, no
+//!    home folder path, no wasm `name` section), writes it, prints raw and
+//!    gzip sizes and fails over the wasm budgets.
 
 mod check;
 mod lock;
@@ -110,6 +111,7 @@ fn dist(options: &Options) -> Result<()> {
     check::relative_urls(&site.files)?;
     check::no_inline_code(&site.files)?;
     check::no_home_path(&site.files, home.as_deref())?;
+    check::no_name_section(&site.files)?;
     write_site(&options.out, &site.files)?;
 
     let sizes = check::sizes(&site.files);
