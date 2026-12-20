@@ -70,6 +70,7 @@ pub fn corrected_hash(hash: &str, route: &Route) -> Option<String> {
 #[component]
 pub fn App(state: AppState) -> impl IntoView {
     provide_context(state);
+    crate::store::provide_store();
     #[cfg(target_arch = "wasm32")]
     browser::start(state);
     leptos::task::spawn_local(async move {

@@ -120,36 +120,33 @@ pub fn use_app_state() -> AppState {
 #[error("{0}")]
 pub struct SettingsError(pub String);
 
-// Until T31: the session's settings, in memory.
-thread_local! {
-    static SAVED: std::cell::RefCell<Option<Settings>> = const { std::cell::RefCell::new(None) };
-}
-
 /// Reads the saved settings, or the defaults when none are saved. The app
 /// calls it once at start-up.
 ///
-/// For now settings live in memory for the session. T31 reads them from
-/// IndexedDB here (the `settings` store), keeping this signature.
+/// Settings live in IndexedDB's `settings` store ([`crate::store`]);
+/// natively, in memory.
 ///
 /// # Errors
 /// [`SettingsError`] when the saved settings can't be read; the app then
 /// keeps the defaults and shows the error as a notice.
 pub async fn load_settings() -> Result<Settings, SettingsError> {
-    Ok(SAVED
-        .with(|saved| saved.borrow().clone())
-        .unwrap_or_default())
+    let store = crate::store::app_store();
+    store
+        .settings()
+        .await
+        .map_err(|err| SettingsError(err.to_string()))
 }
 
 /// Saves `settings`, which [`load_settings`] then returns.
 ///
-/// For now settings live in memory for the session. T31 writes them to
-/// IndexedDB here, keeping this signature.
-///
 /// # Errors
 /// [`SettingsError`] when they can't be saved; callers show it as a notice.
 pub async fn save_settings(settings: &Settings) -> Result<(), SettingsError> {
-    SAVED.with(|saved| *saved.borrow_mut() = Some(settings.clone()));
-    Ok(())
+    let store = crate::store::app_store();
+    store
+        .put(settings)
+        .await
+        .map_err(|err| SettingsError(err.to_string()))
 }
 
 #[cfg(test)]
