@@ -1,0 +1,3 @@
+# stub: typed rules pending
+id = "kohls"
+scope = { rule = "any_with_stores", entries = ["Direct competitors: non-wholesale retailers with physical stores and an online presence (none named)"], pins = ["non-wholesale retailers with physical stores and an online presence"] }

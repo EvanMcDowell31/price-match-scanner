@@ -7,4 +7,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 #[cfg(feature = "import")]
+mod overlays;
+#[cfg(feature = "import")]
 mod registry;

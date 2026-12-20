@@ -1,0 +1,3 @@
+# stub: typed rules pending
+id = "micro-center"
+scope = { rule = "any", entries = ["Most major retailers and manufacturer websites (none named)"], pins = ["We are able to price match most major retailers and manufacturer websites."] }

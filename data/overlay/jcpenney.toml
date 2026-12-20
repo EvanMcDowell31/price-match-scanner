@@ -1,0 +1,3 @@
+# stub: typed rules pending
+id = "jcpenney"
+scope = { rule = "any", entries = ["Any retailer (advertised in-store and online prices)"], pins = ["any retailer’s in-store and online prices"] }

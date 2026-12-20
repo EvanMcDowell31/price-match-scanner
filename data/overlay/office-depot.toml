@@ -1,0 +1,3 @@
+# stub: typed rules pending
+id = "office-depot"
+scope = { rule = "unnamed", entries = ["Competitors (not named on the policy page)"], pins = ["not named on the policy page"] }

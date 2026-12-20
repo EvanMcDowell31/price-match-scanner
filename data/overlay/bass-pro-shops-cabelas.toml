@@ -1,0 +1,4 @@
+# stub: typed rules pending
+id = "bass-pro-shops-cabelas"
+scope = { rule = "manufacturer_direct", entries = ["Manufacturer selling direct to consumers online"], pins = ["Manufacturer selling direct to consumers online"] }
+status = { rule = "unconfirmed", pins = ["Possibly stale"] }

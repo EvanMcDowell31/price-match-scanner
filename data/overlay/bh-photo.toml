@@ -1,0 +1,3 @@
+# stub: typed rules pending
+id = "bh-photo"
+scope = { rule = "case_by_case", entries = ["Any competitor (case by case; none named)"], pins = ["case by case", "at B&H's discretion"] }

@@ -1,0 +1,60 @@
+# The worked example of docs/PLAN.md 3.2, in full. Every pin occurs in
+# today's research row.
+id = "best-buy"
+scope = "named"
+identity = { rule = "model_required", pins = ["identical: brand, model number, color; new"] }
+shipping = { rule = "excluded", pins = ["shipping and delivery charges"] }
+window = { starts_from = "receipt", pins = ["counted from the day you receive the product"] }
+exclude_deals = { kinds = ["clearance", "open_box", "refurbished", "coupon", "bundle"], pins = ["clearance, open-box, refurbished", "coupon offers", "bundles"] }
+
+# Matching BestBuy.com in store: Best Buy's own stock, never Marketplace.
+[own_site]
+seller = "first_party_only"
+stock = "required"
+pins = ["Marketplace products on BestBuy.com", "immediately available new products sold from Best Buy"]
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+screenshot = "unstated"
+pins = ["show the competitor's ad or website"]
+
+[[member_tiers]]
+name = "My Best Buy Plus or Total"
+own_window_days = 60
+pins = ["60 days for My Best Buy Plus and Total members"]
+
+[[blackouts]]
+kind = "thanksgiving_thu_before_to_mon_after"
+pins = ["from the Thursday before Thanksgiving through the Monday after"]
+
+# Every Qualified Competitor: no Marketplace sellers, in stock, no member prices.
+[[competitor]]
+match = "*"
+seller = "no_marketplace"
+stock = "required"
+membership_price = "excluded"
+pins = ["Marketplace products on BestBuy.com or competitor sites", "immediately available for shipping or Store Pickup from the Qualified Competitor", "membership and loyalty pricing"]
+
+[[competitor]]
+match = "amazon.com"
+seller = "first_party_only"
+stock = "required"
+pins = ["sold by Amazon, not a Marketplace seller", "immediately available"]
+
+[[competitor]]
+match = ["abt.com", "bhphotovideo.com", "target.com", "walmart.com"]
+seller = "first_party_only"
+pins = ["sold by Abt, not a Marketplace seller", "sold by B&H, not a Marketplace seller", "sold by Target, not a Marketplace seller", "sold by Walmart, not a Marketplace seller"]
+
+[[competitor]]
+match = "costco.com"
+seller = "no_marketplace"
+stock = "required"
+membership_price = "live_in_store_only"
+pins = ["not Marketplace sellers", "in store only and as a live offer, not a screenshot", "immediately available for shipping or Store Pickup"]
+
+[[competitor]]
+match = ["bjs.com", "samsclub.com"]
+membership_price = "live_in_store_only"
+pins = ["in store only and as a live offer, not a screenshot"]

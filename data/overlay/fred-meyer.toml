@@ -1,0 +1,3 @@
+# stub: typed rules pending
+id = "fred-meyer"
+status = { rule = "unconfirmed", pins = ["status in December 2026 is unconfirmed"] }

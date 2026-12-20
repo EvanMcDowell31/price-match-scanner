@@ -1,0 +1,3 @@
+# stub: typed rules pending
+id = "dicks-sporting-goods"
+scope = { rule = "manufacturer_direct", entries = ["Brands on DICK'S Shop All Brands page"], pins = ["brand direct to consumer"] }
