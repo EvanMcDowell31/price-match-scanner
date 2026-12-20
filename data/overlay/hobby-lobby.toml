@@ -1,2 +1,3 @@
-# No typed rules: the row says there is no price match guarantee (the typed fields already say so).
+# No typed rules. The "no price match guarantee" quote is from the website's
+# terms (online false, inStore null); nothing here makes it an in-store answer.
 id = "hobby-lobby"

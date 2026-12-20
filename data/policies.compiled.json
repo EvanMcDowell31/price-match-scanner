@@ -516,7 +516,7 @@
           "membership_price": "unstated",
           "names": [],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": "unnamed"
         }
@@ -2383,7 +2383,7 @@
       "quote_source": null,
       "requirements": [],
       "shipping": "unstated",
-      "status": "confirmed"
+      "status": "unconfirmed"
     },
     {
       "beat_bp": 0,

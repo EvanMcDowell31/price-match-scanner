@@ -3,3 +3,10 @@ scope = { rule = "unnamed", pins = ["Direct competitors are not named"] }
 exclude_deals = { kinds = ["clearance", "limited_time_event", "used", "refurbished", "open_box", "rebate", "member_price"], pins = ["clearance, flash sales, catalog, discontinued, damaged, used, refurbished, open-package or liquidation items", "mail-in offers and instant rebates", "paid membership club or loyalty prices"] }
 exclude_retailers = { retailers = ["ebay.com", "amazon.com"], pins = ["internet auction sites (e.g., eBay)", "(e.g., Rock Auto, Amazon, Walmart Marketplace)"] }
 local_ads = { channels = ["in_store"], pins = ["In store, through an Advance Auto Parts team member"] }
+
+# Third-party sellers on Amazon and Walmart Marketplace are refused by name:
+# no marketplace seller qualifies at the unnamed direct competitors.
+[[competitor]]
+match = "unnamed"
+seller = "no_marketplace"
+pins = ["third-party resellers on Amazon", "Walmart Marketplace"]

@@ -1,2 +1,4 @@
-# No typed rules: the row has no stores and states no usable policy (the notes record conflicting pages).
+# The row has no stores (inStore false) and leaves matchesCompetitors open: its
+# own pages conflict, so the policy in force is unconfirmed.
 id = "buybuy-baby"
+status = { rule = "unconfirmed", pins = ["Pages conflict", "says it offers a price match guarantee under its price match policy"] }
