@@ -39,28 +39,31 @@ struct Target {
 }
 
 /// Builds both wasm crates in one cargo process and finds their `.wasm` files.
-/// Paths under `home` are rewritten to `~` in the wasm (panic messages name
-/// the source files of dependencies, which live in the cargo home).
-pub fn build(root: &Path, home: Option<&str>) -> Result<Built> {
+/// `features` are pms-web's alone. Paths under `home` are rewritten to `~`
+/// in the wasm (panic messages name the source files of dependencies, which
+/// live in the cargo home).
+pub fn build(root: &Path, home: Option<&str>, features: &[String]) -> Result<Built> {
     let cargo = std::env::var_os("CARGO").unwrap_or_else(|| OsString::from("cargo"));
     let mut command = Command::new(cargo);
     if let Some(home) = home {
         command.arg("--config").arg(remap_home(home));
     }
+    command.current_dir(root).args([
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "-p",
+        "pms-web",
+        "-p",
+        "pms-decoder",
+        "--message-format=json-render-diagnostics",
+    ]);
+    if let Some(list) = web_features(features) {
+        command.arg("--features").arg(list);
+    }
     let output = command
-        .current_dir(root)
-        .args([
-            "build",
-            "--release",
-            "--locked",
-            "--target",
-            "wasm32-unknown-unknown",
-            "-p",
-            "pms-web",
-            "-p",
-            "pms-decoder",
-            "--message-format=json-render-diagnostics",
-        ])
         .stdin(Stdio::null())
         .stderr(Stdio::inherit())
         .output()
@@ -82,6 +85,15 @@ pub fn build(root: &Path, home: Option<&str>) -> Result<Built> {
 fn remap_home(home: &str) -> String {
     let flag = serde_json::Value::String(format!("--remap-path-prefix={home}=~"));
     format!("target.wasm32-unknown-unknown.rustflags=[{flag}]")
+}
+
+/// The `--features` value that turns `features` on in pms-web alone, if any.
+fn web_features(features: &[String]) -> Option<String> {
+    let list: Vec<String> = features
+        .iter()
+        .map(|name| format!("pms-web/{name}"))
+        .collect();
+    (!list.is_empty()).then(|| list.join(","))
 }
 
 /// The `.wasm` file cargo reported for the library target `lib`.
@@ -156,7 +168,16 @@ pub fn bindgen(path: &Path) -> Result<Module> {
 
 #[cfg(test)]
 mod tests {
-    use super::{artifact, remap_home};
+    use super::{artifact, remap_home, web_features};
+
+    #[test]
+    fn features_go_to_pms_web_alone() {
+        assert_eq!(web_features(&[]), None);
+        assert_eq!(
+            web_features(&["test-clock".to_owned(), "x".to_owned()]).as_deref(),
+            Some("pms-web/test-clock,pms-web/x")
+        );
+    }
 
     #[test]
     fn the_home_folder_is_remapped_with_a_toml_string() {

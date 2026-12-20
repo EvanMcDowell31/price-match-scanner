@@ -2,7 +2,8 @@
 //!
 //! 1. Checks that Cargo.lock pins `wasm-bindgen` and `wasm-bindgen-cli-support`
 //!    at one version, before the long build.
-//! 2. Builds `pms-web` and `pms-decoder` for wasm32 in one cargo process.
+//! 2. Builds `pms-web` (with any `--features`) and `pms-decoder` for wasm32
+//!    in one cargo process.
 //! 3. Runs wasm-bindgen, linked as a library, on each (`--target web`, no
 //!    TypeScript).
 //! 4. Names each asset by its content hash and renders the `web/` templates.
@@ -25,15 +26,19 @@ type Result<T> = std::result::Result<T, String>;
 /// Where GitHub Pages serves the project site.
 const DEFAULT_BASE: &str = "/price-match-scanner/";
 
-const USAGE: &str = "usage: cargo xtask dist [--base PATH] [--out DIR]
+const USAGE: &str = "usage: cargo xtask dist [--base PATH] [--out DIR] [--features LIST]
 
-  --base PATH  the path the site is served under, used for the manifest id
-               (default /price-match-scanner/); every URL in the site is relative
-  --out DIR    where to write the site (default: dist/ in the workspace)";
+  --base PATH      the path the site is served under, used for the manifest id
+                   (default /price-match-scanner/); every URL in the site is relative
+  --out DIR        where to write the site (default: dist/ in the workspace)
+  --features LIST  pms-web features for a test build, such as test-clock, separated
+                   by commas or spaces (default: none, as in production)";
 
 struct Options {
     base: String,
     out: PathBuf,
+    /// Features of pms-web alone; pms-decoder builds with its defaults.
+    features: Vec<String>,
 }
 
 /// Runs the command with the arguments after its name.
@@ -62,6 +67,7 @@ pub fn run(args: &[String]) -> ExitCode {
 fn parse_args(args: &[String]) -> Result<Option<Options>> {
     let mut base = DEFAULT_BASE.to_owned();
     let mut out = None;
+    let mut features = Vec::new();
     let mut rest = args.iter();
     while let Some(arg) = rest.next() {
         let (flag, inline) = match arg.split_once('=') {
@@ -70,7 +76,7 @@ fn parse_args(args: &[String]) -> Result<Option<Options>> {
         };
         match flag {
             "-h" | "--help" => return Ok(None),
-            "--base" | "--out" => {
+            "--base" | "--out" | "--features" => {
                 let value = match inline {
                     Some(value) => value,
                     None => rest
@@ -78,10 +84,10 @@ fn parse_args(args: &[String]) -> Result<Option<Options>> {
                         .cloned()
                         .ok_or_else(|| format!("{flag} needs a value"))?,
                 };
-                if flag == "--base" {
-                    base = value;
-                } else {
-                    out = Some(PathBuf::from(value));
+                match flag {
+                    "--base" => base = value,
+                    "--out" => out = Some(PathBuf::from(value)),
+                    _ => features.extend(feature_names(&value)?),
                 }
             }
             other => return Err(format!("unknown argument {other:?}")),
@@ -89,7 +95,33 @@ fn parse_args(args: &[String]) -> Result<Option<Options>> {
     }
     site::check_base(&base)?;
     let out = out.unwrap_or_else(|| workspace_root().join("dist"));
-    Ok(Some(Options { base, out }))
+    Ok(Some(Options {
+        base,
+        out,
+        features,
+    }))
+}
+
+/// The names in a `--features` value, which only names pms-web's own
+/// features: `test-clock`, not `pms-decoder/x` or a cargo flag.
+fn feature_names(value: &str) -> Result<Vec<String>> {
+    let names: Vec<String> = value
+        .split(|c: char| c == ',' || c.is_whitespace())
+        .filter(|name| !name.is_empty())
+        .map(str::to_owned)
+        .collect();
+    for name in &names {
+        let mut chars = name.chars();
+        let first = chars
+            .next()
+            .is_some_and(|c| c.is_ascii_alphanumeric() || c == '_');
+        if !first || !chars.all(|c| c.is_ascii_alphanumeric() || "_-+.".contains(c)) {
+            return Err(format!(
+                "--features takes pms-web's own feature names, such as test-clock, not {name:?}"
+            ));
+        }
+    }
+    Ok(names)
 }
 
 fn workspace_root() -> PathBuf {
@@ -103,7 +135,7 @@ fn dist(options: &Options) -> Result<()> {
     let web = root.join("web");
     let config = site::Config::load(&web.join("config.toml"))?;
     let home = home_dir();
-    let built = wasm::build(&root, home.as_deref())?;
+    let built = wasm::build(&root, home.as_deref(), &options.features)?;
     println!("xtask dist: wasm-bindgen {version} (the library and the crate match in Cargo.lock)");
     let app = wasm::bindgen(&built.app)?;
     let decoder = wasm::bindgen(&built.decoder)?;
@@ -115,8 +147,13 @@ fn dist(options: &Options) -> Result<()> {
     write_site(&options.out, &site.files)?;
 
     let sizes = check::sizes(&site.files);
+    let features = if options.features.is_empty() {
+        String::new()
+    } else {
+        format!(", pms-web features {}", options.features.join(","))
+    };
     println!(
-        "xtask dist: wrote {} (base {}, VERSION {})\n",
+        "xtask dist: wrote {} (base {}, VERSION {}{features})\n",
         options.out.display(),
         options.base,
         site.version
@@ -198,6 +235,34 @@ mod tests {
             .unwrap();
         assert_eq!(options.base, "/");
         assert_eq!(options.out, PathBuf::from("site"));
+    }
+
+    #[test]
+    fn features_name_pms_web_features_only() {
+        assert!(parse_args(&[]).unwrap().unwrap().features.is_empty());
+        let options = parse_args(&args(&[
+            "--features",
+            "test-clock",
+            "--out",
+            "dist-e2e",
+            "--features=a,b c",
+        ]))
+        .unwrap()
+        .unwrap();
+        assert_eq!(options.features, ["test-clock", "a", "b", "c"]);
+        assert_eq!(options.out, PathBuf::from("dist-e2e"));
+        assert!(
+            parse_args(&args(&["--features", ""]))
+                .unwrap()
+                .unwrap()
+                .features
+                .is_empty()
+        );
+        for bad in ["pms-decoder/x", "-x", "--release", "a;b", "é"] {
+            let err = parse_args(&args(&["--features", bad])).err().unwrap();
+            assert!(err.contains("pms-web's own feature names"), "{bad}: {err}");
+        }
+        assert!(parse_args(&args(&["--features"])).is_err());
     }
 
     #[test]
