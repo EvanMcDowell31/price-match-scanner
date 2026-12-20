@@ -403,9 +403,201 @@ textarea {
 /* == end product == */
 
 /* == verdict (T36) == */
+/* The verdict chip: a word and an icon (a circle, a triangle or a square),
+   never colour alone. The accent colours only tint the icon and the bar;
+   the words stay in the page's own text colour (4.5:1 in light and dark). */
+.verdict {
+  --verdict-accent: #1b6e34;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-inline-start: 0.5rem solid var(--verdict-accent);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.verdict-will-match {
+  --verdict-accent: #1b6e34;
+}
+
+.verdict-check-first {
+  --verdict-accent: #8a5a00;
+}
+
+.verdict-wont-match {
+  --verdict-accent: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .verdict-will-match {
+    --verdict-accent: #6fcf8a;
+  }
+
+  .verdict-check-first {
+    --verdict-accent: #f2c14e;
+  }
+
+  .verdict-wont-match {
+    --verdict-accent: #ff8a80;
+  }
+}
+
+.verdict p {
+  margin: 0;
+}
+
+.verdict-word {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.verdict-icon {
+  flex: none;
+  color: var(--verdict-accent);
+}
+
+.verdict-note {
+  color: var(--muted);
+}
+
+.verdict p.verdict-reason {
+  margin-top: 0.5rem;
+}
+
+.verdict-why {
+  margin-top: 0.5rem;
+}
+
+.verdict-why summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 0.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.verdict-why ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.verdict-why li + li {
+  margin-top: 0.5rem;
+}
 /* == end verdict == */
 
 /* == card (T36) == */
+/* The cashier card: big enough to read at arm's length. The price to ask
+   for and the model number are the largest words on it; the policy's quote
+   is set apart; the QR code is always black on white, whatever the theme,
+   so a camera can read it. */
+.card {
+  max-width: 40rem;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.card p {
+  margin: 0 0 0.5rem;
+}
+
+.card-store {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card-ask {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.card-section {
+  margin: 0 0 1.5rem;
+}
+
+.card-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.card-list {
+  margin: 0 0 0.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.card-credit {
+  color: var(--muted);
+}
+
+.card p.card-label {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+/* The model number: at least 28 px, however the page is zoomed. */
+.card-model {
+  font-size: max(28px, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.card-barcode {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-name {
+  font-weight: 700;
+}
+
+.card-quote {
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 1rem;
+  border-inline-start: 0.25rem solid var(--border);
+  background: var(--surface);
+  font-size: 1.125rem;
+}
+
+.card-checked {
+  font-weight: 700;
+}
+
+.card-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.card-qr {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 0 0.5rem;
+  border: 1px solid var(--border);
+}
+
+.card-qr-url {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 1rem;
+}
 /* == end card == */
 
 /* == purchases (T37) == */
