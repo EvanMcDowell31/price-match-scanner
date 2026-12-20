@@ -1,5 +1,4 @@
-//! The engine against today's compiled table (docs/PLAN.md 4.3). A test that
-//! needs an overlay still being filled is ignored, naming the overlay.
+//! The engine against today's compiled table (docs/PLAN.md 4.3).
 
 use std::collections::BTreeSet;
 
@@ -332,7 +331,6 @@ fn bestbuy_gtin_only_model_unknown() {
 }
 
 #[test]
-#[ignore = "needs the micro-center overlay (T15)"]
 fn microcenter_gtin_only() {
     let mut o = offer("newegg");
     o.model = None;
@@ -852,7 +850,6 @@ fn target_vs_amazon() {
 }
 
 #[test]
-#[ignore = "needs the target overlay (T15)"]
 fn target_vs_target_com_live() {
     let mut o = offer("target");
     o.price = Cents(18_999);
@@ -860,7 +857,6 @@ fn target_vs_target_com_live() {
 }
 
 #[test]
-#[ignore = "needs the target overlay (T15)"]
 fn target_vs_target_com_screenshot() {
     let mut c = ctx();
     c.proof = ProofForm::Screenshot;
@@ -872,7 +868,6 @@ fn target_vs_target_com_screenshot() {
 }
 
 #[test]
-#[ignore = "needs the walmart overlay (T15)"]
 fn walmart_vs_walmart_com_rollback() {
     let mut o = offer("walmart");
     o.deal_flags = vec![DealKind::Rollback];
@@ -884,7 +879,6 @@ fn walmart_vs_walmart_com_rollback() {
 }
 
 #[test]
-#[ignore = "needs the walmart overlay (T15)"]
 fn walmart_vs_walmart_com_marketplace() {
     let mut o = offer("walmart");
     o.seller = Seller::Marketplace;
@@ -907,7 +901,6 @@ fn walmart_online_orders_are_not_matched() {
 }
 
 #[test]
-#[ignore = "needs the kohls overlay (T15)"]
 fn kohls_store_vs_amazon_online() {
     expect(
         &eval("kohls", &offer("amazon"), &ctx()),
@@ -917,7 +910,6 @@ fn kohls_store_vs_amazon_online() {
 }
 
 #[test]
-#[ignore = "needs the kohls overlay (T15)"]
 fn kohls_store_local_printed_ad() {
     let mut o = offer("jcpenney");
     o.channel = OfferChannel::LocalAd;
@@ -931,7 +923,6 @@ fn kohls_store_local_printed_ad() {
 }
 
 #[test]
-#[ignore = "needs the kohls overlay (T15)"]
 fn kohls_store_ad_screenshot() {
     let mut o = offer("jcpenney");
     o.channel = OfferChannel::LocalAd;
@@ -952,7 +943,6 @@ fn blender() -> Product {
 }
 
 #[test]
-#[ignore = "needs the bjs overlay (T15)"]
 fn bjs_tv_amazon() {
     expect(
         &eval("bjs", &offer("amazon"), &ctx()),
@@ -962,14 +952,31 @@ fn bjs_tv_amazon() {
 }
 
 #[test]
-#[ignore = "needs the bjs overlay (T15)"]
 fn bjs_blender() {
     let v = evaluate(table(), &id("bjs"), &offer("amazon"), &blender(), &ctx());
     expect(&v, Outcome::WontMatch, &[CategoryNotCovered]);
 }
 
 #[test]
-#[ignore = "needs the bjs overlay (T15)"]
+fn bjs_tvs_only() {
+    let ev = |category: &str| {
+        let mut p = product();
+        p.category = Some(category.into());
+        evaluate(table(), &id("bjs"), &offer("amazon"), &p, &ctx())
+    };
+    expect(
+        &ev("TV & Home Theater > Sound Bars"),
+        Outcome::WontMatch,
+        &[CategoryNotCovered],
+    );
+    expect(
+        &ev("Electronics > TV Accessories > TV Mounts"),
+        Outcome::CheckFirst,
+        &[CategoryUnconfirmed],
+    );
+}
+
+#[test]
 fn bjs_category_unknown() {
     let mut p = product();
     p.category = None;
@@ -989,7 +996,6 @@ fn officedepot_any_competitor() {
 }
 
 #[test]
-#[ignore = "needs the jcpenney overlay (T15)"]
 fn jcpenney_any_retailer() {
     expect(
         &eval("jcpenney", &offer("kohls"), &ctx()),
@@ -999,7 +1005,6 @@ fn jcpenney_any_retailer() {
 }
 
 #[test]
-#[ignore = "needs the jcpenney overlay (T15)"]
 fn jcpenney_amazon_marketplace() {
     let mut o = offer("amazon");
     o.seller = Seller::Marketplace;
@@ -1011,7 +1016,6 @@ fn jcpenney_amazon_marketplace() {
 }
 
 #[test]
-#[ignore = "needs the staples overlay (T15)"]
 fn staples_store_vs_grainger() {
     expect(
         &eval("staples", &offer("grainger"), &ctx()),
@@ -1021,7 +1025,6 @@ fn staples_store_vs_grainger() {
 }
 
 #[test]
-#[ignore = "needs the staples overlay (T15)"]
 fn staples_store_complete_screenshot() {
     let mut c = ctx();
     c.proof = ProofForm::Screenshot;
@@ -1039,6 +1042,23 @@ fn bh_case_by_case() {
         Outcome::CheckFirst,
         &[CaseByCase],
     );
+}
+
+/// Macy's, Nordstrom and Newegg have own-site terms, but their policies
+/// don't say whether they match their own websites: a check, not a refusal.
+/// Newegg has no stores, so its case is an online order.
+#[test]
+fn own_site_terms_without_a_stance() {
+    for (store, side) in [
+        ("macys", Channel::InStore),
+        ("nordstrom", Channel::InStore),
+        ("newegg", Channel::Online),
+    ] {
+        let mut c = ctx();
+        c.channel = side;
+        let v = eval(store, &offer(store), &c);
+        expect(&v, Outcome::CheckFirst, &[OwnSiteUnclear]);
+    }
 }
 
 #[test]
@@ -1065,7 +1085,6 @@ fn gamestop_no_policy() {
 // ---- Home Depot ----
 
 #[test]
-#[ignore = "needs the home-depot overlay (T15)"]
 fn homedepot_amazon_screenshot() {
     let mut c = ctx();
     c.proof = ProofForm::Screenshot;
@@ -1100,7 +1119,6 @@ fn homedepot_costco() {
 }
 
 #[test]
-#[ignore = "needs the home-depot overlay (T15)"]
 fn homedepot_menards_seller_unknown() {
     let mut o = offer("menards");
     o.seller = Seller::Unknown;
@@ -1112,7 +1130,6 @@ fn homedepot_menards_seller_unknown() {
 }
 
 #[test]
-#[ignore = "needs the home-depot overlay (T15)"]
 fn homedepot_black_friday_2026() {
     let (mut o, mut c) = (offer("amazon"), ctx());
     on(date(2026, 11, 20), &mut o, &mut c);
@@ -1123,6 +1140,45 @@ fn homedepot_black_friday_2026() {
     );
     on(date(2026, 12, 1), &mut o, &mut c);
     expect(&eval("home-depot", &o, &c), Outcome::WillMatch, &[]);
+}
+
+/// Staples doesn't match Black Friday or Cyber Monday offers: a price seen
+/// on one of those days stays out when asked about later.
+#[test]
+fn staples_black_friday_offers() {
+    let (mut o, mut c) = (offer("office-depot"), ctx());
+    on(date(2026, 11, 27), &mut o, &mut c);
+    let v = eval("staples", &o, &c);
+    expect(&v, Outcome::WontMatch, &[HolidayBlackout]);
+    assert_eq!(
+        v.reason(HolidayBlackout).unwrap().text,
+        "Staples doesn't match competitors' Black Friday prices."
+    );
+    c.today = date(2026, 11, 28);
+    c.now = noon(c.today);
+    let v = eval("staples", &o, &c);
+    expect(&v, Outcome::WontMatch, &[HolidayBlackout, PriceNotCurrent]);
+    assert_eq!(
+        v.reason(HolidayBlackout).unwrap().text,
+        "This price was seen on 2026-11-27, and Staples doesn't match competitors' Black Friday prices."
+    );
+    // 22:00 on Black Friday at UTC-5 is the 28th in UTC: the shopper's
+    // offset decides the day.
+    o.observed_at = "2026-11-28T03:00:00Z".parse().unwrap();
+    assert!(!eval("staples", &o, &c).has(HolidayBlackout));
+    c.utc_offset_mins = -300;
+    assert!(eval("staples", &o, &c).has(HolidayBlackout));
+    on(date(2026, 11, 30), &mut o, &mut c);
+    let v = eval("staples", &o, &c);
+    expect(&v, Outcome::WontMatch, &[HolidayBlackout]);
+    assert!(
+        v.reason(HolidayBlackout)
+            .unwrap()
+            .text
+            .contains("Cyber Monday")
+    );
+    on(date(2026, 12, 1), &mut o, &mut c);
+    expect(&eval("staples", &o, &c), Outcome::WillMatch, &[]);
 }
 
 #[test]
@@ -1137,7 +1193,6 @@ fn homedepot_own_site_is_not_matched() {
 // ---- Dick's, Academy, Lowe's, Tractor Supply ----
 
 #[test]
-#[ignore = "needs the dicks-sporting-goods overlay (T15)"]
 fn dicks_screenshot() {
     let mut c = ctx();
     c.proof = ProofForm::Screenshot;
@@ -1149,7 +1204,6 @@ fn dicks_screenshot() {
 }
 
 #[test]
-#[ignore = "needs the dicks-sporting-goods overlay (T15)"]
 fn dicks_live_url_amazon_first_party() {
     expect(
         &eval("dicks-sporting-goods", &offer("amazon"), &ctx()),
@@ -1159,7 +1213,6 @@ fn dicks_live_url_amazon_first_party() {
 }
 
 #[test]
-#[ignore = "needs the dicks-sporting-goods overlay (T15)"]
 fn dicks_nike_com() {
     expect(
         &eval("dicks-sporting-goods", &offer("nike"), &ctx()),
@@ -1194,7 +1247,6 @@ fn dicks_brand_site_yeti() {
 }
 
 #[test]
-#[ignore = "needs the academy-sports-outdoors overlay (T15)"]
 fn academy_beat_5pct() {
     let mut o = offer("amazon");
     let mut c = ctx();
@@ -1209,7 +1261,6 @@ fn academy_beat_5pct() {
 }
 
 #[test]
-#[ignore = "needs the lowes overlay (T15)"]
 fn lowes_amazon_first_party_shipping_unknown() {
     let mut o = offer("amazon");
     o.shipping = None;
@@ -1244,6 +1295,38 @@ fn fredmeyer_amazon() {
 }
 
 #[test]
+fn fredmeyer_categories() {
+    let ev = |category: &str| {
+        let mut p = product();
+        p.category = Some(category.into());
+        evaluate(table(), &id("fred-meyer"), &offer("amazon"), &p, &ctx())
+    };
+    for covered in [
+        "Electronics > TVs",
+        "Home & Kitchen > Small Appliances > Blenders",
+        "Apparel & Accessories > Clothing > Shirts & Tops",
+    ] {
+        let v = ev(covered);
+        expect(&v, Outcome::CheckFirst, &[PolicyMayBeOutdated]);
+        assert!(
+            !v.has(CategoryNotCovered) && !v.has(CategoryUnconfirmed),
+            "{covered}"
+        );
+    }
+    let v = ev("breakfast cereals");
+    expect(&v, Outcome::WontMatch, &[CategoryNotCovered]);
+    assert_eq!(
+        v.reason(CategoryNotCovered).unwrap().text,
+        "Fred Meyer (Kroger) matches Amazon only for home goods, apparel or home electronics, and this item is listed under groceries."
+    );
+    expect(
+        &ev("Apparel & Accessories > Jewelry > Necklaces"),
+        Outcome::CheckFirst,
+        &[CategoryUnconfirmed],
+    );
+}
+
+#[test]
 fn basspro_walmart() {
     expect(
         &eval("bass-pro-shops-cabelas", &offer("walmart"), &ctx()),
@@ -1262,7 +1345,6 @@ fn walgreens_vs_amazon() {
 }
 
 #[test]
-#[ignore = "needs the walgreens overlay (T15)"]
 fn walgreens_vs_walgreens_com_regular() {
     expect(
         &eval("walgreens", &offer("walgreens"), &ctx()),

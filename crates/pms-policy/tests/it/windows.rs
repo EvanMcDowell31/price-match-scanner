@@ -155,22 +155,13 @@ fn win_homedepot_2026_12_01() {
 fn win_menards_2026_12_01() {
     let w = find("menards", &bought(date(2026, 12, 1)), Adjustment::SaleStart);
     assert_eq!(w.closes, Some(date(2026, 12, 15)));
-    assert!(
-        w.notes.iter().any(|n| n.contains("within 14 days")),
-        "{:?}",
-        w.notes
-    );
-}
-
-#[test]
-#[ignore = "needs the menards overlay (T15)"]
-fn win_menards_credit_note() {
-    let w = find("menards", &bought(date(2026, 12, 1)), Adjustment::SaleStart);
-    assert!(
-        w.notes.iter().any(|n| n.contains("store credit")),
-        "{:?}",
-        w.notes
-    );
+    for note in ["within 14 days", "store credit"] {
+        assert!(
+            w.notes.iter().any(|n| n.contains(note)),
+            "{note}: {:?}",
+            w.notes
+        );
+    }
 }
 
 #[test]
