@@ -103,7 +103,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo xtask dist --base /price-match-scanner/ --features test-clock --out dist-e2e
+          cargo xtask dist --base /price-match-scanner/ --features test-clock \
+            --relay-origin https://relay.test.example --out dist-e2e
       - name: Install the headless shell (pinned version and SHA-256)
         shell: bash
         run: |

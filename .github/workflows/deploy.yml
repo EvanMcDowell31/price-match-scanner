@@ -21,12 +21,40 @@ env:
   CARGO_INCREMENTAL: 0
 
 jobs:
-  deploy:
+  # CI runs can finish out of order. Deploy only the commit main points at
+  # now: an older run that finishes late must not put its build back on the
+  # site, and the newer commit's own run deploys it.
+  fresh:
     if: >-
       (github.event_name == 'workflow_run'
         && github.event.workflow_run.conclusion == 'success'
         && github.event.workflow_run.event == 'push')
       || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - name: Is the tested commit still main's tip?
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          tip=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
+          if [ "$tip" = "$SHA" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: main is at $tip now, not $SHA; that commit's own run deploys it." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    needs: fresh
+    if: needs.fresh.outputs.deploy == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment:
