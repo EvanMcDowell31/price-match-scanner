@@ -20,18 +20,15 @@ use crate::error::{ApiError, ErrorCode};
 use crate::service::Relay;
 use crate::upstream;
 
-pub const HEALTH_PATH: &str = "/v1/health";
-pub const UPCITEMDB_PATH: &str = "/v1/upcitemdb/lookup";
-pub const KEEPA_PATH: &str = "/v1/keepa/product";
-pub const BESTBUY_PATH: &str = "/v1/bestbuy/product";
+pub use pms_sources::relay::HEALTH_PATH;
 
 /// The relay's router, CORS and request log included.
 pub fn router(relay: Arc<Relay>) -> Router {
     Router::new()
         .route(HEALTH_PATH, get(health))
-        .route(UPCITEMDB_PATH, get(upcitemdb))
-        .route(KEEPA_PATH, get(keepa))
-        .route(BESTBUY_PATH, get(bestbuy))
+        .route(RelaySource::UpcItemDb.path(), get(upcitemdb))
+        .route(RelaySource::Keepa.path(), get(keepa))
+        .route(RelaySource::BestBuy.path(), get(bestbuy))
         .fallback(not_found)
         .method_not_allowed_fallback(method_not_allowed)
         .layer(middleware::from_fn_with_state(relay.clone(), cors::cors))

@@ -4,7 +4,8 @@
 use axum::Json;
 use axum::http::{HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
-use serde::{Deserialize, Serialize};
+pub use pms_sources::relay::ErrorBody;
+use pms_sources::relay::code;
 
 /// What went wrong upstream, one row of the plan's 6.2 table each.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
@@ -42,12 +43,12 @@ impl UpstreamError {
 
     pub fn code(self) -> &'static str {
         match self {
-            Self::RateLimited { .. } => "upstream_rate_limited",
-            Self::Quota { .. } => "upstream_quota",
-            Self::Auth => "upstream_auth",
-            Self::Unavailable => "upstream_unavailable",
-            Self::BadResponse => "upstream_bad_response",
-            Self::Rejected => "upstream_rejected",
+            Self::RateLimited { .. } => code::UPSTREAM_RATE_LIMITED,
+            Self::Quota { .. } => code::UPSTREAM_QUOTA,
+            Self::Auth => code::UPSTREAM_AUTH,
+            Self::Unavailable => code::UPSTREAM_UNAVAILABLE,
+            Self::BadResponse => code::UPSTREAM_BAD_RESPONSE,
+            Self::Rejected => code::UPSTREAM_REJECTED,
         }
     }
 
@@ -96,13 +97,13 @@ impl ApiError {
 
     pub fn code(&self) -> &'static str {
         match self {
-            Self::BadGtin(_) => "bad_gtin",
-            Self::Unauthorized => "unauthorized",
-            Self::OriginNotAllowed => "origin_not_allowed",
-            Self::RateLimited { .. } => "rate_limited",
-            Self::NotFound => "not_found",
-            Self::MethodNotAllowed => "method_not_allowed",
-            Self::SourceOff => "source_off",
+            Self::BadGtin(_) => code::BAD_GTIN,
+            Self::Unauthorized => code::UNAUTHORIZED,
+            Self::OriginNotAllowed => code::ORIGIN_NOT_ALLOWED,
+            Self::RateLimited { .. } => code::RATE_LIMITED,
+            Self::NotFound => code::NOT_FOUND,
+            Self::MethodNotAllowed => code::METHOD_NOT_ALLOWED,
+            Self::SourceOff => code::SOURCE_OFF,
             Self::Upstream(e) => e.code(),
         }
     }
@@ -114,13 +115,6 @@ impl ApiError {
             _ => None,
         }
     }
-}
-
-/// The body of every error reply.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct ErrorBody {
-    pub code: String,
-    pub message: String,
 }
 
 /// The error's code, left on the response for the request log.
