@@ -1,7 +1,12 @@
 id = "lowes"
-scope = "named"
+# Only Amazon is named, but online retailers' prices are taken for
+# validation by chat or phone: another competitor is asked about.
+scope = { rule = "unnamed", pins = ["Names no competitor except Amazon.com", "Online retailers' prices and online orders: chat or call 1-877-465-6937"] }
 shipping = { rule = "included", pins = ["compared including shipping or delivery cost", "shipping or delivery cost added to its price"] }
-exclude_deals = { kinds = ["clearance", "open_box", "refurbished", "used", "rebate", "limited_time_event", "bundle", "special_order", "coupon"], pins = ["discontinued, used, refurbished, open-box, clearance, seasonal, closeout or damaged merchandise", "rebates, free offers", "one-time, seasonal and holiday promotions", "bundle offers", "custom and special-order configured products", "discount or coupon"] }
+# The limits bar combining Lowe's own coupons with a match; no line covers a
+# competitor's coupon price. Group discounts cover local ads too.
+exclude_deals = { kinds = ["clearance", "open_box", "refurbished", "used", "rebate", "limited_time_event", "bundle", "special_order", "member_price"], pins = ["discontinued, used, refurbished, open-box, clearance, seasonal, closeout or damaged merchandise", "rebates, free offers", "one-time, seasonal and holiday promotions", "bundle offers", "custom and special-order configured products", "discounts for select groups such as military or loyalty members"] }
+exclude_retailers = { retailers = ["costco.com", "samsclub.com", "bjs.com", "ebay.com"], pins = ["membership-based retail wholesalers", "auction sites and closeout or discount sites"] }
 
 [proof.in_store]
 live_page = "accepted"
@@ -12,9 +17,10 @@ pins = ["show the website, ad, printout or photo to an associate"]
 
 [[competitor]]
 match = "*"
+seller = "no_marketplace"
 stock = "required"
 membership_price = "excluded"
-pins = ["identical in-stock item", "discounts for select groups such as military or loyalty members"]
+pins = ["third-party marketplace sellers (including Lowe's Marketplace products)", "identical in-stock item", "discounts for select groups such as military or loyalty members"]
 
 [[competitor]]
 match = "amazon.com"

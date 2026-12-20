@@ -4600,11 +4600,24 @@
           "target": {
             "named": "target"
           }
+        },
+        {
+          "categories": [],
+          "channels": [
+            "in_store",
+            "online"
+          ],
+          "conditions": [],
+          "membership_price": "unstated",
+          "names": [],
+          "proof_override": null,
+          "seller": "no_marketplace",
+          "stock": "required",
+          "target": "unnamed"
         }
       ],
       "exclude_deals": [
         "clearance",
-        "coupon",
         "limited_time_event",
         "special_order"
       ],
@@ -4612,7 +4625,8 @@
         "ebay",
         "wayfair",
         "costco",
-        "sams-club"
+        "sams-club",
+        "bjs"
       ],
       "excluded": [
         "auction, marketplace or membership-based sites (e.g., eBay, Wayfair, Costco, Sam's Club)",
@@ -5131,6 +5145,20 @@
           "target": {
             "named": "amazon"
           }
+        },
+        {
+          "categories": [],
+          "channels": [
+            "in_store",
+            "online"
+          ],
+          "conditions": [],
+          "membership_price": "excluded",
+          "names": [],
+          "proof_override": null,
+          "seller": "no_marketplace",
+          "stock": "required",
+          "target": "unnamed"
         }
       ],
       "exclude_deals": [
@@ -5138,13 +5166,18 @@
         "open_box",
         "refurbished",
         "used",
-        "coupon",
         "bundle",
         "rebate",
         "limited_time_event",
-        "special_order"
+        "special_order",
+        "member_price"
       ],
-      "exclude_retailers": [],
+      "exclude_retailers": [
+        "costco",
+        "sams-club",
+        "bjs",
+        "ebay"
+      ],
       "excluded": [
         "third-party marketplace sellers (including Lowe's Marketplace products)",
         "auction sites and closeout or discount sites",

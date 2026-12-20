@@ -1,16 +1,21 @@
 id = "home-depot"
-scope = "named"
+# The six listed are competitors "including" these, from "major approved
+# retailers": another online competitor is asked about, not refused.
+scope = { rule = "unnamed", pins = ["select online competitors"] }
 identity = { rule = "model_required", pins = ["same brand, model and size"] }
 shipping = { rule = "excluded", pins = ["shipping and service costs"] }
-exclude_deals = { kinds = ["clearance", "special_order", "limited_time_event", "coupon"], pins = ["special order and custom items", "clearance and closeout items", "Black Friday, flash sales and special holiday discounts", "coupons or promo codes combined with a price match"] }
-exclude_retailers = { retailers = ["ebay.com", "wayfair.com", "costco.com", "samsclub.com"], pins = ["auction, marketplace or membership-based sites (e.g., eBay, Wayfair, Costco, Sam's Club)"] }
+# The coupon line bars stacking a Home Depot coupon on a match; it says
+# nothing about a competitor's coupon price.
+exclude_deals = { kinds = ["clearance", "special_order", "limited_time_event"], pins = ["special order and custom items", "clearance and closeout items", "Black Friday, flash sales and special holiday discounts"] }
+exclude_retailers = { retailers = ["ebay.com", "wayfair.com", "costco.com", "samsclub.com", "bjs.com"], pins = ["auction, marketplace or membership-based sites (e.g., eBay, Wayfair, Costco, Sam's Club)"] }
 
-# The 2026 Black Friday sale, from the holiday2026 note.
+# The 2026 Black Friday sale, from the holiday2026 note: no price matching
+# at all while it runs.
 [[blackouts]]
 kind = "dates"
 from = 2026-11-05
 to = 2026-11-30
-pins = ["Black Friday sale (Nov 5-30, 2026)"]
+pins = ["won't price match during its 2026 Black Friday sale (Nov 5-30, 2026)"]
 
 [proof.in_store]
 live_page = "accepted"
