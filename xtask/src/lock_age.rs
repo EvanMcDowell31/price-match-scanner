@@ -610,6 +610,15 @@ mod tests {
     }
 
     #[test]
+    fn time_of_day_on_the_cutoff_date_does_not_matter() {
+        // serde_json 1.0.156 was published 2026-12-06T19:34Z; as of 2026-12-20 it must pass.
+        let json = r#"{"versions":[{"num":"1.0.156","created_at":"2026-12-06T19:34:11.123456+00:00","yanked":false}],"meta":{"next_page":null}}"#;
+        assert_eq!(check("1.0.156", json), Outcome::Pass);
+        let next_day = json.replace("2026-12-06T19:34", "2026-12-07T00:00");
+        assert!(matches!(check("1.0.156", &next_day), Outcome::Fail(_)));
+    }
+
+    #[test]
     fn yanked_release_fails_even_when_old() {
         let json = reply(
             &[
