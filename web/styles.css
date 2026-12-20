@@ -1,19 +1,415 @@
-/* The app's styles. The CSP allows only this file: no inline styles. */
+/* The app's styles. The CSP allows only this file: no inline styles.
+   Each task edits only its own section, between its two markers. */
+
+/* == shell (T30) == */
+/* The app shell: a grid at least as tall as the visible viewport (100dvh)
+   with the header, banners, the screen (main) and the nav. The page itself
+   scrolls, so nothing is squeezed out at 200% text on a small phone. The nav
+   is a bar stuck to the bottom on tall screens and a side rail from an
+   aspect ratio of 3/4 up (landscape, the iPhone Duo's outer display), where
+   `.panes` also puts a screen's two parts side by side (docs/PLAN.md 2.4).
+   Text meets 4.5:1 in light and dark. */
 :root {
   color-scheme: light dark;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.5;
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #555555;
+  --surface: #f1f3f4;
+  --border: #8a8a8a;
+  --accent: #0b57d0;
+  --on-accent: #ffffff;
+  --focus: #0b57d0;
+  --notice-bg: #fff4ce;
+  --notice-fg: #3d2e00;
+  --offline-bg: #e3e3e3;
+  --offline-fg: #1a1a1a;
+  --backdrop: rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --fg: #f0f0f0;
+    --muted: #b8b8b8;
+    --surface: #242424;
+    --border: #8f8f8f;
+    --accent: #8ab4f8;
+    --on-accent: #0b1a33;
+    --focus: #8ab4f8;
+    --notice-bg: #3d3200;
+    --notice-fg: #fff4ce;
+    --offline-bg: #333333;
+    --offline-fg: #f0f0f0;
+    --backdrop: rgb(0 0 0 / 0.7);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* In a flex row, give a button `flex: none` unless its label may wrap:
+   min-width lets flex squeeze it narrower than its words. */
+button {
+  font: inherit;
+  /* Labels break between words; inside one only if it can't fit at all. */
+  overflow-wrap: break-word;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  /* At least 16 px, so iOS doesn't zoom in on focus. */
+  font-size: max(1rem, 16px);
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* A screen's h1 takes focus on each screen change; it is not a control. */
+.screen-heading:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "header" "banners" "main" "nav";
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-header {
+  grid-area: header;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: max(0.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0.5rem
+    max(1rem, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--border);
+}
+
+.app-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.store-button {
+  max-width: 100%;
+  text-align: start;
+}
+
+.banners {
+  grid-area: banners;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem max(1rem, env(safe-area-inset-right)) 0.5rem max(1rem, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--border);
+}
+
+.banner p {
+  margin: 0;
+}
+
+.banner-notice {
+  background: var(--notice-bg);
+  color: var(--notice-fg);
+}
+
+.banner-offline {
+  background: var(--offline-bg);
+  color: var(--offline-fg);
+}
+
+.banner-update {
+  background: var(--surface);
+}
+
+.app-main {
+  grid-area: main;
+  min-width: 0;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left));
+}
+
+.screen-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.app-nav {
+  grid-area: nav;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 max(0.5rem, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(0.5rem, env(safe-area-inset-left));
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.app-nav a {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0.5rem;
+  color: var(--fg);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+/* The current screen: bold, a bar and the accent colour, never colour alone. */
+.app-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+/* The bar stays in view where it leaves room: from 30em tall, which is
+   more pixels when the user's text size is larger. Below that it ends the
+   page, so it never covers the screen. Focused controls scroll clear of it. */
+@media (min-height: 30em) {
+  html {
+    scroll-padding-bottom: 4rem;
+  }
+
+  .app-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+}
+
+.failure {
+  max-width: 40rem;
+}
+
+.panic-page {
   padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
     max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
 }
 
-button {
-  font: inherit;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.5rem 1rem;
+/* The "I'm at" picker: a modal dialog, the whole screen on a phone. */
+.picker {
+  width: min(100%, 32rem);
+  max-width: 100%;
+  height: min(100%, 48rem);
+  max-height: 100%;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
 }
+
+.picker[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.picker::backdrop {
+  background: var(--backdrop);
+}
+
+.picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: max(0.5rem, env(safe-area-inset-top)) 1rem 0.5rem;
+}
+
+.picker-head button {
+  flex: none;
+}
+
+.picker-head h2 {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.picker-filter {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0 1rem 0.5rem;
+}
+
+.picker-filter input {
+  width: 100%;
+}
+
+.picker-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 1rem max(1rem, env(safe-area-inset-bottom));
+  list-style: none;
+}
+
+.picker-list li + li {
+  margin-top: 0.25rem;
+}
+
+.picker-list button {
+  width: 100%;
+  text-align: start;
+}
+
+.picker-list button[aria-current="true"] {
+  border: 2px solid var(--accent);
+  font-weight: 700;
+}
+
+.picker-list button[aria-current="true"]::after {
+  content: " ✓";
+}
+
+.picker-empty {
+  margin: 0;
+  padding: 0 1rem 1rem;
+  color: var(--muted);
+}
+
+/* Two parts of a screen (the camera and its controls, say): stacked on a
+   tall screen, side by side from 3/4 up. */
+.panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .app {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "header header" "nav banners" "nav main";
+  }
+
+  html {
+    scroll-padding-bottom: 0;
+  }
+
+  .app-nav {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    z-index: 1;
+    align-self: start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    padding: 0.5rem 0 max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+    border-top: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .app-nav a {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding: 0.5rem 1rem;
+    text-align: start;
+  }
+
+  .app-nav a[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Motion only for those who don't ask for less: this also stills any later
+   section's transitions and animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* == end shell == */
+
+/* == scan (T33) == */
+/* == end scan == */
+
+/* == product (T35) == */
+/* == end product == */
+
+/* == verdict (T36) == */
+/* == end verdict == */
+
+/* == card (T36) == */
+/* == end card == */
+
+/* == purchases (T37) == */
+/* == end purchases == */
+
+/* == settings (T38) == */
+/* == end settings == */
