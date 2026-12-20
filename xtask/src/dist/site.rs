@@ -169,11 +169,14 @@ pub struct Sources {
     pub sw: String,
     pub manifest: String,
     pub styles: Vec<u8>,
+    /// `web/icons/*.png` as (file name, bytes); the site holds them by name.
+    pub icons: Vec<(String, Vec<u8>)>,
 }
 
 impl Sources {
     pub fn load(web: &Path) -> Result<Sources> {
         let styles = web.join("styles.css");
+        let icons = read_icons(&web.join("icons"))?;
         Ok(Sources {
             index: read_text(&web.join("index.html"))?,
             not_found: read_text(&web.join("404.html"))?,
@@ -183,8 +186,36 @@ impl Sources {
             manifest: read_text(&web.join("manifest.webmanifest"))?,
             styles: std::fs::read(&styles)
                 .map_err(|err| format!("reading {}: {err}", styles.display()))?,
+            icons,
         })
     }
+}
+
+/// The PNGs in `dir`, by file name. A missing or empty folder is an error:
+/// `cargo xtask icons` writes it.
+fn read_icons(dir: &Path) -> Result<Vec<(String, Vec<u8>)>> {
+    let entries = std::fs::read_dir(dir)
+        .map_err(|err| format!("reading {}: {err} (run `cargo xtask icons`)", dir.display()))?;
+    let mut icons = Vec::new();
+    for entry in entries {
+        let path = entry
+            .map_err(|err| format!("reading {}: {err}", dir.display()))?
+            .path();
+        if path.extension().is_some_and(|ext| ext == "png")
+            && let Some(name) = path.file_name().and_then(|name| name.to_str())
+        {
+            let bytes =
+                std::fs::read(&path).map_err(|err| format!("reading {}: {err}", path.display()))?;
+            icons.push((name.to_owned(), bytes));
+        }
+    }
+    if icons.is_empty() {
+        return Err(format!(
+            "{} holds no PNGs (run `cargo xtask icons`)",
+            dir.display()
+        ));
+    }
+    Ok(icons)
 }
 
 /// Reads `web/` and renders the site around the two modules.
@@ -248,6 +279,11 @@ pub fn build(
     serde_json::from_slice::<serde_json::Value>(&manifest.bytes)
         .map_err(|err| format!("web/manifest.webmanifest is not JSON once rendered: {err}"))?;
     files.push(manifest);
+    // The icons keep their names (the manifest and index.html name them); the
+    // precache list's hash covers their content.
+    for (name, bytes) in &sources.icons {
+        files.push(File::new(name, bytes.clone(), true));
+    }
     files.push(page("404.html", &sources.not_found, false)?);
     files.push(File::new(".nojekyll", Vec::new(), false));
 
@@ -449,7 +485,7 @@ relay_origin = ""
         ] {
             assert!(names.contains(&fixed), "{fixed}");
         }
-        assert_eq!(names.len(), 12);
+        assert_eq!(names.len(), 18);
     }
 
     #[test]
@@ -487,6 +523,33 @@ relay_origin = ""
     }
 
     #[test]
+    fn the_icons_are_in_the_site_the_manifest_and_the_head() {
+        let site = site(&Config::parse(CONFIG).unwrap());
+        let manifest: serde_json::Value =
+            serde_json::from_str(text(&site, "manifest.webmanifest")).unwrap();
+        let icons = manifest["icons"].as_array().unwrap();
+        let purposes: Vec<&str> = icons
+            .iter()
+            .map(|i| i["purpose"].as_str().unwrap())
+            .collect();
+        assert_eq!(purposes, ["any", "any", "maskable", "maskable"]);
+        let index = text(&site, "index.html");
+        let mut wanted: Vec<&str> = icons.iter().map(|i| i["src"].as_str().unwrap()).collect();
+        wanted.extend(["./favicon-32.png", "./apple-touch-icon-180.png"]);
+        for src in wanted {
+            let name = src.strip_prefix("./").unwrap();
+            let file = site.files.iter().find(|file| file.name == name).unwrap();
+            assert!(file.precache, "{name} is precached");
+            assert!(file.bytes.starts_with(b"\x89PNG"), "{name}");
+        }
+        for link in ["./favicon-32.png", "./apple-touch-icon-180.png"] {
+            assert!(index.contains(&format!("href=\"{link}\"")), "{link}");
+        }
+        assert!(index.contains("media=\"(prefers-color-scheme: dark)\""));
+        assert!(index.contains("apple-mobile-web-app-title"));
+    }
+
+    #[test]
     fn the_service_worker_gets_version_precache_and_origins() {
         let config = Config::parse(CONFIG).unwrap();
         let site = site(&config);
@@ -498,7 +561,7 @@ relay_origin = ""
             .filter(|file| file.precache)
             .map(|file| format!("./{}", file.name))
             .collect();
-        assert_eq!(precached.len(), 9);
+        assert_eq!(precached.len(), 15);
         assert!(sw.contains(&format!(
             "const PRECACHE = {};",
             serde_json::to_string(&precached).unwrap()

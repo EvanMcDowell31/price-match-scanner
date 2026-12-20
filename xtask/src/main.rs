@@ -6,8 +6,10 @@
 use std::process::ExitCode;
 
 mod dist;
+mod icons;
 mod lock_age;
 mod policies;
+mod serve;
 mod third_party;
 
 /// Each command and what it will do.
@@ -41,10 +43,8 @@ fn main() -> ExitCode {
         "policies" => policies::run(rest),
         "lock-age" => lock_age::run(rest),
         "third-party" => third_party::run(rest),
-        name @ ("icons" | "serve") => {
-            eprintln!("xtask {name}: not yet implemented");
-            ExitCode::from(2)
-        }
+        "icons" => icons::run(rest),
+        "serve" => serve::run(rest),
         other => {
             eprintln!("xtask: unknown command {other:?}\n\n{}", usage());
             ExitCode::from(2)
