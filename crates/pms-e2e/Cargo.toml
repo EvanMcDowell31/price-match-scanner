@@ -1,0 +1,27 @@
+[package]
+name = "pms-e2e"
+description = "End-to-end tests in headless Chromium (chromiumoxide), with a static server for dist/."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+pms-core.workspace = true
+pms-relay.workspace = true
+pms-testkit.workspace = true
+axum.workspace = true
+base64.workspace = true
+chromiumoxide.workspace = true
+futures.workspace = true
+image.workspace = true
+jiff.workspace = true
+# qrcode: the card's QR round trip.
+rxing = { workspace = true, features = ["qrcode"] }
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["fs", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
+tower-http = { workspace = true, features = ["fs"] }
+
+[lints]
+workspace = true

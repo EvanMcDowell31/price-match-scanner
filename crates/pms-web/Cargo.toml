@@ -1,0 +1,151 @@
+[package]
+name = "pms-web"
+description = "The Leptos app (client-side rendering, wasm): screens, camera, worker host, fetch, IndexedDB, settings."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Honour ?today=YYYY-MM-DD, for window tests (docs/PLAN.md A4). Test builds only.
+test-clock = []
+
+[dependencies]
+pms-core.workspace = true
+pms-policy.workspace = true
+pms-sources.workspace = true
+console_error_panic_hook.workspace = true
+futures.workspace = true
+idb.workspace = true
+# js: Timestamp::now() reads the browser's clock instead of panicking.
+jiff = { workspace = true, features = ["js"] }
+js-sys.workspace = true
+leptos.workspace = true
+percent-encoding.workspace = true
+qrcode.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = [
+    "AbortController",
+    "AbortSignal",
+    "AddEventListenerOptions",
+    "Blob",
+    "BlobPropertyBag",
+    "CanvasRenderingContext2d",
+    "Clipboard",
+    "ConstrainBooleanParameters",
+    "ConstrainDomStringParameters",
+    "ConstrainDoubleRange",
+    "Crypto",
+    "CssStyleDeclaration",
+    "CustomEvent",
+    "CustomEventInit",
+    "Document",
+    "DomException",
+    "DomRect",
+    "DomStringList",
+    "DomTokenList",
+    "Element",
+    "ErrorEvent",
+    "Event",
+    "EventTarget",
+    "File",
+    "FileList",
+    "FocusEvent",
+    "HashChangeEvent",
+    "Headers",
+    "History",
+    "HtmlAnchorElement",
+    "HtmlButtonElement",
+    "HtmlCanvasElement",
+    "HtmlDialogElement",
+    "HtmlElement",
+    "HtmlFormElement",
+    "HtmlInputElement",
+    "HtmlLabelElement",
+    "HtmlMediaElement",
+    "HtmlSelectElement",
+    "HtmlTextAreaElement",
+    "HtmlVideoElement",
+    "IdbDatabase",
+    "IdbFactory",
+    "IdbKeyRange",
+    "IdbObjectStore",
+    "IdbOpenDbRequest",
+    "IdbTransaction",
+    "IdbTransactionMode",
+    "IdbVersionChangeEvent",
+    "ImageBitmap",
+    "ImageBitmapOptions",
+    "ImageData",
+    "InputEvent",
+    "KeyboardEvent",
+    "Location",
+    "MediaDeviceInfo",
+    "MediaDeviceKind",
+    "MediaDevices",
+    "MediaQueryList",
+    "MediaQueryListEvent",
+    "MediaStream",
+    "MediaStreamConstraints",
+    "MediaStreamTrack",
+    "MediaStreamTrackState",
+    "MediaTrackCapabilities",
+    "MediaTrackConstraintSet",
+    "MediaTrackConstraints",
+    "MediaTrackSettings",
+    "MediaTrackSupportedConstraints",
+    "MessageEvent",
+    "MouseEvent",
+    "Navigator",
+    "Node",
+    "NodeList",
+    "OffscreenCanvas",
+    "OffscreenCanvasRenderingContext2d",
+    "PageTransitionEvent",
+    "Performance",
+    "PermissionState",
+    "PermissionStatus",
+    "Permissions",
+    "PointerEvent",
+    "ReadableStream",
+    "ReferrerPolicy",
+    "Request",
+    "RequestCache",
+    "RequestCredentials",
+    "RequestInit",
+    "RequestMode",
+    "RequestRedirect",
+    "Response",
+    "ScrollBehavior",
+    "ScrollIntoViewOptions",
+    "ScrollLogicalPosition",
+    "ServiceWorker",
+    "ServiceWorkerContainer",
+    "ServiceWorkerRegistration",
+    "ServiceWorkerState",
+    "Storage",
+    "StorageEstimate",
+    "StorageManager",
+    "Url",
+    "UrlSearchParams",
+    "VideoFacingModeEnum",
+    "VisibilityState",
+    "WakeLock",
+    "WakeLockSentinel",
+    "WakeLockType",
+    "Window",
+    "Worker",
+    "WorkerOptions",
+    "WorkerType",
+    "console",
+] }
+
+[lints]
+workspace = true

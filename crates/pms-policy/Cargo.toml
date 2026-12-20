@@ -1,0 +1,28 @@
+[package]
+name = "pms-policy"
+description = "Compiled price-match policies, the engine, purchase windows, .ics and check-live links."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# The importer: raw research schema, overlays, validation and the compiler.
+# Native only (xtask); the wasm build never pulls toml.
+import = ["dep:toml"]
+
+[dependencies]
+pms-core.workspace = true
+jiff.workspace = true
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml = { workspace = true, optional = true }
+
+[dev-dependencies]
+icalendar.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

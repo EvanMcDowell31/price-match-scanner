@@ -1,0 +1,119 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/pms-core",
+    "crates/pms-policy",
+    "crates/pms-sources",
+    "crates/pms-decoder",
+    "crates/pms-web",
+    "crates/pms-relay",
+    "crates/pms-testkit",
+    "crates/pms-bench",
+    "crates/pms-e2e",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# The highest rust-version in Cargo.lock: nalgebra, uuid and wide (test crates).
+rust-version = "1.89"
+publish = false
+
+# Every crate's dependencies are declared ahead of its code (docs/PLAN.md A9), so
+# Cargo.lock is complete and checked before the code lands. Drop this allow once
+# the crates use what they declare.
+[workspace.lints.cargo]
+unused_dependencies = "allow"
+
+# clippy.toml allows both in tests.
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+
+# Every release here is the newest non-yanked one published at least 14 days
+# before the lock was made (2026-12-20), pinned with "=". Don't change a pin or
+# add a crate without the lead; Cargo.lock is checked the same way.
+[workspace.dependencies]
+# Workspace crates
+pms-core = { path = "crates/pms-core" }
+pms-policy = { path = "crates/pms-policy" }
+pms-sources = { path = "crates/pms-sources" }
+pms-decoder = { path = "crates/pms-decoder" }
+pms-relay = { path = "crates/pms-relay" }
+pms-testkit = { path = "crates/pms-testkit" }
+pms-e2e = { path = "crates/pms-e2e" }
+
+# Shared by native and wasm crates
+serde = { version = "=1.0.228", features = ["derive"] }
+# raw_value: prices are read from the JSON's decimal text, never through f64.
+serde_json = { version = "=1.0.156", features = ["raw_value"] }
+thiserror = "=2.0.21"
+# Civil dates and timestamps only: no time zone database.
+jiff = { version = "=1.1.0", default-features = false, features = ["std", "serde"] }
+percent-encoding = "=2.3.2"
+futures = "=0.3.34"
+
+# Browser (wasm32-unknown-unknown)
+leptos = { version = "=0.8.23", features = ["csr"] }
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"
+js-sys = "=0.3.107"
+web-sys = "=0.3.107"
+console_error_panic_hook = "=0.1.7"
+qrcode = { version = "=0.15.0", default-features = false, features = ["std", "svg"] }
+idb = "=0.6.5"
+# Without default features rxing needs a character-set feature. encoding_rs, not
+# no_character_set_support, whose stubs panic and win when features unify; LTO
+# drops it from the 1D decoder (same wasm size). Never turn on "image": it pins
+# image =0.25.8.
+rxing = { version = "=0.9.4", default-features = false, features = ["oned", "decoders", "encoding_rs"] }
+
+# Build tools (xtask)
+wasm-bindgen-cli-support = "=0.2.130"
+sha2 = "=0.11.3"
+toml = "=1.2.3"
+flate2 = "=1.1.11"
+
+# Relay and native tools
+axum = "=0.8.9"
+tokio = "=1.54.1"
+tower = "=0.5.3"
+tower-http = "=0.7.1"
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls-no-provider", "json"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "logging", "std", "tls12"] }
+tracing = "=0.1.44"
+tracing-subscriber = { version = "=0.3.23", features = ["env-filter"] }
+getrandom = "=0.4.3"
+
+# Tests, bench and e2e
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
+image = { version = "=0.25.10", default-features = false, features = ["png"] }
+imageproc = { version = "=0.27.0", default-features = false }
+chromiumoxide = "=0.9.1"
+icalendar = "=0.17.17"
+# The same release chromiumoxide uses.
+base64 = "=0.22.1"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+opt-level = "z"
+
+# The wasm crates strip debug info only: `strip = true` also drops the
+# target_features section, and wasm-bindgen then warns and has to guess the
+# features. `cargo xtask dist` drops the name and producers sections instead,
+# with Bindgen's remove_name_section(true) and remove_producers_section(true).
+[profile.release.package.pms-web]
+strip = "debuginfo"
+
+# Decode speed matters more than bytes in the worker (docs/PLAN.md 2.2). rxing
+# does the decoding, so it gets the same level as the crate that wraps it.
+[profile.release.package.pms-decoder]
+opt-level = 3
+strip = "debuginfo"
+
+[profile.release.package.rxing]
+opt-level = 3
