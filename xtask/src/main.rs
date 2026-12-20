@@ -1,8 +1,14 @@
 //! `cargo xtask <command>`: the project's build and check tasks.
 //!
-//! Every command is a stub until its task is written.
+//! Every command is a stub until its task is written; each task replaces only
+//! its own module.
 
 use std::process::ExitCode;
+
+mod dist;
+mod lock_age;
+mod policies;
+mod third_party;
 
 /// Each command and what it will do.
 const COMMANDS: [(&str, &str); 6] = [
@@ -22,16 +28,28 @@ fn usage() -> String {
     text
 }
 
+/// Each command lives in its own module with `pub fn run(args: &[String]) -> ExitCode`,
+/// so the tasks that write them never need to edit this file.
 fn main() -> ExitCode {
-    let command = std::env::args().nth(1);
-    match command.as_deref() {
-        Some(name) if COMMANDS.iter().any(|(known, _)| *known == name) => {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let Some((command, rest)) = args.split_first() else {
+        eprint!("{}", usage());
+        return ExitCode::from(2);
+    };
+    match command.as_str() {
+        "dist" => dist::run(rest),
+        "policies" => policies::run(rest),
+        "lock-age" => lock_age::run(rest),
+        "third-party" => third_party::run(rest),
+        name @ ("icons" | "serve") => {
             eprintln!("xtask {name}: not yet implemented");
+            ExitCode::from(2)
         }
-        Some(other) => eprintln!("xtask: unknown command {other:?}\n\n{}", usage()),
-        None => eprint!("{}", usage()),
+        other => {
+            eprintln!("xtask: unknown command {other:?}\n\n{}", usage());
+            ExitCode::from(2)
+        }
     }
-    ExitCode::from(2)
 }
 
 #[cfg(test)]
