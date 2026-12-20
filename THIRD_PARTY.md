@@ -2,19 +2,19 @@
 
 ## Rust crates
 
-The direct dependencies, pinned in the root `Cargo.toml`, with the licence each release declares on crates.io. Transitive crates are in `Cargo.lock`.
+The direct dependencies, pinned in the root `Cargo.toml`, with the licence string each release declares in its manifest (`cargo metadata`). Transitive crates are in `Cargo.lock`.
 
 | Name | URL | Licence | Version | Use |
 | --- | --- | --- | --- | --- |
 | axum | https://crates.io/crates/axum | MIT | 0.8.9 | relay HTTP server; static servers in `xtask serve` and e2e |
 | base64 | https://crates.io/crates/base64 | MIT OR Apache-2.0 | 0.22.1 | e2e: bodies of intercepted requests (CDP) |
 | chromiumoxide | https://crates.io/crates/chromiumoxide | MIT OR Apache-2.0 | 0.9.1 | drives headless Chromium in e2e and the decoder bench |
-| console_error_panic_hook | https://crates.io/crates/console_error_panic_hook | MIT OR Apache-2.0 | 0.1.7 | panic messages in the browser console (app, decoder worker) |
+| console_error_panic_hook | https://crates.io/crates/console_error_panic_hook | Apache-2.0/MIT | 0.1.7 | panic messages in the browser console (app, decoder worker) |
 | flate2 | https://crates.io/crates/flate2 | MIT OR Apache-2.0 | 1.1.11 | gzip sizes in `xtask dist` |
 | futures | https://crates.io/crates/futures | MIT OR Apache-2.0 | 0.3.34 | async combinators (app, bench, e2e) |
 | getrandom | https://crates.io/crates/getrandom | MIT OR Apache-2.0 | 0.4.3 | relay device tokens |
-| icalendar | https://crates.io/crates/icalendar | MIT OR Apache-2.0 | 0.17.17 | tests: the `.ics` output parses |
-| idb | https://crates.io/crates/idb | MIT OR Apache-2.0 | 0.6.5 | IndexedDB in the app |
+| icalendar | https://crates.io/crates/icalendar | MIT/Apache-2.0 | 0.17.17 | tests: the `.ics` output parses |
+| idb | https://crates.io/crates/idb | MIT/Apache-2.0 | 0.6.5 | IndexedDB in the app |
 | image | https://crates.io/crates/image | MIT OR Apache-2.0 | 0.25.10 | test frames, e2e screenshots, app icons (PNG, JPEG) |
 | imageproc | https://crates.io/crates/imageproc | MIT | 0.27.0 | test-frame degradations (blur, noise, rotation, perspective) |
 | jiff | https://crates.io/crates/jiff | Unlicense OR MIT | 1.1.0 | civil dates and timestamps; no time zone database |

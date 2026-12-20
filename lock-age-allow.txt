@@ -1,0 +1,3 @@
+# Known exceptions to the two-week rule, one a line: NAME VERSION  # why.
+# `cargo xtask lock-age` reports these and does not count them. Add one only
+# when no older release can be used, and say why. None so far.
