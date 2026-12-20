@@ -336,7 +336,7 @@ fn microcenter_gtin_only() {
     o.model = None;
     o.identity = IdentityBasis::ExactGtin;
     let v = eval("micro-center", &o, &ctx());
-    expect(&v, Outcome::WillMatch, &[]);
+    expect(&v, Outcome::CheckFirst, &[CompetitorListUnpublished]);
     assert!(!v.has(ModelNumberUnconfirmed));
 }
 
@@ -1030,8 +1030,8 @@ fn staples_store_complete_screenshot() {
     c.proof = ProofForm::Screenshot;
     expect(
         &eval("staples", &offer("office-depot"), &c),
-        Outcome::WillMatch,
-        &[],
+        Outcome::CheckFirst,
+        &[ProofFormatUnstated],
     );
 }
 
@@ -1142,41 +1142,30 @@ fn homedepot_black_friday_2026() {
     expect(&eval("home-depot", &o, &c), Outcome::WillMatch, &[]);
 }
 
-/// Staples doesn't match Black Friday or Cyber Monday offers: a price seen
-/// on one of those days stays out when asked about later.
+/// Staples excludes Black Friday and Cyber Monday offers, not the days: a
+/// regular price seen or asked about on either day is still matched.
 #[test]
 fn staples_black_friday_offers() {
     let (mut o, mut c) = (offer("office-depot"), ctx());
     on(date(2026, 11, 27), &mut o, &mut c);
     let v = eval("staples", &o, &c);
-    expect(&v, Outcome::WontMatch, &[HolidayBlackout]);
-    assert_eq!(
-        v.reason(HolidayBlackout).unwrap().text,
-        "Staples doesn't match competitors' Black Friday prices."
-    );
+    expect(&v, Outcome::WillMatch, &[]);
+    assert!(!v.has(HolidayBlackout));
     c.today = date(2026, 11, 28);
     c.now = noon(c.today);
     let v = eval("staples", &o, &c);
-    expect(&v, Outcome::WontMatch, &[HolidayBlackout, PriceNotCurrent]);
-    assert_eq!(
-        v.reason(HolidayBlackout).unwrap().text,
-        "This price was seen on 2026-11-27, and Staples doesn't match competitors' Black Friday prices."
-    );
+    expect(&v, Outcome::CheckFirst, &[PriceNotCurrent]);
+    assert!(!v.has(HolidayBlackout));
     // 22:00 on Black Friday at UTC-5 is the 28th in UTC: the shopper's
     // offset decides the day.
     o.observed_at = "2026-11-28T03:00:00Z".parse().unwrap();
     assert!(!eval("staples", &o, &c).has(HolidayBlackout));
     c.utc_offset_mins = -300;
-    assert!(eval("staples", &o, &c).has(HolidayBlackout));
+    assert!(!eval("staples", &o, &c).has(HolidayBlackout));
     on(date(2026, 11, 30), &mut o, &mut c);
     let v = eval("staples", &o, &c);
-    expect(&v, Outcome::WontMatch, &[HolidayBlackout]);
-    assert!(
-        v.reason(HolidayBlackout)
-            .unwrap()
-            .text
-            .contains("Cyber Monday")
-    );
+    expect(&v, Outcome::WillMatch, &[]);
+    assert!(!v.has(HolidayBlackout));
     on(date(2026, 12, 1), &mut o, &mut c);
     expect(&eval("staples", &o, &c), Outcome::WillMatch, &[]);
 }

@@ -842,20 +842,14 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [
-        {
-          "kind": "black_friday"
-        }
-      ],
+      "blackouts": [],
       "categories": [
         "electronics"
       ],
       "checked": "2026-12-20",
       "competitor_window_days": null,
       "competitors": [],
-      "exclude_deals": [
-        "limited_time_event"
-      ],
+      "exclude_deals": [],
       "exclude_retailers": [],
       "excluded": [
         "limited-time price reductions",
@@ -5816,14 +5810,7 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [
-        {
-          "kind": "black_friday"
-        },
-        {
-          "kind": "cyber_monday"
-        }
-      ],
+      "blackouts": [],
       "categories": [
         "electronics"
       ],
@@ -5845,7 +5832,7 @@
           "proof_override": null,
           "seller": "no_marketplace",
           "stock": "required",
-          "target": "any"
+          "target": "unnamed"
         }
       ],
       "exclude_deals": [
@@ -5876,8 +5863,7 @@
       "in_store": "yes",
       "limits": null,
       "local_ad_channels": [
-        "in_store",
-        "online"
+        "in_store"
       ],
       "local_ad_proof": null,
       "local_ads": "yes",
@@ -5937,14 +5923,7 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [
-        {
-          "kind": "black_friday"
-        },
-        {
-          "kind": "cyber_monday"
-        }
-      ],
+      "blackouts": [],
       "categories": [
         "electronics",
         "online"
@@ -6134,14 +6113,7 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [
-        {
-          "kind": "black_friday"
-        },
-        {
-          "kind": "cyber_monday"
-        }
-      ],
+      "blackouts": [],
       "categories": [
         "office supply"
       ],
@@ -6169,6 +6141,9 @@
       ],
       "exclude_deals": [
         "clearance",
+        "open_box",
+        "refurbished",
+        "used",
         "rebate",
         "limited_time_event",
         "special_order"
@@ -6765,14 +6740,7 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [
-        {
-          "kind": "black_friday"
-        },
-        {
-          "kind": "cyber_monday"
-        }
-      ],
+      "blackouts": [],
       "categories": [
         "office supply"
       ],
@@ -6996,6 +6964,9 @@
       ],
       "exclude_deals": [
         "clearance",
+        "open_box",
+        "refurbished",
+        "used",
         "rebate",
         "limited_time_event"
       ],
@@ -7021,8 +6992,7 @@
       "in_store": "yes",
       "limits": "One qualifying competitor price match per eligible product per customer per day; pre-tax price",
       "local_ad_channels": [
-        "in_store",
-        "online"
+        "in_store"
       ],
       "local_ad_proof": null,
       "local_ads": "yes",
@@ -7057,12 +7027,12 @@
           "photo": "accepted",
           "printed_ad": "accepted",
           "printout": "unstated",
-          "screenshot": "accepted"
+          "screenshot": "unstated"
         },
         "online": {
           "digital_ad": "unstated",
           "live_page": "unstated",
-          "photo": "unstated",
+          "photo": "refused",
           "printed_ad": "unstated",
           "printout": "unstated",
           "screenshot": "refused"

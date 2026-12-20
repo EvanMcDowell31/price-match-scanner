@@ -1,15 +1,9 @@
 id = "office-depot"
 scope = { rule = "unnamed", entries = ["Competitors (not named on the policy page)"], pins = ["not named on the policy page"] }
 identity = { rule = "model_required", pins = ["new, identical item: same model number, features and warranty"] }
-exclude_deals = { kinds = ["clearance", "rebate", "special_order", "limited_time_event"], pins = ["closeout, clearance, liquidation", "competitors' mail-in rebates", "special orders", "holiday sale offers including Black Friday and Cyber Monday"] }
-
-[[blackouts]]
-kind = "black_friday"
-pins = ["holiday sale offers including Black Friday and Cyber Monday"]
-
-[[blackouts]]
-kind = "cyber_monday"
-pins = ["holiday sale offers including Black Friday and Cyber Monday"]
+# Holiday sale offers are a deal kind, not a blackout: a regular price on
+# Black Friday is still matched.
+exclude_deals = { kinds = ["clearance", "rebate", "special_order", "limited_time_event", "used", "open_box", "refurbished"], pins = ["closeout, clearance, liquidation", "competitors' mail-in rebates", "special orders", "holiday sale offers including Black Friday and Cyber Monday", "new, identical, in stock"] }
 
 [proof.in_store]
 live_page = "accepted"

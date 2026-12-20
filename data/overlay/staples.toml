@@ -1,27 +1,26 @@
 id = "staples"
 scope = "named"
 identity = { rule = "model_required", pins = ["identical: brand name, size, weight, color, quantity, model number, warranty"] }
-exclude_deals = { kinds = ["clearance", "rebate", "limited_time_event"], pins = ["closeout, clearance, liquidation", "competitors' mail-in rebates", "holiday sale offers including Black Friday and Cyber Monday"] }
-
-[[blackouts]]
-kind = "black_friday"
-pins = ["holiday sale offers including Black Friday and Cyber Monday"]
-
-[[blackouts]]
-kind = "cyber_monday"
-pins = ["holiday sale offers including Black Friday and Cyber Monday"]
+# Holiday sale offers are a deal kind, not a blackout: a regular price on
+# Black Friday is still matched.
+exclude_deals = { kinds = ["clearance", "rebate", "limited_time_event", "used", "open_box", "refurbished"], pins = ["closeout, clearance, liquidation", "competitors' mail-in rebates", "holiday sale offers including Black Friday and Cyber Monday", "new and in stock for shipping, delivery or pickup"] }
+# A local ad is an in-store price, which only Staples stores match: Staples.com
+# takes the competitor's website.
+local_ads = { channels = ["in_store"], pins = ["sold in store or online at an In-Store Qualifying Competitor", "Staples.com proof: competitor name, website and product details"] }
 
 # Store proof: ad, signage, a photo of signage, or an offer on a phone.
+# Screenshots count only "if complete, legible and verifiable", which the app
+# can't tell, so their stance is left out.
 [proof.in_store]
 live_page = "accepted"
 printed_ad = "accepted"
 photo = "accepted"
-screenshot = "accepted"
 pins = ["store proof: ad, signage, photo of signage, or online offer on a phone; screenshots accepted if complete, legible and verifiable"]
 
 [proof.online]
 screenshot = "refused"
-pins = ["Staples.com proof: competitor name, website and product details; no screenshots"]
+photo = "refused"
+pins = ["Staples.com proof: competitor name, website and product details; no screenshots", "Staples.com: Staples in-store prices except for BOPIS orders; screenshots or pictures"]
 
 # Every competitor: in stock.
 [[competitor]]

@@ -1,7 +1,6 @@
 id = "apple"
 window = { starts_from = "receipt", pins = ["from the date you receive your product"] }
-exclude_deals = { kinds = ["limited_time_event"], pins = ["limited-time price reductions", "special sales events such as Black Friday"] }
-
-[[blackouts]]
-kind = "black_friday"
-pins = ["special sales events such as Black Friday"]
+# The excluded "limited-time price reductions" and "special sales events such
+# as Black Friday" are Apple's own price cuts under its price protection; the
+# format has no key for exclusions from a store's own adjustments, so they are
+# left out rather than typed as competitor rules.

@@ -1,16 +1,13 @@
 id = "micro-center"
-scope = { rule = "any", entries = ["Most major retailers and manufacturer websites (none named)"], pins = ["We are able to price match most major retailers and manufacturer websites."] }
+# "Most major retailers": no list is published, so each competitor needs a check.
+scope = { rule = "unnamed", entries = ["Most major retailers and manufacturer websites (none named)"], pins = ["We are able to price match most major retailers and manufacturer websites."] }
 identity = { rule = "model_or_upc", pins = ["exact same model number and/or UPC"] }
 window = { starts_from = "purchase", pins = ["Own price drops are refunded within the return window, counted from the purchase date"] }
+# Special sales are a deal kind, not a blackout: a regular price on Black
+# Friday is still matched.
 exclude_deals = { kinds = ["limited_time_event", "clearance", "refurbished", "used", "open_box", "rebate", "coupon", "bundle"], pins = ["special sales such as Black Friday and Cyber Monday", "clearance", "refurbished, remanufactured, off-lease, pre-owned, open-box", "mail-in or instant rebates", "competitors' coupons, promos and bundles"] }
-
-[[blackouts]]
-kind = "black_friday"
-pins = ["special sales such as Black Friday and Cyber Monday"]
-
-[[blackouts]]
-kind = "cyber_monday"
-pins = ["special sales such as Black Friday and Cyber Monday"]
+# Local ads too are matched only at a Micro Center store.
+local_ads = { channels = ["in_store"], pins = ["printed page or webpage on a phone, at a Micro Center store"] }
 
 [proof.in_store]
 live_page = "accepted"
