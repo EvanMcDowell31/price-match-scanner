@@ -61,16 +61,29 @@ impl Config {
                 return Err(format!("{origin} is listed twice"));
             }
         }
-        if !config.relay_origin.is_empty() {
-            check_origin(&config.relay_origin)?;
-            if seen.contains(config.relay_origin.as_str()) {
-                return Err(format!(
-                    "{} is both an API and the relay",
-                    config.relay_origin
-                ));
-            }
-        }
+        config.check_relay_origin()?;
         Ok(config)
+    }
+
+    /// Replaces `relay_origin` for one build (`--relay-origin`): the end-to-end
+    /// tests use it to allow their fake relay. `""` clears it.
+    pub fn set_relay_origin(&mut self, origin: &str) -> Result<()> {
+        origin.clone_into(&mut self.relay_origin);
+        self.check_relay_origin()
+    }
+
+    fn check_relay_origin(&self) -> Result<()> {
+        if self.relay_origin.is_empty() {
+            return Ok(());
+        }
+        check_origin(&self.relay_origin)?;
+        if self.api_origins.contains(&self.relay_origin) {
+            return Err(format!(
+                "{} is both an API and the relay",
+                self.relay_origin
+            ));
+        }
+        Ok(())
     }
 
     /// The API origins, then the relay's when it is set.
@@ -393,6 +406,28 @@ relay_origin = ""
             ]
         );
         assert_eq!(config.relay_origin, "");
+    }
+
+    #[test]
+    fn the_relay_origin_can_be_replaced_for_one_build() {
+        let mut config = Config::parse(CONFIG).unwrap();
+        config
+            .set_relay_origin("https://relay.test.example")
+            .unwrap();
+        assert_eq!(
+            config.connect_origins().last(),
+            Some(&"https://relay.test.example")
+        );
+        for bad in [
+            "http://relay.test.example",
+            "https://relay.test.example/",
+            "https://*.test.example",
+            "https://world.openfoodfacts.org",
+        ] {
+            assert!(config.set_relay_origin(bad).is_err(), "{bad}");
+        }
+        config.set_relay_origin("").unwrap();
+        assert_eq!(config.connect_origins().len(), 2);
     }
 
     #[test]

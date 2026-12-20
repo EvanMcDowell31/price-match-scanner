@@ -27,18 +27,24 @@ type Result<T> = std::result::Result<T, String>;
 const DEFAULT_BASE: &str = "/price-match-scanner/";
 
 const USAGE: &str = "usage: cargo xtask dist [--base PATH] [--out DIR] [--features LIST]
+                        [--relay-origin ORIGIN]
 
   --base PATH      the path the site is served under, used for the manifest id
                    (default /price-match-scanner/); every URL in the site is relative
   --out DIR        where to write the site (default: dist/ in the workspace)
   --features LIST  pms-web features for a test build, such as test-clock, separated
-                   by commas or spaces (default: none, as in production)";
+                   by commas or spaces (default: none, as in production)
+  --relay-origin ORIGIN
+                   the relay's origin for this build only, in place of web/config.toml's
+                   relay_origin (for the end-to-end tests' fake relay)";
 
 struct Options {
     base: String,
     out: PathBuf,
     /// Features of pms-web alone; pms-decoder builds with its defaults.
     features: Vec<String>,
+    /// Replaces `web/config.toml`'s `relay_origin` for this build.
+    relay_origin: Option<String>,
 }
 
 /// Runs the command with the arguments after its name.
@@ -68,6 +74,7 @@ fn parse_args(args: &[String]) -> Result<Option<Options>> {
     let mut base = DEFAULT_BASE.to_owned();
     let mut out = None;
     let mut features = Vec::new();
+    let mut relay_origin = None;
     let mut rest = args.iter();
     while let Some(arg) = rest.next() {
         let (flag, inline) = match arg.split_once('=') {
@@ -76,7 +83,7 @@ fn parse_args(args: &[String]) -> Result<Option<Options>> {
         };
         match flag {
             "-h" | "--help" => return Ok(None),
-            "--base" | "--out" | "--features" => {
+            "--base" | "--out" | "--features" | "--relay-origin" => {
                 let value = match inline {
                     Some(value) => value,
                     None => rest
@@ -87,6 +94,7 @@ fn parse_args(args: &[String]) -> Result<Option<Options>> {
                 match flag {
                     "--base" => base = value,
                     "--out" => out = Some(PathBuf::from(value)),
+                    "--relay-origin" => relay_origin = Some(value),
                     _ => features.extend(feature_names(&value)?),
                 }
             }
@@ -99,6 +107,7 @@ fn parse_args(args: &[String]) -> Result<Option<Options>> {
         base,
         out,
         features,
+        relay_origin,
     }))
 }
 
@@ -133,7 +142,10 @@ fn dist(options: &Options) -> Result<()> {
     let root = workspace_root();
     let version = lock::bindgen_version(&read_text(&root.join("Cargo.lock"))?)?;
     let web = root.join("web");
-    let config = site::Config::load(&web.join("config.toml"))?;
+    let mut config = site::Config::load(&web.join("config.toml"))?;
+    if let Some(origin) = &options.relay_origin {
+        config.set_relay_origin(origin)?;
+    }
     let home = home_dir();
     let built = wasm::build(&root, home.as_deref(), &options.features)?;
     println!("xtask dist: wasm-bindgen {version} (the library and the crate match in Cargo.lock)");
@@ -151,6 +163,10 @@ fn dist(options: &Options) -> Result<()> {
         String::new()
     } else {
         format!(", pms-web features {}", options.features.join(","))
+    };
+    let features = match &options.relay_origin {
+        Some(origin) => format!("{features}, relay origin {origin}"),
+        None => features,
     };
     println!(
         "xtask dist: wrote {} (base {}, VERSION {}{features})\n",
@@ -263,6 +279,19 @@ mod tests {
             assert!(err.contains("pms-web's own feature names"), "{bad}: {err}");
         }
         assert!(parse_args(&args(&["--features"])).is_err());
+    }
+
+    #[test]
+    fn the_relay_origin_flag_is_checked_when_the_site_is_built() {
+        assert_eq!(parse_args(&[]).unwrap().unwrap().relay_origin, None);
+        let options = parse_args(&args(&["--relay-origin", "https://relay.test.example"]))
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            options.relay_origin.as_deref(),
+            Some("https://relay.test.example")
+        );
+        assert!(parse_args(&args(&["--relay-origin"])).is_err());
     }
 
     #[test]
