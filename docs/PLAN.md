@@ -353,9 +353,12 @@ The core type:
 ```
 Policy { matches_competitors: Tri, matches_own_online: Tri, in_store: Tri, online: Tri,
   competitors: Vec<CompetitorRule{ target: Named(RetailerId)|Any|AnyWithStores|Unnamed|CaseByCase|ManufacturerDirect, channels, seller, stock, categories, membership_price, proof_override }>,
-  local_ads: Tri, exclude_retailers, exclude_deals, identity: ModelRequired|ModelOrUpc,
+  local_ads: Tri, local_ad_stores: Option<Any|Listed|Unnamed>, local_ad_miles: Option<u16>,
+  local_store_rule: Option<CompetitorRule>, refuses_competitors: Vec<Channel>,
+  exclude_retailers, exclude_deals, identity: ModelRequired|ModelOrUpc,
   proof: { in_store: ProofSet, online: ProofSet }, shipping, beat_bp: u16,
   own_window: { days: Option<u16>, starts_from, credit: Refund|StoreCredit }, competitor_window_days: Option<u16>,
+  competitor_window_note: Option<String>,
   member_tiers, holiday: Option<Holiday>, blackouts, limits, how_to_request, policy_url: Option<Url>,
   policy_updated: Option<Date>, checked: Date, status: Confirmed|Unconfirmed, quote, quote_source: Option<Url>,
   holiday_note: Option<String>, requirements: Vec<String>, excluded: Vec<String> }
@@ -432,10 +435,16 @@ Best Buy, in store. The offer: Amazon, sold by Amazon, in stock, $179.99, typed 
 1. **Unknown policy.** `matchesCompetitors` null, and the offer is not the store's own site, gives Check `PolicyUnclear`. GameStop, which has every field null, adds "no published policy found".
 2. **Own site.** If offer.competitor equals the store, use `matchesOwnOnline` and the own-site overlay (Target's live-on-phone rule, Walmart's special-event exclusions, Walgreens and Michaels). false gives Block, null gives Check.
 3. **No competitor matching.** `matchesCompetitors:false` gives Block `StoreDoesNotMatchCompetitors`, with the quote, plus the suggestion `CheckOwnSite` (the store's own search link).
+   - The refusal reaches only a side the row decides (`inStore` or `online` not null), or a side the overlay's `refuses_competitors` names with its pinned words (REI, Meijer and Ulta Beauty both sides, Sam's Club online, Amazon in store).
+   - On a side left open it gives Check `ChannelUnconfirmed` instead (Hobby Lobby, Toys"R"Us and Wayfair in store).
 4. **Channel.** Store side: `inStore`/`online`. Competitor side: the overlay channels (Staples stores and Staples.com have different lists; Kohl's stores take only printed local ads). A mismatch gives Block `ChannelNotAccepted`.
 5. **Competitor scope:**
    - Named and on the list: ok.
-   - A local store's ad, if `localCompetitorAds`: ok, plus Info `LocalAreaRequired`.
+   - A local store's ad, if `localCompetitorAds`, goes by the overlay's `local_ads.stores`:
+     - `listed`: resolved like the store's online price, so a store off the list gives Block `NotOnCompetitorList` (Best Buy, BJ's, Staples).
+     - `any`: a named store keeps its own rule, and any other store's ad takes the `*` entry's terms; either way Info `LocalAreaRequired`.
+     - `unnamed`: a named store keeps its own rule; any other store's ad gives Info `LocalAreaRequired` plus Check `CompetitorListUnpublished` (Home Depot, O'Reilly, Advance, PetSmart).
+     - No `*` entry to fall back on gives Check `LocalAdsUnclear`. With `local_ads.miles` (Bass Pro 100, Fred Meyer 20), a covered ad also gets Check `DistanceUnconfirmed`.
    - `any`: ok.
    - `any_with_stores`: ok if the registry says `has_stores && !wholesale_club`.
    - `unnamed`: Check `CompetitorListUnpublished`.

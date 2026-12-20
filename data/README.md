@@ -2,7 +2,7 @@
 
 ## retailers.toml: the retailer registry
 
-Every store or competitor the app can name: the 51 retailers that have a researched policy row, plus the competitors those rows name (55 more, including four named stores with no web site and eBay, which appears in exclusions). The loader and resolver live in `pms-policy`.
+Every store or competitor the app can name: the 51 retailers that have a researched policy row, plus the competitors those rows name (57 more, including four named stores with no web site, eBay, which appears in exclusions, and RockAuto and Temu, which Advance and PetSmart refuse by name), 108 in all. The loader and resolver live in `pms-policy`.
 
 Each `[[retailer]]` has:
 
