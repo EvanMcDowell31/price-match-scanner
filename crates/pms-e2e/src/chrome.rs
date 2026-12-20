@@ -36,6 +36,7 @@ static ONE_BROWSER: Mutex<()> = Mutex::const_new(());
 #[derive(Clone, Debug, Default)]
 pub struct Launch {
     fake_camera: Option<PathBuf>,
+    deny_camera: bool,
     fixtures: Vec<Fixture>,
 }
 
@@ -52,6 +53,13 @@ impl Launch {
         self
     }
 
+    /// Refuses the camera, as a user who taps Don't Allow: getUserMedia
+    /// rejects with `NotAllowedError`.
+    pub fn deny_camera(mut self) -> Self {
+        self.deny_camera = true;
+        self
+    }
+
     /// Answers external requests that match `fixture`.
     pub fn fixture(mut self, fixture: Fixture) -> Self {
         self.fixtures.push(fixture);
@@ -61,8 +69,10 @@ impl Launch {
     /// The command-line flags beyond chromiumoxide's defaults (which
     /// include `--headless`). The profile is set separately.
     fn flags(&self) -> Result<Vec<(&'static str, String)>> {
+        // The fake prompt allows, or with "deny" refuses, every request.
+        let prompt = if self.deny_camera { "deny" } else { "" };
         let mut flags = vec![
-            ("use-fake-ui-for-media-stream", String::new()),
+            ("use-fake-ui-for-media-stream", prompt.to_owned()),
             ("use-fake-device-for-media-stream", String::new()),
             ("host-resolver-rules", HOST_RULES.to_owned()),
             ("no-proxy-server", String::new()),
