@@ -1,2 +1,7 @@
-# stub: typed rules pending
 id = "meijer"
+window = { kind = "sale_starts_within", credit = "refund", pins = ["within 10 days of purchase", "refunded to the original form of payment"] }
+
+# Marketplace products on meijer.com never qualify.
+[own_site]
+seller = "no_marketplace"
+pins = ["Marketplace products on meijer.com"]

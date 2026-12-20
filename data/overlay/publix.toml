@@ -1,2 +1,2 @@
-# stub: typed rules pending
+# No typed rules: the row has no price-match statement, only a competitor-coupon quote that has no key in the format.
 id = "publix"
