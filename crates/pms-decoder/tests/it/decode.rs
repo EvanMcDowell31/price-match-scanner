@@ -1,6 +1,8 @@
 //! `decode_luma` against pms-testkit renders, which never use a decoder.
 
-use pms_decoder::{DecodeOptions, Symbology, decode_luma};
+use std::ops::Range;
+
+use pms_decoder::{DecodeOptions, Decoded, Symbology, decode_luma};
 use pms_testkit::corpus::{CLUTTER_FRAMES, CODES, POSITIVE_FRAMES, VARIANTS_PER_CODE};
 use pms_testkit::y4m::default_digits;
 use pms_testkit::{CorpusS, Expected, FrameKind, RenderOpts, encode, render};
@@ -84,18 +86,41 @@ fn clutter_and_wrong_check_digits_decode_to_nothing() {
     }
 }
 
+/// A white frame but for `rows`, which repeat the frame's middle row.
+fn strip(w: u32, h: u32, px: &[u8], rows: Range<usize>) -> Vec<u8> {
+    let (w, h) = (w as usize, h as usize);
+    let middle = &px[h / 2 * w..(h / 2 + 1) * w];
+    let mut out = vec![255; w * h];
+    for y in rows {
+        out[y * w..(y + 1) * w].copy_from_slice(middle);
+    }
+    out
+}
+
+/// In a 360-row frame, off scans rows 103, 114, ..., 257 and on scans every
+/// row from 72 to 287; neither scans the frame turned by 90 degrees.
 #[test]
-fn a_frame_turned_90_degrees_needs_try_harder() {
+fn try_harder_scans_every_row_of_the_middle_three_fifths() {
     let enc = encode(pms_testkit::Symbology::Ean13, "4006381333931").unwrap();
     let img = render(&enc, &RenderOpts::bench(2)).unwrap();
     let (w, h) = img.dimensions();
+    assert_eq!(h, 360);
+    let want = Some(Decoded {
+        text: "4006381333931".to_owned(),
+        symbology: Symbology::Ean13,
+    });
+    for rows in [104..114, 72..103, 258..288] {
+        let px = strip(w, h, img.as_raw(), rows.clone());
+        assert_eq!(decode_luma(w, h, &px, FAST), None, "off, rows {rows:?}");
+        assert_eq!(decode_luma(w, h, &px, HARD), want, "on, rows {rows:?}");
+    }
+    for rows in [0..72, 288..360] {
+        let px = strip(w, h, img.as_raw(), rows.clone());
+        assert_eq!(decode_luma(w, h, &px, HARD), None, "on, rows {rows:?}");
+    }
     let turned = rotate90(w, h, img.as_raw());
     assert_eq!(decode_luma(h, w, &turned, FAST), None);
-    let got = decode_luma(h, w, &turned, HARD).unwrap();
-    assert_eq!(
-        (got.text.as_str(), got.symbology),
-        ("4006381333931", Symbology::Ean13)
-    );
+    assert_eq!(decode_luma(h, w, &turned, HARD), None);
 }
 
 #[test]

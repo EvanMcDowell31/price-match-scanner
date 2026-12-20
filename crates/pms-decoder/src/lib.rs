@@ -14,8 +14,8 @@
 use std::collections::HashSet;
 
 use rxing::common::GlobalHistogramBinarizer;
-use rxing::oned::MultiFormatUPCEANReader;
-use rxing::{BinaryBitmap, DecodeHints, Luma8Source, Reader};
+use rxing::oned::{MultiFormatUPCEANReader, OneDReader};
+use rxing::{BinaryBitmap, DecodeHints, Luma8Source, LuminanceSource};
 use wasm_bindgen::prelude::wasm_bindgen;
 
 pub mod protocol;
@@ -31,9 +31,14 @@ pub use worker::start;
 /// How hard to look.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct DecodeOptions {
-    /// rxing's TryHarder: scan every row instead of the 15 around the middle,
-    /// and try the frame turned by 90 degrees. Slower; the scan loop sets it on
-    /// alternate frames (docs/PLAN.md 2.3).
+    /// Off: rxing's 15 rows around the middle, 1/32 of the height apart.
+    /// On: rxing's TryHarder row scan (rows 1/256 of the height apart, at
+    /// least 1), held to the middle three fifths of the frame and without its
+    /// retry on the frame turned by 90 degrees. Slower; the scan loop sets it
+    /// on alternate frames (docs/PLAN.md 2.3). Gate G1 chose this: rows near
+    /// the top and bottom edges added misreads on clutter but no reads, and the
+    /// page sends the wide guide box (2.4), where a turned code doesn't fit.
+    /// `bench/decoder-report-*.md` has the numbers.
     pub try_harder: bool,
 }
 
@@ -61,12 +66,22 @@ pub fn decode_luma(width: u32, height: u32, luma: &[u8], opts: DecodeOptions) ->
     }
     // Refuses a length other than width * height; borrows, never copies.
     let source = Luma8Source::new_with_slice(luma, width, height).ok()?;
+    let rows = if opts.try_harder {
+        // The middle three fifths of the rows, as a view.
+        let (width, height) = (usize::try_from(width).ok()?, usize::try_from(height).ok()?);
+        let top = height / 5;
+        source.crop(0, top, width, height - 2 * top).ok()?
+    } else {
+        source
+    };
     // For rows, rxing's HybridBinarizer is this binarizer (it differs only in
     // the 2D matrix, which 1D readers never ask for), so use it directly.
-    let mut bitmap = BinaryBitmap::new(GlobalHistogramBinarizer::new(source));
+    let mut bitmap = BinaryBitmap::new(GlobalHistogramBinarizer::new(rows));
     let hints = hints(opts.try_harder);
+    // The row scan alone: `decode_with_hints` would add, under TryHarder, a
+    // second scan of the frame turned by 90 degrees.
     let result = MultiFormatUPCEANReader::new(&hints)
-        .decode_with_hints(&mut bitmap, &hints)
+        ._do_decode(&mut bitmap, &hints)
         .ok()?;
     let symbology = Symbology::from_format(*result.getBarcodeFormat())?;
     Some(Decoded {
