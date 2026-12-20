@@ -94,6 +94,24 @@ fn domains_resolve_first_then_names() {
 }
 
 #[test]
+fn path_templates_get_one_encoded_segment() {
+    let query = SearchQuery {
+        text: Some("65\" TV/Stand + Mount ?#&=%é"),
+        upc: None,
+    };
+    let encoded = "65%22%20TV%2FStand%20%2B%20Mount%20%3F%23%26%3D%25%C3%A9";
+    for (retailer, prefix) in [
+        ("home-depot", "https://www.homedepot.com/s/"),
+        ("macys", "https://www.macys.com/shop/featured/"),
+        ("sams-club", "https://www.samsclub.com/s/"),
+    ] {
+        let links = table().search_links(&id(retailer), &query);
+        assert_eq!(links.len(), 1, "{retailer}");
+        assert_eq!(links[0].url, format!("{prefix}{encoded}"), "{retailer}");
+    }
+}
+
+#[test]
 fn search_links_fill_the_registry_template() {
     let links = table().search_links(
         &id("best-buy"),

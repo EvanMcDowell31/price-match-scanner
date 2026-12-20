@@ -24,7 +24,8 @@ pub struct Retailer {
     pub domains: Vec<String>,
     /// Other spellings, written naturally; matching normalises both sides.
     pub aliases: Vec<String>,
-    /// Has US stores a shopper can walk into.
+    /// Sells this kind of merchandise in stores a shopper can walk into.
+    /// Amazon is false.
     pub has_stores: bool,
     /// A membership-price club (Costco, Sam's Club, BJ's).
     pub wholesale_club: bool,

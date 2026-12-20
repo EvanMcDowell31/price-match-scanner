@@ -149,14 +149,14 @@ impl Table {
             return Vec::new();
         };
         let mut links = Vec::new();
-        if let Some(text) = non_blank(query.text) {
+        if let Some(text) = usable(query.text) {
             links.push(SearchLink {
                 kind: SearchKind::Text,
                 url: fill(&search.text, text),
                 verified: search.verified,
             });
         }
-        if let Some(upc) = non_blank(query.upc) {
+        if let Some(upc) = usable(query.upc) {
             let template = search.upc.as_deref().unwrap_or(&search.text);
             links.push(SearchLink {
                 kind: SearchKind::Upc,
@@ -195,8 +195,9 @@ pub struct SearchLink {
     pub verified: bool,
 }
 
-/// Everything but the unreserved characters of RFC 3986, so a query becomes
-/// one opaque component (space → `%20`).
+/// Everything but the unreserved characters of RFC 3986, so the query fills
+/// a path segment (`/s/{q}`) and a query value (`?st={q}`) alike: space →
+/// `%20`, never `+`; `/` → `%2F`; `+`, `?`, `#`, `&`, `=` and `%` encoded too.
 const QUERY: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
     .remove(b'.')
@@ -208,8 +209,11 @@ fn fill(template: &str, query: &str) -> String {
     template.replacen("{q}", &encoded, 1)
 }
 
-fn non_blank(s: Option<&str>) -> Option<&str> {
-    s.map(str::trim).filter(|s| !s.is_empty())
+/// The trimmed query, unless it is blank or a dot segment (`.` or `..`),
+/// which a browser would resolve away in a path template.
+fn usable(s: Option<&str>) -> Option<&str> {
+    s.map(str::trim)
+        .filter(|s| !s.is_empty() && *s != "." && *s != "..")
 }
 
 #[cfg(test)]
@@ -289,6 +293,16 @@ mod tests {
             },
         );
         assert!(blank.is_empty());
+        for dots in [".", " .. "] {
+            let q = SearchQuery {
+                text: Some(dots),
+                upc: Some(dots),
+            };
+            assert!(
+                t.search_links(&RetailerId::new("plain").unwrap(), &q)
+                    .is_empty()
+            );
+        }
     }
 
     #[test]

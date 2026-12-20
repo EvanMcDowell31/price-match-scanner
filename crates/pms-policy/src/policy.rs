@@ -49,7 +49,8 @@ pub enum Target {
     Named(RetailerId),
     /// Any retailer.
     Any,
-    /// Any retailer with US stores that isn't a wholesale club.
+    /// Any retailer that sells this kind of merchandise in stores a shopper
+    /// can walk into (registry `has_stores`) and isn't a wholesale club.
     AnyWithStores,
     /// Competitors qualify, but the policy doesn't name them.
     Unnamed,
