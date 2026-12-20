@@ -1,3 +1,8 @@
-# stub: typed rules pending
 id = "bh-photo"
 scope = { rule = "case_by_case", entries = ["Any competitor (case by case; none named)"], pins = ["case by case", "at B&H's discretion"] }
+window = { starts_from = "delivery", credit = "refund", pins = ["30 days from the delivery date", "credit goes to the original tender"] }
+
+[[competitor]]
+match = "*"
+stock = "required"
+pins = ["immediately available product"]

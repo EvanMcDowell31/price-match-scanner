@@ -1,2 +1,21 @@
-# stub: typed rules pending
 id = "newegg"
+scope = "named"
+identity = { rule = "model_required", pins = ["exact same item: model number, item number, specifications"] }
+window = { starts_from = "purchase", credit = "store_credit", pins = ["within 7 calendar days of your purchase", "credit comes as a Newegg Customer Care card"] }
+exclude_deals = { kinds = ["rebate", "coupon", "bundle", "clearance", "open_box", "refurbished", "limited_time_event"], pins = ["items free as a gift or with a rebate, coupon, promotional gift card or credit", "bundles and financing offers", "clearance or closeout", "open box or refurbished", "FantasTech Sale, Black Friday, Cyber Monday, Doorbusters and Shell Shocker prices"] }
+
+[[blackouts]]
+kind = "black_friday"
+pins = ["FantasTech Sale, Black Friday, Cyber Monday, Doorbusters and Shell Shocker prices"]
+
+[[blackouts]]
+kind = "cyber_monday"
+pins = ["FantasTech Sale, Black Friday, Cyber Monday, Doorbusters and Shell Shocker prices"]
+
+# Matching Newegg.com's own price: Newegg's own stock, in stock, never Marketplace.
+[own_site]
+channels = ["online"]
+seller = "first_party_only"
+stock = "required"
+exclude_deals = ["rebate", "coupon", "bundle", "clearance", "open_box", "refurbished", "limited_time_event"]
+pins = ["item sold and shipped by Newegg on Newegg.com", "third-party Marketplace sellers on Newegg.com", "item in stock", "items free as a gift or with a rebate, coupon, promotional gift card or credit", "bundles and financing offers", "clearance or closeout", "open box or refurbished", "FantasTech Sale, Black Friday, Cyber Monday, Doorbusters and Shell Shocker prices"]

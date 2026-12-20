@@ -1,3 +1,24 @@
-# stub: typed rules pending
 id = "office-depot"
 scope = { rule = "unnamed", entries = ["Competitors (not named on the policy page)"], pins = ["not named on the policy page"] }
+identity = { rule = "model_required", pins = ["new, identical item: same model number, features and warranty"] }
+exclude_deals = { kinds = ["clearance", "rebate", "special_order", "limited_time_event"], pins = ["closeout, clearance, liquidation", "competitors' mail-in rebates", "special orders", "holiday sale offers including Black Friday and Cyber Monday"] }
+
+[[blackouts]]
+kind = "black_friday"
+pins = ["holiday sale offers including Black Friday and Cyber Monday"]
+
+[[blackouts]]
+kind = "cyber_monday"
+pins = ["holiday sale offers including Black Friday and Cyber Monday"]
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+photo = "accepted"
+pins = ["printed ad, printed in-store signage, receipt, picture of in-store signage, or online offer on a phone"]
+
+[[competitor]]
+match = "*"
+seller = "no_marketplace"
+stock = "required"
+pins = ["not Marketplace items sold or shipped by third parties", "in stock and available at the advertised price"]

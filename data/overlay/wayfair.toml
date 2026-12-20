@@ -1,2 +1,2 @@
-# stub: typed rules pending
+# No typed rules: the row says "We do not price match." and sets both match flags to false.
 id = "wayfair"

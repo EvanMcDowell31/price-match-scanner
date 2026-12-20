@@ -1,2 +1,7 @@
-# stub: typed rules pending
 id = "apple"
+window = { starts_from = "receipt", pins = ["from the date you receive your product"] }
+exclude_deals = { kinds = ["limited_time_event"], pins = ["limited-time price reductions", "special sales events such as Black Friday"] }
+
+[[blackouts]]
+kind = "black_friday"
+pins = ["special sales events such as Black Friday"]

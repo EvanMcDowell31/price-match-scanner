@@ -1,2 +1,7 @@
-# stub: typed rules pending
 id = "ikea"
+window = { starts_from = "purchase", pins = ["The purchase must be made within the last 90 days"] }
+
+[[member_tiers]]
+name = "IKEA Family"
+own_window_days = 90
+pins = ["90 days if the IKEA Family card was used"]

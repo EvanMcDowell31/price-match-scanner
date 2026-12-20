@@ -1,2 +1,50 @@
-# stub: typed rules pending
 id = "staples"
+scope = "named"
+identity = { rule = "model_required", pins = ["identical: brand name, size, weight, color, quantity, model number, warranty"] }
+exclude_deals = { kinds = ["clearance", "rebate", "limited_time_event"], pins = ["closeout, clearance, liquidation", "competitors' mail-in rebates", "holiday sale offers including Black Friday and Cyber Monday"] }
+
+[[blackouts]]
+kind = "black_friday"
+pins = ["holiday sale offers including Black Friday and Cyber Monday"]
+
+[[blackouts]]
+kind = "cyber_monday"
+pins = ["holiday sale offers including Black Friday and Cyber Monday"]
+
+# Store proof: ad, signage, a photo of signage, or an offer on a phone.
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+photo = "accepted"
+screenshot = "accepted"
+pins = ["store proof: ad, signage, photo of signage, or online offer on a phone; screenshots accepted if complete, legible and verifiable"]
+
+[proof.online]
+screenshot = "refused"
+pins = ["Staples.com proof: competitor name, website and product details; no screenshots"]
+
+# Every competitor: in stock.
+[[competitor]]
+match = "*"
+stock = "required"
+pins = ["new and in stock for shipping, delivery or pickup"]
+
+# Stores and Staples.com, no marketplace products.
+[[competitor]]
+match = ["officedepot.com", "target.com", "walmart.com", "bestbuy.com", "amazon.com"]
+channels = ["in_store", "online"]
+seller = "no_marketplace"
+pins = ["Staples stores and Staples.com; not marketplace products sold or shipped by third parties"]
+
+# Staples stores only.
+[[competitor]]
+match = ["fedex.com", "theupsstore.com"]
+channels = ["in_store"]
+pins = ["Staples stores only"]
+
+# Staples.com only, no marketplace products.
+[[competitor]]
+match = ["grainger.com", "quill.com", "wbmason.com", "uline.com"]
+channels = ["online"]
+seller = "no_marketplace"
+pins = ["Staples.com only; not marketplace products"]

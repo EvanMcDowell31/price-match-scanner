@@ -1,3 +1,38 @@
-# stub: typed rules pending
 id = "jcpenney"
 scope = { rule = "any", entries = ["Any retailer (advertised in-store and online prices)"], pins = ["any retailer’s in-store and online prices"] }
+identity = { rule = "model_required", pins = ["identical item: brand, style, color, quantity, size, model number, weight"] }
+exclude_deals = { kinds = ["bundle", "rebate", "clearance", "open_box", "used", "coupon", "member_price"], pins = ["free, special or bundled offers, rebates, discontinued, clearance, liquidation, closeout prices", "open box, display, outlet or used merchandise", "coupon-required or gift card offers", "club or loyalty card prices"] }
+
+# Matching JCPenney.com: no clearance, no online-only coupons.
+[own_site]
+exclude_deals = ["clearance", "coupon"]
+pins = ["JCPenney.com matching: clearance pricing and online-only coupons"]
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+digital_ad = "accepted"
+pins = ["complete original advertisement; photocopies and phone versions may be accepted"]
+
+[proof.online]
+live_page = "accepted"
+digital_ad = "accepted"
+pins = ["by phone: price valid in an online ad a JCPenney associate can open"]
+
+# Every competitor: in stock, no club or loyalty card prices.
+[[competitor]]
+match = "*"
+stock = "required"
+membership_price = "excluded"
+pins = ["competitor out of stock", "club or loyalty card prices"]
+
+[[competitor]]
+match = "any"
+channels = ["in_store", "online"]
+seller = "no_marketplace"
+pins = ["any retailer’s in-store and online prices", "not marketplaces, third-party sellers such as deal websites, or auctions"]
+
+[[competitor]]
+match = "amazon.com"
+seller = "first_party_only"
+pins = ["items sold by Amazon.com, not by a third party on Amazon.com"]
