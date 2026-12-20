@@ -1,2 +1,3 @@
-# stub: typed rules pending
+# No typed rules: the row says Costco matches no other retailer, and its 30-day
+# own-price window is the row's ownPriceDropWindowDays.
 id = "costco"

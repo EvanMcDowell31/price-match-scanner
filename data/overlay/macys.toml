@@ -1,2 +1,7 @@
-# stub: typed rules pending
+# Typed rules only for the lower-Macy's-price adjustment; the row states nothing on matching other retailers.
 id = "macys"
+
+[own_site]
+seller = "no_marketplace"
+exclude_deals = ["clearance"]
+pins = ["items sold and shipped by third-party sellers", "clearance items"]

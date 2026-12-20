@@ -1,3 +1,13 @@
-# stub: typed rules pending
 id = "kohls"
 scope = { rule = "any_with_stores", entries = ["Direct competitors: non-wholesale retailers with physical stores and an online presence (none named)"], pins = ["non-wholesale retailers with physical stores and an online presence"] }
+local_ads = { channels = ["in_store"], proof = { printed_ad = "required" }, pins = ["in store: printed copy of the competitor's local ad"] }
+
+# Kohl's stores take only printed local ads; online prices only on Kohls.com orders.
+[[competitor]]
+match = "any_with_stores"
+channels = ["online"]
+pins = ["Kohls.com orders only", "Kohl's stores do not match online prices"]
+
+[proof.online]
+live_page = "accepted"
+pins = ["Kohls.com: competitor's online price verifiable on its website"]

@@ -1,2 +1,18 @@
-# stub: typed rules pending
 id = "bjs"
+identity = { rule = "model_required", pins = ["identical brand, model number and color"] }
+shipping = { rule = "excluded", pins = ["services, including delivery and installation"] }
+exclude_deals = { kinds = ["clearance", "refurbished", "open_box", "limited_time_event"], pins = ["clearance, liquidation, refurbished, open box", "special daily or hourly sales"] }
+local_ads = { channels = ["in_store"], pins = ["In club: member services desk with a current ad"] }
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+pins = ["current ad or competitor website showing the lower price"]
+
+# All nine named competitors: TVs only, first-party, in stock.
+[[competitor]]
+match = "*"
+seller = "no_marketplace"
+stock = "required"
+categories = ["tv"]
+pins = ["TVs only; not marketplace or third-party sellers", "in stock for shipping or store pickup"]

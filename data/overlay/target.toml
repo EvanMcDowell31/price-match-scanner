@@ -1,2 +1,16 @@
-# stub: typed rules pending
 id = "target"
+identity = { rule = "model_required", pins = ["color, quantity, model number"] }
+
+# Target matches only its own site: proof live on a phone, never a screenshot or picture.
+[own_site]
+exclude_deals = ["clearance", "open_box", "refurbished", "used", "coupon", "bundle", "rebate"]
+proof = { live_page = "accepted", digital_ad = "accepted", screenshot = "refused", photo = "refused" }
+pins = [
+  "proof shown live on a mobile device",
+  "no screenshots or pictures",
+  "clearance, closeout, liquidation",
+  "damaged, used, open package, refurbished",
+  "Target Circle Bonuses, Target coupons",
+  "bundles, sales tax promotions",
+  "rebates and mail-in offers",
+]

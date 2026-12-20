@@ -1,2 +1,5 @@
-# stub: typed rules pending
 id = "nordstrom"
+
+[own_site]
+seller = "no_marketplace"
+pins = ["third-party sellers and Nordstrom Marketplace"]

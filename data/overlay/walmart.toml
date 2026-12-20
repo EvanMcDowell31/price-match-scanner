@@ -1,2 +1,14 @@
-# stub: typed rules pending
 id = "walmart"
+identity = { rule = "model_required", pins = ["identical item (size, model"] }
+
+# Walmart matches only Walmart.com: its own stock, no special events.
+[own_site]
+seller = "no_marketplace"
+stock = "required"
+exclude_deals = ["clearance", "rollback", "limited_time_event", "bundle", "rebate"]
+pins = [
+  "Walmart Marketplace and third-party sellers",
+  "in stock and available to buy on Walmart.com",
+  "clearance, Rollback, Black Friday, Cyber Monday, other limited-time promotions",
+  "bundles, instant rebates, mail-in offers",
+]
