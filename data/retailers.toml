@@ -37,7 +37,7 @@ id = "amazon"
 name = "Amazon"
 domains = ["amazon.com"]
 aliases = ["Amazon.com", "Amazon.com Inc"]
-has_stores = true
+has_stores = false
 wholesale_club = false
 search = { text = "https://www.amazon.com/s?k={q}", verified = false }
 

@@ -12,7 +12,7 @@ Each `[[retailer]]` has:
 | `name` | Display name. |
 | `domains` | Lower case, no scheme, no `www.`. The first is primary. Empty for a store with no site. |
 | `aliases` | Other spellings, written naturally; the resolver normalises both sides. |
-| `has_stores` | Has US physical stores. |
+| `has_stores` | Sells this kind of merchandise in US stores a shopper can walk into. False for online-first retailers whose stores are a side format (Amazon), so a policy that matches only competitors with stores doesn't count them. |
 | `wholesale_club` | Membership-price club (Costco, Sam's Club, BJ's). |
 | `search` | Optional. `text` is an `https://` check-live link with one `{q}`, on one of the retailer's own domains. `upc` may hold a separate UPC search. |
 
