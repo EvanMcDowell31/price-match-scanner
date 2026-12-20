@@ -47,7 +47,7 @@ fn the_real_registry_loads() {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/retailers.toml");
     let registry = Registry::from_toml(&std::fs::read_to_string(path).unwrap())
         .unwrap_or_else(|failures| panic!("{failures:#?}"));
-    assert_eq!(registry.retailers().len(), 106);
+    assert_eq!(registry.retailers().len(), 108);
 }
 
 #[test]

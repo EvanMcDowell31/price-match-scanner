@@ -78,7 +78,7 @@ fn replace_once(text: &mut String, from: &str, to: &str) {
 fn the_real_data_imports_cleanly() {
     let table = compile(&sources()).unwrap_or_else(|f| panic!("{f}"));
     assert_eq!(table.policies().len(), 51);
-    assert_eq!(table.retailers().len(), 106);
+    assert_eq!(table.retailers().len(), 108);
 }
 
 #[test]

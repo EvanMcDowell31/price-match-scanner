@@ -1,7 +1,7 @@
 id = "advance-auto-parts"
 scope = { rule = "unnamed", pins = ["Direct competitors are not named"] }
 exclude_deals = { kinds = ["clearance", "limited_time_event", "used", "refurbished", "open_box", "rebate", "member_price"], pins = ["clearance, flash sales, catalog, discontinued, damaged, used, refurbished, open-package or liquidation items", "mail-in offers and instant rebates", "paid membership club or loyalty prices"] }
-exclude_retailers = { retailers = ["ebay.com", "amazon.com"], pins = ["internet auction sites (e.g., eBay)", "(e.g., Rock Auto, Amazon, Walmart Marketplace)"] }
+exclude_retailers = { retailers = ["ebay.com", "amazon.com", "rockauto.com"], pins = ["internet auction sites (e.g., eBay)", "(e.g., Rock Auto, Amazon, Walmart Marketplace)"] }
 # "most of its direct competitors", none named: a local store's ad is a check.
 local_ads = { stores = "unnamed", channels = ["in_store"], pins = ["will price match most of its direct competitors", "In store, through an Advance Auto Parts team member"] }
 

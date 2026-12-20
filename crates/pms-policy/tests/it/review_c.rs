@@ -255,11 +255,15 @@ fn petsmart() {
         Outcome::CheckFirst,
         &[CompetitorListUnpublished],
     );
-    expect(
-        &eval("petsmart", &offer("ebay"), &ctx()),
-        Outcome::WontMatch,
-        &[NotOnCompetitorList],
-    );
+    // Temu is in the registry since T24F: "marketplaces (e.g., eBay,
+    // Amazon Marketplace, Walmart Marketplace, Temu)".
+    for refused in ["ebay", "temu"] {
+        expect(
+            &eval("petsmart", &offer(refused), &ctx()),
+            Outcome::WontMatch,
+            &[NotOnCompetitorList],
+        );
+    }
     let mut o = offer("walmart");
     o.seller = Seller::Marketplace;
     expect(

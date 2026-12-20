@@ -871,7 +871,7 @@ has_stores = false
 wholesale_club = false
 search = { text = "https://www.zappos.com/search?term={q}", verified = false }
 
-# ---- Named stores with no domain, and eBay (named in exclusions) ----
+# ---- Named stores with no domain, and the online sellers named in exclusions ----
 
 [[retailer]]
 id = "eastbay"
@@ -913,3 +913,19 @@ aliases = ["eBay.com"]
 has_stores = false
 wholesale_club = false
 search = { text = "https://www.ebay.com/sch/i.html?_nkw={q}", verified = false }
+
+[[retailer]]
+id = "rockauto"
+name = "RockAuto"
+domains = ["rockauto.com"]
+aliases = ["Rock Auto"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "temu"
+name = "Temu"
+domains = ["temu.com"]
+aliases = []
+has_stores = false
+wholesale_club = false

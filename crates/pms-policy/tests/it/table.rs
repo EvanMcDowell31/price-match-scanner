@@ -14,7 +14,7 @@ fn id(s: &str) -> RetailerId {
 fn the_embedded_table_parses() {
     let t = try_table().unwrap();
     assert_eq!(t.policies().len(), 51);
-    assert_eq!(t.retailers().len(), 106);
+    assert_eq!(t.retailers().len(), 108);
     let ids: Vec<&RetailerId> = t.policies().iter().map(|p| &p.id).collect();
     assert!(ids.is_sorted(), "policies in id order");
     for p in t.policies() {

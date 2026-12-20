@@ -256,7 +256,8 @@ fn advance_unnamed_competitors_no_marketplace() {
     o.seller = Seller::Unknown;
     let v = eval("advance-auto-parts", &p, &o, &ctx());
     expect(&v, Outcome::CheckFirst, &[SellerUnconfirmed]);
-    for refused in ["amazon", "ebay"] {
+    // RockAuto is in the registry since T24F, so the words refuse it too.
+    for refused in ["amazon", "ebay", "rockauto"] {
         let v = eval("advance-auto-parts", &p, &offer(refused), &ctx());
         expect(&v, Outcome::WontMatch, &[NotOnCompetitorList]);
     }

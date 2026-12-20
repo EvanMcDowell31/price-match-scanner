@@ -1,6 +1,6 @@
 id = "petsmart"
 scope = { rule = "unnamed", pins = ["Competitors are defined by category, not named"] }
-exclude_retailers = { retailers = ["ebay.com"], pins = ["marketplaces (e.g., eBay, Amazon Marketplace"] }
+exclude_retailers = { retailers = ["ebay.com", "temu.com"], pins = ["marketplaces (e.g., eBay, Amazon Marketplace, Walmart Marketplace, Temu)"] }
 exclude_deals = { kinds = ["clearance", "limited_time_event", "rebate"], pins = ["clearance, liquidation or other special-event prices", "rebates"] }
 # A local store's ad counts only from a direct seller of the four kinds, and
 # never from a closeout or discount outlet: the app can't tell, so a check.

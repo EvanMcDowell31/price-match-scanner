@@ -559,7 +559,8 @@
       ],
       "exclude_retailers": [
         "ebay",
-        "amazon"
+        "amazon",
+        "rockauto"
       ],
       "excluded": [
         "clearance, flash sales, catalog, discontinued, damaged, used, refurbished, open-package or liquidation items",
@@ -6704,7 +6705,8 @@
         "limited_time_event"
       ],
       "exclude_retailers": [
-        "ebay"
+        "ebay",
+        "temu"
       ],
       "excluded": [
         "marketplaces (e.g., eBay, Amazon Marketplace, Walmart Marketplace, Temu)",
@@ -9341,6 +9343,19 @@
     },
     {
       "aliases": [
+        "Rock Auto"
+      ],
+      "domains": [
+        "rockauto.com"
+      ],
+      "has_stores": false,
+      "id": "rockauto",
+      "name": "RockAuto",
+      "search": null,
+      "wholesale_club": false
+    },
+    {
+      "aliases": [
         "Sams Club",
         "Sam's Club Inc"
       ],
@@ -9450,6 +9465,17 @@
         "upc": null,
         "verified": false
       },
+      "wholesale_club": false
+    },
+    {
+      "aliases": [],
+      "domains": [
+        "temu.com"
+      ],
+      "has_stores": false,
+      "id": "temu",
+      "name": "Temu",
+      "search": null,
       "wholesale_club": false
     },
     {
