@@ -3473,7 +3473,13 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [],
+      "blackouts": [
+        {
+          "from": "2026-11-23",
+          "kind": "dates",
+          "to": "2026-12-05"
+        }
+      ],
       "categories": [
         "grocery",
         "general merchandise"
@@ -4071,7 +4077,11 @@
         "limited_time_event",
         "member_price"
       ],
-      "exclude_retailers": [],
+      "exclude_retailers": [
+        "costco",
+        "sams-club",
+        "bjs"
+      ],
       "excluded": [
         "Food, Pet, Laundry Care, Cleaning, Paper Products, Natural Choices, Candy, Adult Beverage, Tobacco, Health & Beauty Care, Pharmacy, Books & Magazines and Greeting Card departments",
         "Fred Meyer Jewelers, Fuel Centers and Seasonal Merchandise",
@@ -7448,7 +7458,13 @@
           "in_store"
         ],
         "exclude_deals": [
-          "limited_time_event"
+          "clearance",
+          "coupon",
+          "bundle",
+          "rebate",
+          "limited_time_event",
+          "rollback",
+          "member_price"
         ],
         "proof_override": {
           "digital_ad": "unstated",

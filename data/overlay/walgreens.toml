@@ -1,9 +1,11 @@
 id = "walgreens"
 identity = { rule = "model_required", pins = ["identical in brand name, description, size, weight, color, quantity and model number"] }
 
-# Stores match Walgreens.com's regular price only; a team member checks it.
+# Stores match Walgreens.com's regular price only, so every sale or promotional
+# price is out. A team member checks the price and screenshots and printouts are
+# refused, which leaves the live page.
 [own_site]
 channels = ["in_store"]
-exclude_deals = ["limited_time_event"]
+exclude_deals = ["clearance", "coupon", "bundle", "rebate", "limited_time_event", "rollback", "member_price"]
 proof = { live_page = "accepted", screenshot = "refused", printout = "refused" }
-pins = ["Walgreens stores will price match to Walgreens.com regular price", "online sale or promotional offers", "a Walgreens team member validates the price; screenshots and printouts are not accepted", "a team member checks the Walgreens.com regular price"]
+pins = ["Walgreens stores will price match to Walgreens.com regular price", "Walgreens.com regular price only", "online sale or promotional offers", "a Walgreens team member validates the price; screenshots and printouts are not accepted", "a team member checks the Walgreens.com regular price"]
