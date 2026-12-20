@@ -20,6 +20,7 @@ mod decimal;
 pub mod off;
 pub mod open_prices;
 mod types;
+pub mod upcitemdb;
 
 pub use types::{
     CacheStatus, HttpRequest, Method, RawOffer, RelayReply, SourceError, SourceReply, attribution,

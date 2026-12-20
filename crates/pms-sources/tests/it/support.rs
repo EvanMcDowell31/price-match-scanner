@@ -52,6 +52,11 @@ pub fn lego() -> Gtin14 {
     gtin_from_upc("673419404235")
 }
 
+/// An EAN-13 that is not a UPC-A: no 12-digit spelling, a 13-digit one.
+pub fn ean13_only() -> Gtin14 {
+    gtin_from_body("0400638133393")
+}
+
 /// A key with a leading digit other than 0 (a case pack): neither spelling.
 pub fn case_pack() -> Gtin14 {
     gtin_from_body("1400638133393")

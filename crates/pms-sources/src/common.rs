@@ -1,7 +1,7 @@
 //! Helpers the parsers share.
 
 use jiff::{Timestamp, civil, tz::Offset};
-use pms_core::{Product, ProductField, SourceId};
+use pms_core::{Gtin14, Product, ProductField, SourceId};
 
 use crate::SourceError;
 
@@ -44,6 +44,33 @@ pub(crate) fn clean(s: Option<&str>) -> Option<String> {
     s.map(str::trim)
         .filter(|s| !s.is_empty())
         .map(str::to_owned)
+}
+
+/// The few HTML entities that turn up in merchant names (`Farm &amp; Home`).
+pub(crate) fn decode_entities(s: &str) -> String {
+    s.replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&amp;", "&")
+}
+
+/// 12 to 14 digits and nothing else: a barcode, not a model number. Inlined
+/// until `pms_core::model::looks_like_upc` is merged.
+pub(crate) fn looks_like_upc(s: &str) -> bool {
+    (12..=14).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// A model number worth keeping: not empty, not the barcode in disguise.
+pub(crate) fn usable_model(model: Option<&str>, gtin: &Gtin14) -> Option<String> {
+    let m = clean(model)?;
+    let same_code = m.bytes().all(|b| b.is_ascii_digit())
+        && m.trim_start_matches('0') == gtin.as_str().trim_start_matches('0');
+    (!looks_like_upc(&m) && !same_code).then_some(m)
+}
+
+pub(crate) fn ts_from_secs(s: i64) -> Option<Timestamp> {
+    Timestamp::from_second(s).ok()
 }
 
 /// A day, as noon UTC, so no US time zone moves it to another date.
@@ -107,6 +134,34 @@ pub(crate) fn domain_of(text: &str) -> Option<String> {
     ok.then(|| host.to_owned())
 }
 
+/// A shipping line: "Free shipping", "$8.00 shipping", "US:::5.99 USD", "24.20".
+/// `None` when it names another currency or isn't a price.
+pub(crate) fn parse_shipping(text: &str, notes: &mut Vec<String>) -> Option<pms_core::Cents> {
+    let t = text.trim();
+    if t.is_empty() {
+        return None;
+    }
+    if t.to_ascii_lowercase().starts_with("free") {
+        return Some(pms_core::Cents::ZERO);
+    }
+    let amount = if t.contains(':') {
+        // "US:::5.99 USD" -> only US dollars.
+        let last = t.rsplit(':').next()?.trim();
+        let amount = last.strip_suffix("USD")?;
+        if !t.starts_with("US:") {
+            return None;
+        }
+        amount
+    } else {
+        t
+    };
+    let money = crate::decimal::parse_price_text(amount)?;
+    if money.rounded {
+        notes.push(format!("shipping rounded to cents: {t}"));
+    }
+    Some(money.cents)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -137,5 +192,28 @@ mod tests {
         );
         assert_eq!(domain_of("Groupon"), None);
         assert_eq!(domain_of("LEGO Brand Retail, Inc."), None);
+    }
+
+    #[test]
+    fn shipping_lines() {
+        let mut n = Vec::new();
+        assert_eq!(
+            parse_shipping("Free Shipping", &mut n),
+            Some(pms_core::Cents(0))
+        );
+        assert_eq!(
+            parse_shipping("US:::5.99 USD", &mut n),
+            Some(pms_core::Cents(599))
+        );
+        assert_eq!(parse_shipping("24.20", &mut n), Some(pms_core::Cents(2420)));
+        assert_eq!(
+            parse_shipping("$8.00 shipping", &mut n),
+            Some(pms_core::Cents(800))
+        );
+        assert_eq!(
+            parse_shipping("GB:Mainland UK:Standard:0.00 GBP", &mut n),
+            None
+        );
+        assert_eq!(parse_shipping("", &mut n), None);
     }
 }
