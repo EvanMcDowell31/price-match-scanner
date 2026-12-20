@@ -58,12 +58,13 @@ jobs:
         run: |
           set -euo pipefail
           cargo test --workspace --locked --exclude pms-e2e
-      - name: Policy table and third-party list
+      - name: Policy table, third-party list and icons
         shell: bash
         run: |
           set -euo pipefail
           cargo xtask policies --check
           cargo xtask third-party --check
+          cargo xtask icons --check
 
   site:
     needs: checks
