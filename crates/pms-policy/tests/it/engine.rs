@@ -410,8 +410,8 @@ fn bestbuy_deals() {
     o.deal_flags = vec![DealKind::Rebate];
     expect(
         &eval("best-buy", &o, &ctx()),
-        Outcome::CheckFirst,
-        &[DealUnstated],
+        Outcome::WontMatch,
+        &[DealExcluded],
     );
 }
 
@@ -999,8 +999,8 @@ fn officedepot_any_competitor() {
 fn jcpenney_any_retailer() {
     expect(
         &eval("jcpenney", &offer("kohls"), &ctx()),
-        Outcome::WillMatch,
-        &[],
+        Outcome::CheckFirst,
+        &[ProofFormatUnstated],
     );
 }
 

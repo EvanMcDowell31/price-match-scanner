@@ -1,13 +1,17 @@
 id = "bjs"
 identity = { rule = "model_required", pins = ["identical brand, model number and color"] }
-shipping = { rule = "excluded", pins = ["services, including delivery and installation"] }
-exclude_deals = { kinds = ["clearance", "refurbished", "open_box", "limited_time_event"], pins = ["clearance, liquidation, refurbished, open box", "special daily or hourly sales"] }
-local_ads = { channels = ["in_store"], pins = ["In club: member services desk with a current ad"] }
+shipping = { rule = "excluded", pins = ["services, including delivery and installation", "sales tax (TV price only)"] }
+exclude_deals = { kinds = ["clearance", "refurbished", "open_box", "used", "limited_time_event"], pins = ["clearance, liquidation, refurbished, open box", "Eligible TV: new in box", "special daily or hourly sales"] }
 
 [proof.in_store]
 live_page = "accepted"
 printed_ad = "accepted"
 pins = ["current ad or competitor website showing the lower price"]
+
+# BJs.com: Member Care by phone or chat, shown the competitor's website.
+[proof.online]
+live_page = "accepted"
+pins = ["current ad or competitor website showing the lower price", "BJs.com: Member Care by phone"]
 
 # All nine named competitors: TVs only, first-party, in stock.
 [[competitor]]

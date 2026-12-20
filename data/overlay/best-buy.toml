@@ -5,7 +5,7 @@ scope = "named"
 identity = { rule = "model_required", pins = ["identical: brand, model number, color; new"] }
 shipping = { rule = "excluded", pins = ["shipping and delivery charges"] }
 window = { starts_from = "receipt", pins = ["counted from the day you receive the product"] }
-exclude_deals = { kinds = ["clearance", "open_box", "refurbished", "coupon", "bundle"], pins = ["clearance, open-box, refurbished", "coupon offers", "bundles"] }
+exclude_deals = { kinds = ["clearance", "open_box", "refurbished", "used", "coupon", "bundle", "rebate", "limited_time_event"], pins = ["clearance, open-box, refurbished, pre-owned", "mail-in offers, coupon offers", "bundles", "Black Friday pricing, special daily or hourly sales"] }
 
 # Matching BestBuy.com in store: Best Buy's own stock, never Marketplace.
 [own_site]
@@ -40,7 +40,7 @@ pins = ["Marketplace products on BestBuy.com or competitor sites", "immediately 
 match = "amazon.com"
 seller = "first_party_only"
 stock = "required"
-pins = ["sold by Amazon, not a Marketplace seller", "immediately available"]
+pins = ["sold by Amazon, not a Marketplace seller; identical, new and immediately available"]
 
 [[competitor]]
 match = ["abt.com", "bhphotovideo.com", "target.com", "walmart.com"]

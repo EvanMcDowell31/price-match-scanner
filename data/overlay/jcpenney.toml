@@ -1,6 +1,7 @@
 id = "jcpenney"
 scope = { rule = "any", entries = ["Any retailer (advertised in-store and online prices)"], pins = ["any retailer’s in-store and online prices"] }
 identity = { rule = "model_required", pins = ["identical item: brand, style, color, quantity, size, model number, weight"] }
+shipping = { rule = "excluded", pins = ["shipping charges"] }
 exclude_deals = { kinds = ["bundle", "rebate", "clearance", "open_box", "used", "coupon", "member_price"], pins = ["free, special or bundled offers, rebates, discontinued, clearance, liquidation, closeout prices", "open box, display, outlet or used merchandise", "coupon-required or gift card offers", "club or loyalty card prices"] }
 
 # Matching JCPenney.com: no clearance, no online-only coupons.
@@ -8,10 +9,10 @@ exclude_deals = { kinds = ["bundle", "rebate", "clearance", "open_box", "used", 
 exclude_deals = ["clearance", "coupon"]
 pins = ["JCPenney.com matching: clearance pricing and online-only coupons"]
 
+# Store proof: the complete original ad. Photocopies and phone versions
+# only "may be accepted", so their stance is left out.
 [proof.in_store]
-live_page = "accepted"
 printed_ad = "accepted"
-digital_ad = "accepted"
 pins = ["complete original advertisement; photocopies and phone versions may be accepted"]
 
 [proof.online]

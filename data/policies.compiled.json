@@ -1836,8 +1836,11 @@
         "clearance",
         "open_box",
         "refurbished",
+        "used",
         "coupon",
-        "bundle"
+        "bundle",
+        "rebate",
+        "limited_time_event"
       ],
       "exclude_retailers": [],
       "excluded": [
@@ -2239,6 +2242,7 @@
         "clearance",
         "open_box",
         "refurbished",
+        "used",
         "limited_time_event"
       ],
       "exclude_retailers": [],
@@ -2260,7 +2264,8 @@
       "in_store": "yes",
       "limits": null,
       "local_ad_channels": [
-        "in_store"
+        "in_store",
+        "online"
       ],
       "local_ad_proof": null,
       "local_ads": "yes",
@@ -2299,7 +2304,7 @@
         },
         "online": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
+          "live_page": "accepted",
           "photo": "unstated",
           "printed_ad": "unstated",
           "printout": "unstated",
@@ -4913,8 +4918,8 @@
       "policy_url_off_site": false,
       "proof": {
         "in_store": {
-          "digital_ad": "accepted",
-          "live_page": "accepted",
+          "digital_ad": "unstated",
+          "live_page": "unstated",
           "photo": "unstated",
           "printed_ad": "accepted",
           "printout": "unstated",
@@ -4937,7 +4942,7 @@
         "by phone: price valid in an online ad a JCPenney associate can open",
         "price valid when presented"
       ],
-      "shipping": "unstated",
+      "shipping": "excluded",
       "status": "confirmed"
     },
     {
