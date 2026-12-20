@@ -15,5 +15,8 @@ mod laws;
 mod overlays;
 #[cfg(feature = "import")]
 mod registry;
+mod review_ab;
+mod review_c;
+mod review_d;
 mod table;
 mod windows;
