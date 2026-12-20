@@ -1,0 +1,13 @@
+HTTP/2 200 
+server: nginx
+date: Sun, 20 Dec 2026 17:07:23 GMT
+content-type: application/json
+content-length: 2963
+vary: Accept-Encoding
+allow: GET, POST
+x-frame-options: DENY
+vary: origin
+x-content-type-options: nosniff
+referrer-policy: same-origin
+cross-origin-opener-policy: same-origin
+

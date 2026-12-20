@@ -1,0 +1,187 @@
+{
+ "code": "OK",
+ "total": 1,
+ "offset": 0,
+ "items": [
+  {
+   "ean": "0009800895007",
+   "upc": "009800895007",
+   "title": "HAZELNUT SPREAD WITH COCOA, COCOA",
+   "brand": "Nutella",
+   "model": "009800895007",
+   "color": "Burgundy",
+   "size": "",
+   "category": "Food, Beverages & Tobacco > Food Items > Dips & Spreads",
+   "offers": [
+    {
+     "merchant": "Walgreens",
+     "domain": "walgreens.com",
+     "currency": "",
+     "list_price": "",
+     "price": 7.49,
+     "shipping": "US:::5.99 USD",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/1",
+     "updated_t": 1797568570
+    },
+    {
+     "merchant": "Newegg.com",
+     "domain": "newegg.com",
+     "currency": "",
+     "list_price": "",
+     "price": 12.85,
+     "shipping": "Free Shipping",
+     "condition": "New",
+     "availability": "Out of Stock",
+     "link": "https://example.com/offer/2",
+     "updated_t": 1541673835
+    },
+    {
+     "merchant": "UnbeatableSale.com",
+     "domain": "unbeatablesale.com",
+     "currency": "",
+     "list_price": 138.92,
+     "price": 98.98,
+     "shipping": "US:::13.20 USD",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/3",
+     "updated_t": 1691670069
+    },
+    {
+     "merchant": "Sears",
+     "domain": "sears.com",
+     "currency": "",
+     "list_price": "",
+     "price": 132.41,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/4",
+     "updated_t": 1425615528
+    },
+    {
+     "merchant": "Kmart",
+     "domain": "kmart.com",
+     "currency": "",
+     "list_price": "",
+     "price": 3.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/5",
+     "updated_t": 1471910694
+    },
+    {
+     "merchant": "Rakuten(Buy.com)",
+     "domain": "rakuten.com",
+     "currency": "",
+     "list_price": "",
+     "price": 410.68,
+     "shipping": "Free Shipping",
+     "condition": "New",
+     "availability": "Out of Stock",
+     "link": "https://example.com/offer/6",
+     "updated_t": 1482973540
+    },
+    {
+     "merchant": "Drugstore",
+     "domain": "drugstore.com",
+     "currency": "",
+     "list_price": 4.99,
+     "price": 4.49,
+     "shipping": "5.99",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/7",
+     "updated_t": 1482545230
+    },
+    {
+     "merchant": "Wal-Mart.com",
+     "domain": "walmart.com",
+     "currency": "",
+     "list_price": 4.97,
+     "price": 3.58,
+     "shipping": "5.99",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/8",
+     "updated_t": 1766383235
+    },
+    {
+     "merchant": "Target",
+     "domain": "target.com",
+     "currency": "",
+     "list_price": "",
+     "price": 4.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/9",
+     "updated_t": 1797336633
+    },
+    {
+     "merchant": "Shop.com",
+     "domain": "shop.com",
+     "currency": "",
+     "list_price": 95,
+     "price": 85.99,
+     "shipping": "US:::0.00 USD",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/10",
+     "updated_t": 1641719232
+    },
+    {
+     "merchant": "Albertsons",
+     "domain": "albertsons.com",
+     "currency": "",
+     "list_price": "",
+     "price": 0,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/11",
+     "updated_t": 1484640887
+    },
+    {
+     "merchant": "Pricefalls.com",
+     "domain": "pricefalls.com",
+     "currency": "",
+     "list_price": "",
+     "price": 71.39,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/12",
+     "updated_t": 1484933622
+    },
+    {
+     "merchant": "CVS",
+     "domain": "cvs.com",
+     "currency": "",
+     "list_price": "",
+     "price": 5.79,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/13",
+     "updated_t": 1724735050
+    },
+    {
+     "merchant": "Jet.com",
+     "domain": "jet.com",
+     "currency": "",
+     "list_price": "",
+     "price": 3.35,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/14",
+     "updated_t": 1562000572
+    }
+   ]
+  }
+ ]
+}

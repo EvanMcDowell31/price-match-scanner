@@ -1,0 +1,68 @@
+{
+ "code": "OK",
+ "total": 1,
+ "offset": 0,
+ "items": [
+  {
+   "ean": "0195950543698",
+   "upc": "195950543698",
+   "title": "Apple MFHP4LL-A AirPods Pro 3 Wireless Active Noise Cancelling Earbuds with Heart Rate Sensing Feature - White",
+   "brand": "Apple Inc",
+   "model": "MFHP4LL/A",
+   "color": "White",
+   "size": "",
+   "category": "",
+   "currency": "",
+   "offers": [
+    {
+     "merchant": "BrandsMart USA",
+     "domain": "brandsmartusa.com",
+     "currency": "",
+     "list_price": "",
+     "price": 249,
+     "shipping": "US:::0.00 USD",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/1",
+     "updated_t": 1770345454
+    },
+    {
+     "merchant": "UnbeatableSale.com",
+     "domain": "unbeatablesale.com",
+     "currency": "",
+     "list_price": 335.88,
+     "price": 258.37,
+     "shipping": "US:::12.62 USD",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/2",
+     "updated_t": 1794637399
+    },
+    {
+     "merchant": "WalMart Canada",
+     "domain": "walmart.ca",
+     "currency": "CAD",
+     "list_price": 589.99,
+     "price": 329.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/3",
+     "updated_t": 1794533166
+    },
+    {
+     "merchant": "Verizon",
+     "domain": "verizon.com",
+     "currency": "",
+     "list_price": "",
+     "price": 249,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/4",
+     "updated_t": 1793165030
+    }
+   ]
+  }
+ ]
+}

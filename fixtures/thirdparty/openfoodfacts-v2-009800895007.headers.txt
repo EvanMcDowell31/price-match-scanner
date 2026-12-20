@@ -1,0 +1,15 @@
+HTTP/2 200 
+server: nginx
+date: Sun, 20 Dec 2026 17:05:49 GMT
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+x-download-options: noopen
+x-xss-protection: 1; mode=block
+access-control-allow-origin: *
+access-control-allow-methods: HEAD, GET, PATCH, POST, PUT, OPTIONS
+access-control-allow-headers: DNT,User-Agent,X-User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,If-None-Match,Authorization
+access-control-expose-headers: Content-Length,Content-Range
+access-control-max-age: 1728000
+x-cache-status: MISS
+x-cache-status: MISS
+

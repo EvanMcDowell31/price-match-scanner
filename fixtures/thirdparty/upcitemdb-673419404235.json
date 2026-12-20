@@ -1,0 +1,164 @@
+{
+ "code": "OK",
+ "total": 1,
+ "offset": 0,
+ "items": [
+  {
+   "ean": "0673419404235",
+   "upc": "673419404235",
+   "title": "LEGO Botanicals Mini Orchid Building Set - Artificial  Fake Orchid for Home Decor  Adults Ages 18+ - Indoor Plant Decorations for Table  Desk  Office - Gift for Graduation - 10343",
+   "brand": "LEGO",
+   "model": "10343",
+   "color": "Multicolor",
+   "size": "",
+   "category": "",
+   "currency": "CAD",
+   "offers": [
+    {
+     "merchant": "LEGO Brand Retail, Inc.",
+     "domain": "LEGO Brand Retail, Inc.",
+     "currency": "CAD",
+     "list_price": "",
+     "price": 39.99,
+     "shipping": "5.95",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/1",
+     "updated_t": 1747097487
+    },
+    {
+     "merchant": "BrandsMart USA",
+     "domain": "brandsmartusa.com",
+     "currency": "",
+     "list_price": "",
+     "price": 29.99,
+     "shipping": "US:::0.00 USD",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/2",
+     "updated_t": 1770345444
+    },
+    {
+     "merchant": "Kohl's",
+     "domain": "kohls.com",
+     "currency": "",
+     "list_price": "",
+     "price": 29.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/3",
+     "updated_t": 1797148986
+    },
+    {
+     "merchant": "BOOKSAMILLION.COM",
+     "domain": "booksamillion.com",
+     "currency": "",
+     "list_price": "",
+     "price": 32.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/4",
+     "updated_t": 1787452227
+    },
+    {
+     "merchant": "UnbeatableSale.com",
+     "domain": "unbeatablesale.com",
+     "currency": "",
+     "list_price": 55.97,
+     "price": 39.15,
+     "shipping": "US:::5.98 USD",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/5",
+     "updated_t": 1794635335
+    },
+    {
+     "merchant": "Office Depot",
+     "domain": "officedepot.com",
+     "currency": "",
+     "list_price": "",
+     "price": 31.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/6",
+     "updated_t": 1797593880
+    },
+    {
+     "merchant": "Best Buy",
+     "domain": "bestbuy.com",
+     "currency": "",
+     "list_price": "",
+     "price": 29.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/7",
+     "updated_t": 1742883706
+    },
+    {
+     "merchant": "Wal-Mart.com",
+     "domain": "walmart.com",
+     "currency": "",
+     "list_price": 29,
+     "price": 23.95,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/8",
+     "updated_t": 1797197671
+    },
+    {
+     "merchant": "WalMart Canada",
+     "domain": "walmart.ca",
+     "currency": "CAD",
+     "list_price": "",
+     "price": 39.86,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/9",
+     "updated_t": 1794535236
+    },
+    {
+     "merchant": "GameStop, Inc.",
+     "domain": "gamestop.com",
+     "currency": "",
+     "list_price": "",
+     "price": 29.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/10",
+     "updated_t": 1780787768
+    },
+    {
+     "merchant": "Target",
+     "domain": "target.com",
+     "currency": "",
+     "list_price": "",
+     "price": 23.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/11",
+     "updated_t": 1797504255
+    },
+    {
+     "merchant": "Blain Farm & Fleet",
+     "domain": "farmandfleet.com",
+     "currency": "",
+     "list_price": 29.99,
+     "price": 23.99,
+     "shipping": "",
+     "condition": "New",
+     "availability": "",
+     "link": "https://example.com/offer/12",
+     "updated_t": 1787451807
+    }
+   ]
+  }
+ ]
+}
