@@ -757,6 +757,165 @@ textarea {
 /* == end card == */
 
 /* == purchases (T37) == */
+/* "I bought it" on the card, and the Purchases screen. A verdict-like state is
+   a word plus a mark, never colour alone. */
+.bought-form[hidden],
+.bought-open[hidden],
+.bought-home[hidden],
+.purchase-confirm[hidden],
+.purchase-delete[hidden] {
+  display: none;
+}
+
+.bought-field,
+.bought-channel {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.bought-field label,
+.bought-channel legend {
+  display: block;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.bought-field input[type="text"],
+.bought-field input[type="date"],
+.bought-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  min-height: 44px;
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+
+.bought-channel label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.bought-channel input[type="radio"] {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.bought-help {
+  color: var(--muted);
+}
+
+.card p.bought-error:empty {
+  display: none;
+}
+
+.card p.bought-error {
+  font-weight: 600;
+}
+
+.bought-home {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.bought-actions,
+.purchase-actions,
+.purchase-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.purchase-confirm p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.bought-actions button,
+.purchase-actions button,
+.purchase-confirm button {
+  flex: none;
+  max-width: 100%;
+}
+
+.purchases-list,
+.windows,
+.window-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.purchase {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.purchase p {
+  margin: 0 0 0.25rem;
+}
+
+.purchase-name {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.purchase-store {
+  font-weight: 600;
+}
+
+.windows {
+  margin: 0.75rem 0;
+}
+
+.window {
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 0.25rem solid var(--border);
+  background: var(--surface);
+}
+
+.window-open {
+  border-inline-start-color: var(--accent);
+}
+
+.window-closed .window-status {
+  text-decoration: none;
+  font-style: italic;
+}
+
+.window-title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.window-status {
+  font-weight: 700;
+}
+
+.window-notes {
+  color: var(--muted);
+}
+
+.window-notes li {
+  margin: 0 0 0.25rem;
+}
+
+.purchases-empty,
+.purchases-problem {
+  max-width: 40rem;
+}
 /* == end purchases == */
 
 /* == settings (T38) == */

@@ -20,6 +20,7 @@ use pms_policy::table;
 
 use crate::lookup::{CardData, card_data};
 use crate::route::{OfferId, Route};
+use crate::screens::purchases::{BoughtButton, BoughtSeed};
 use crate::state::use_app_state;
 use crate::ui::ScreenHeading;
 use crate::verdict::VerdictChip;
@@ -78,6 +79,7 @@ fn CardView(data: CardData) -> impl IntoView {
     wake::hold();
     on_cleanup(wake::release);
     let words = text::card_text(table(), &data, utc_offset_mins());
+    let bought = BoughtSeed::from_card(&data, table());
     let CardText {
         at_store,
         ask,
@@ -153,7 +155,7 @@ fn CardView(data: CardData) -> impl IntoView {
             {own_site.into_iter().map(|site| view! { <OwnSiteSection site /> }).collect_view()}
             <QrSection qr />
 
-            // T37: "I bought it"
+            <BoughtButton seed=bought />
         </article>
     }
 }
