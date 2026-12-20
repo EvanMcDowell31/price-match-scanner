@@ -21,6 +21,7 @@ mod decimal;
 pub mod keepa;
 pub mod off;
 pub mod open_prices;
+pub mod relay;
 pub mod searchapi;
 pub mod serper;
 mod types;

@@ -8,6 +8,7 @@ mod keepa;
 mod off;
 mod open_prices;
 mod searchapi;
+mod sentinel;
 mod serper;
 mod support;
 mod upcitemdb;
