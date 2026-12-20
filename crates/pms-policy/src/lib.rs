@@ -13,6 +13,7 @@
 #[cfg(all(feature = "import", target_arch = "wasm32"))]
 compile_error!("pms-policy's `import` feature is native only: the wasm build must not pull toml");
 
+pub mod engine;
 pub mod ics;
 pub mod policy;
 pub mod registry;
@@ -28,6 +29,10 @@ pub mod raw;
 #[cfg(feature = "import")]
 pub mod validate;
 
+pub use engine::{
+    Category, Ctx, DateRange, Outcome, Reason, ReasonCode, STORE_DECIDES, Severity, Suggestion,
+    Verdict, blackout_dates, evaluate, thanksgiving,
+};
 pub use policy::{
     Blackout, CompetitorRule, Credit, Holiday, Identity, MemberTier, MembershipPrice, OwnSiteRule,
     OwnWindow, Policy, Proof, ProofSet, ProofStance, SellerRule, Shipping, Status, StockRule,

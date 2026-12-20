@@ -7,8 +7,10 @@
 // here are test code too.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
+mod engine;
 #[cfg(feature = "import")]
 mod importer;
+mod laws;
 #[cfg(feature = "import")]
 mod overlays;
 #[cfg(feature = "import")]
