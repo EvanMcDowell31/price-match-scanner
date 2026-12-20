@@ -397,6 +397,164 @@ textarea {
 /* == end shell == */
 
 /* == scan (T33) == */
+/* The scan screen fills the shell's screen area: the video and its guide box
+   take what the controls leave between the header and the nav, and from an
+   aspect ratio of 3/4 up the controls sit beside the video. With large text
+   the controls take more room, the video keeps a minimum height, and the
+   page scrolls. The guide box is drawn here; frames are cut to its box. */
+.app-main:has(> .scan) {
+  display: flex;
+  flex-direction: column;
+}
+
+.scan {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.scan-view {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: min(11rem, 50vh);
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #000000;
+}
+
+.scan-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Barcode-shaped, in the middle; the rest of the picture is dimmed. */
+.scan-guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84%;
+  aspect-ratio: 2 / 1;
+  max-height: 80%;
+  transform: translate(-50%, -50%);
+  border: 3px solid #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.4);
+}
+
+.scan-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.scan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.scan-controls button {
+  flex: none;
+}
+
+.scan-toggle {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.scan-torch[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+  font-weight: 700;
+}
+
+.scan-torch[aria-pressed="true"]::after {
+  content: " on";
+}
+
+.scan-zoom {
+  flex: 1 1 10rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.scan-zoom input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.scan-status,
+.scan-result,
+.scan-message {
+  margin: 0;
+}
+
+.scan-result {
+  font-weight: 700;
+}
+
+.scan-typed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+}
+
+.scan-typed-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.scan-typed-row input {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.scan-typed-row button {
+  flex: none;
+}
+
+.scan-eight {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0.75rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.scan-eight legend {
+  padding: 0 0.25rem;
+  font-weight: 700;
+}
+
+.scan-eight button {
+  flex: none;
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .scan {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(min(14rem, 100%), 2fr);
+    align-items: stretch;
+  }
+
+  .scan-view {
+    min-height: min(11rem, 70vh);
+  }
+}
 /* == end scan == */
 
 /* == product (T35) == */
