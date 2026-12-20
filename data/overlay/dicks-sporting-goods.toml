@@ -11,9 +11,10 @@ screenshot = "refused"
 photo = "refused"
 pins = ["proof: the original print ad or the live URL; screenshots and photos are not accepted"]
 
+# Online requests share a link to the site or a digital ad: a print ad
+# isn't named for them.
 [proof.online]
 live_page = "accepted"
-printed_ad = "accepted"
 digital_ad = "accepted"
 screenshot = "refused"
 photo = "refused"

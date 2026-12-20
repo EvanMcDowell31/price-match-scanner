@@ -3,6 +3,7 @@ scope = { rule = "manufacturer_direct", entries = ["Manufacturer selling direct 
 status = { rule = "unconfirmed", pins = ["Possibly stale"] }
 quote_source = { url = "https://www.basspro.com/shop/en/pricematch", pins = ["https://www.basspro.com/shop/en/pricematch"] }
 exclude_deals = { kinds = ["limited_time_event", "rebate", "bundle", "clearance"], pins = ["flash sales or hot buys", "rebates, mail-in offers, free item or gift card with purchase, and other bundled offers", "clearance, wholesale or liquidation sales"] }
+exclude_retailers = { retailers = ["costco.com", "samsclub.com", "bjs.com"], pins = ["unauthorized sellers, membership clubs and wholesale distributors"] }
 
 [proof.in_store]
 live_page = "accepted"

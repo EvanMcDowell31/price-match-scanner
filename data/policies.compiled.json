@@ -336,9 +336,14 @@
         "clearance",
         "coupon",
         "rebate",
-        "limited_time_event"
+        "limited_time_event",
+        "member_price"
       ],
-      "exclude_retailers": [],
+      "exclude_retailers": [
+        "costco",
+        "sams-club",
+        "bjs"
+      ],
       "excluded": [
         "items sold by a third party",
         "misprinted ad prices",
@@ -360,7 +365,8 @@
       "in_store": "yes",
       "limits": "One per customer, per day, per item; no rain checks; price matching is pre-tax; can't be combined with Academy coupons.",
       "local_ad_channels": [
-        "in_store"
+        "in_store",
+        "online"
       ],
       "local_ad_proof": {
         "digital_ad": "unstated",
@@ -1349,7 +1355,11 @@
         "rebate",
         "limited_time_event"
       ],
-      "exclude_retailers": [],
+      "exclude_retailers": [
+        "costco",
+        "sams-club",
+        "bjs"
+      ],
       "excluded": [
         "flash sales or hot buys",
         "rebates, mail-in offers, free item or gift card with purchase, and other bundled offers",
@@ -3382,7 +3392,7 @@
           "digital_ad": "accepted",
           "live_page": "accepted",
           "photo": "refused",
-          "printed_ad": "accepted",
+          "printed_ad": "unstated",
           "printout": "unstated",
           "screenshot": "refused"
         }
@@ -7295,7 +7305,9 @@
         "rebate",
         "special_order"
       ],
-      "exclude_retailers": [],
+      "exclude_retailers": [
+        "ebay"
+      ],
       "excluded": [
         "third-party or marketplace sellers (e.g., eBay, Amazon Marketplace)",
         "used, refurbished or pre-owned versions",
