@@ -3,10 +3,12 @@
 //!
 //! Compiles for native and wasm targets and does no I/O.
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn builds() {
-        assert_eq!(env!("CARGO_PKG_NAME"), "pms-core");
-    }
-}
+pub mod gtin;
+pub mod money;
+pub mod offer;
+pub mod retailer;
+
+pub use gtin::{Gtin14, GtinError, check_digit};
+pub use money::Cents;
+pub use offer::*;
+pub use retailer::{RetailerId, RetailerIdError};
