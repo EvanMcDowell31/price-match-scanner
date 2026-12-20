@@ -2,7 +2,7 @@
 
 The lead audited three plans written independently by the lead, a deep-tier planning agent and a dev-tier planning agent (2026-12-20). The deep tier's plan is the base, below, unchanged. Section A lists the lead's decisions. **Where A and the body differ, A wins.**
 
-Research behind it: `~/Documents/Research/reports/Universal price match scanner.md` and the notes in `~/Documents/Research/research_notes/Universal price match scanner/` (owner's Mac only; CI never reads them).
+Research behind it: a research report, its notes and the bench, all kept outside the repo; CI never reads them. `data/research/PROVENANCE.md` names the files the policy rows came from.
 
 ## A. Audit decisions (lead, 2026-12-20)
 
@@ -288,10 +288,10 @@ Transitive crates (rxing-one-d-proc-derive, chrono, regex and so on) are checked
 
 ### 3.1 Inputs
 
-- **The two research files**, in `~/Documents/Research/research_notes/Universal price match scanner/`. Both were still being edited today, so line numbers will move.
+- **The two research files**, the policy notes kept outside the repo. Both were still being edited today, so line numbers will move.
   - `policies_general_electronics.md`: 20 retailer objects in its last ```json fence (lines 753–776 at 13:33). Since my first read, only Target's `excluded` and `notes` changed.
   - `policies_home_sporting_grocery.md`: 31 objects, with Fred Meyer separate from Kroger (fence lines 1347–2925, written 13:32). Its conventions (lines 1333–1345) define the nulls. For `onlineCompetitors`, [] means the retailer matches but names no sites, or doesn't match; null means unknown. A window of 0 means no adjustment; null means unknown. `checked` is 2026-12-20 on every row.
-- **Extraction.** `cargo xtask policies extract <md> <name>` copies the last fence verbatim to `data/research/<name>.json` and records the .md's path, SHA-256 and date in `PROVENANCE.md`. CI never reads the research folder.
+- **Extraction.** `cargo xtask policies extract <md> <name>` copies the last fence verbatim to `data/research/<name>.json` and records the .md's file name, SHA-256 and date in `PROVENANCE.md`. CI never reads the research folder.
 
 ### 3.2 Three layers
 
