@@ -1,0 +1,103 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  deploy:
+    if: >-
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.conclusion == 'success'
+        && github.event.workflow_run.event == 'push')
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Install the toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.100.1 --profile minimal -c clippy,rustfmt -t wasm32-unknown-unknown
+      - name: Build the production site
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo xtask dist --base /price-match-scanner/
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        with:
+          path: dist
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+      - name: Smoke test the live site
+        shell: bash
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          base="${PAGE_URL%/}/"
+          shopt -s nullglob
+          wasm_files=(dist/*.wasm)
+          if [ "${#wasm_files[@]}" -ne 2 ]; then
+            echo "expected 2 .wasm files in dist/, found ${#wasm_files[@]}" >&2
+            exit 1
+          fi
+          {
+            echo '### Smoke test'
+            echo
+            echo "Site: $base"
+            echo
+            echo '| URL | status | content-type | content-encoding |'
+            echo '| --- | --- | --- | --- |'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # Pages can take a minute to serve a new deploy: retry for up to 3 minutes.
+          check() {
+            local path="$1" want_type="${2:-}" headers status ctype enc attempt
+            headers="$RUNNER_TEMP/headers.txt"
+            for attempt in $(seq 1 36); do
+              status=$(curl -sS -o /dev/null -D "$headers" -w '%{http_code}' \
+                -H 'Accept-Encoding: gzip' "$base$path" || echo 000)
+              ctype=$(tr -d '\r' < "$headers" | grep -i '^content-type:' | tail -n 1 | cut -d' ' -f2- || true)
+              enc=$(tr -d '\r' < "$headers" | grep -i '^content-encoding:' | tail -n 1 | cut -d' ' -f2- || true)
+              if [ "$status" = 200 ] && { [ -z "$want_type" ] || [ "${ctype%%;*}" = "$want_type" ]; }; then
+                echo "| \`$path\` | $status | ${ctype:--} | ${enc:-none} |" >> "$GITHUB_STEP_SUMMARY"
+                echo "ok: $path ($status, ${ctype:--}, content-encoding: ${enc:-none})"
+                return 0
+              fi
+              echo "waiting for $path (attempt $attempt: status $status, content-type ${ctype:--})"
+              sleep 5
+            done
+            echo "| \`$path\` | $status | ${ctype:--} | ${enc:-none} |" >> "$GITHUB_STEP_SUMMARY"
+            echo "FAILED: $path never gave 200${want_type:+ with content-type $want_type} in 3 minutes" >&2
+            return 1
+          }
+
+          check ""
+          check "sw.js"
+          for file in "${wasm_files[@]}"; do
+            check "$(basename "$file")" application/wasm
+          done

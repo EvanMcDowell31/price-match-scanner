@@ -53,3 +53,26 @@ cargo build --release --locked --target wasm32-unknown-unknown -p pms-web -p pms
 | `crates/pms-e2e` | Headless Chromium tests and the static server for `dist/` |
 | `xtask/` | `cargo xtask dist`, `policies`, `lock-age`, `third-party`, `icons`, `serve` |
 | `docs/PLAN.md` | The plan |
+
+## CI
+
+Workflows are in `.github/workflows/`; every action is pinned by commit SHA. Nothing needs a secret.
+
+| Workflow | Runs | What |
+| --- | --- | --- |
+| `ci.yml` | push to `main`, pull requests, manual | Job `checks`: fmt, clippy (native, and wasm for the five wasm crates), `cargo test --workspace --exclude pms-e2e`, `xtask policies --check`, `xtask third-party --check`. Job `site` (after `checks`): the production `xtask dist` (budgets and absolute-path check; sizes go to the step summary), the `test-clock` build in `dist-e2e`, then `pms-e2e` in the pinned Chrome for Testing headless shell. A failed e2e run uploads `target/pms-e2e/` (screenshot, HTML, report). |
+| `deploy.yml` | after `CI` succeeds on a push to `main`, or manually on `main` | Builds the production dist and deploys it to Pages, then smoke-tests the live URL (200 for the page, `sw.js` and both wasm files; `application/wasm`; `content-encoding` in the summary). |
+| `lock-age.yml` | `Cargo.lock` or `lock-age-allow.txt` changes, manual | `cargo xtask lock-age` (calls the crates.io API). |
+| `decoder-gate.yml` | changes to the decoder, bench, testkit or `Cargo.lock`, manual | `cargo run -p pms-bench --release --locked -- gate`; uploads `bench/decoder-report-*`. |
+| `relay.yml` | relay-related changes | Relay tests and its image build. |
+
+Run the same steps locally (the gates above, plus):
+
+```sh
+cargo xtask policies --check && cargo xtask third-party --check
+cargo xtask dist --base /price-match-scanner/
+cargo xtask dist --base /price-match-scanner/ --features test-clock --out dist-e2e
+PMS_DIST=dist-e2e cargo test -p pms-e2e --locked -- --test-threads=1   # PMS_CHROME overrides the default headless shell
+```
+
+On the runner, Ubuntu 24.04 blocks the user namespaces Chrome's sandbox needs, so the `site` job runs `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0` first. Never add `--no-sandbox` to the harness. The headless shell is pinned by version and SHA-256 in `ci.yml`; bump both together.

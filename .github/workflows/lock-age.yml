@@ -1,0 +1,35 @@
+name: Lock age
+
+on:
+  push:
+    paths:
+      - Cargo.lock
+      - lock-age-allow.txt
+  pull_request:
+    paths:
+      - Cargo.lock
+      - lock-age-allow.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  lock-age:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Install the toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.100.1 --profile minimal -c clippy,rustfmt -t wasm32-unknown-unknown
+      - name: Check every release is at least two weeks old
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo xtask lock-age

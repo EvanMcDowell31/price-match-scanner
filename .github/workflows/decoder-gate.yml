@@ -1,0 +1,58 @@
+name: Decoder gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "crates/pms-decoder/**"
+      - "crates/pms-bench/**"
+      - "crates/pms-testkit/**"
+      - "Cargo.lock"
+  pull_request:
+    paths:
+      - "crates/pms-decoder/**"
+      - "crates/pms-bench/**"
+      - "crates/pms-testkit/**"
+      - "Cargo.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Install the toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.100.1 --profile minimal -c clippy,rustfmt -t wasm32-unknown-unknown
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25  # v5.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-${{ github.job }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ github.job }}-
+      - name: Run gate G1 (synthetic corpus)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo run -p pms-bench --release --locked -- gate
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: decoder-report
+          path: |
+            bench/decoder-report-*.json
+            bench/decoder-report-*.md
