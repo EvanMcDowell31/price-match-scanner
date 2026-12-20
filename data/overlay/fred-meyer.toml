@@ -14,5 +14,5 @@ pins = ["proof: current print ad, or the online price on the shopper's phone"]
 match = "*"
 seller = "first_party_only"
 stock = "required"
-categories = ["home", "apparel", "home electronics"]
+categories = ["home", "apparel", "home_electronics"]
 pins = ["Home, Apparel or Home Electronics items only", "no third-party sellers", "limited quantity, out of stock"]

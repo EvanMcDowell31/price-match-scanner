@@ -170,6 +170,26 @@ fn a_rule_without_pins_fails() {
 }
 
 #[test]
+fn a_category_outside_the_vocabulary_fails() {
+    let mut s = sources();
+    let overlay = s.overlay_mut("bjs").unwrap();
+    assert!(overlay.text.contains("categories = [\"tv\"]"));
+    overlay.text = overlay.text.replace(
+        "categories = [\"tv\"]",
+        "categories = [\"tv\", \"TVs\", \"tv\"]",
+    );
+    let failures = failures(&s);
+    assert_mentions(
+        &failures,
+        &[
+            "bjs",
+            "\"TVs\" is not a category name (one of home_electronics, tv,",
+        ],
+    );
+    assert_mentions(&failures, &["bjs", "\"tv\" is repeated"]);
+}
+
+#[test]
 fn an_unknown_competitor_fails() {
     let mut s = sources();
     edit_best_buy(

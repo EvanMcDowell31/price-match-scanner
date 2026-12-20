@@ -57,7 +57,9 @@
 //! channels = ["online"]
 //! seller = "first_party_only"
 //! stock = "required"
-//! categories = ["tv"]                   # empty or absent: not limited
+//! categories = ["tv"]                   # names from `Category::ALL` (home_electronics, tv, audio,
+//!                                       # computers, phones, cameras, video_games, home, apparel,
+//!                                       # grocery); empty or absent: not limited
 //! membership_price = "live_in_store_only" # accepted | excluded | live_in_store_only | unstated
 //! proof = { screenshot = "accepted" }   # overrides the channel's proof for the forms it names
 //! pins = ["…"]

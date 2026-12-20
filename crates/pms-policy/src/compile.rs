@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use jiff::civil::Date;
 use pms_core::{Channel, DealKind, RetailerId};
 
+use crate::engine::Category;
 use crate::overlay::{self, CompetitorOverlay, Overlay, ScopeKind};
 use crate::policy::{
     BOTH_CHANNELS, Blackout, CompetitorRule, MemberTier, OwnSiteRule, OwnWindow, Policy, Proof,
@@ -574,10 +575,16 @@ fn apply_competitor_overlays(
         let categories = entry.categories.as_ref().map(|list| {
             let mut out: Vec<String> = Vec::new();
             for cat in list {
-                if cat.trim().is_empty() || out.contains(cat) {
+                if Category::from_name(cat).is_none() {
+                    let names = Category::ALL.map(Category::name).join(", ");
                     c.fail(
                         &format!("{field}.categories"),
-                        format!("{cat:?} is empty or repeated"),
+                        format!("{cat:?} is not a category name (one of {names})"),
+                    );
+                } else if out.contains(cat) {
+                    c.fail(
+                        &format!("{field}.categories"),
+                        format!("{cat:?} is repeated"),
                     );
                 } else {
                     out.push(cat.clone());
