@@ -1,10 +1,11 @@
-//! Temp folders, a test page and raw HTTP for the tests.
+//! Temp folders, a test page, raw HTTP and saved output for the tests.
 
 #![allow(
     clippy::unwrap_used,
     reason = "test helpers: a failure here is the test's failure"
 )]
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -127,6 +128,32 @@ pub async fn get(origin: &str, path: &str) -> Response {
         headers,
         body: raw[end + 4..].to_vec(),
     }
+}
+
+/// The files the running test saved in its output folder, by name. The
+/// folder is then removed, so a passing run leaves nothing for CI to upload.
+pub fn take_output() -> BTreeMap<String, Vec<u8>> {
+    let dir = pms_e2e::test_output_dir();
+    let files = std::fs::read_dir(&dir)
+        .unwrap()
+        .map(|entry| {
+            let entry = entry.unwrap();
+            let name = entry.file_name().into_string().unwrap();
+            (name, std::fs::read(entry.path()).unwrap())
+        })
+        .collect();
+    std::fs::remove_dir_all(&dir).unwrap();
+    files
+}
+
+/// The text of the one saved file whose name ends with `suffix`.
+pub fn saved_text(files: &BTreeMap<String, Vec<u8>>, suffix: &str) -> String {
+    let found: Vec<_> = files
+        .iter()
+        .filter(|(name, _)| name.ends_with(suffix))
+        .collect();
+    assert_eq!(found.len(), 1, "{:?}", files.keys());
+    String::from_utf8_lossy(found[0].1).into_owned()
 }
 
 /// A grey Y4M clip (`C420jpeg`, 30 fps) for the fake camera.

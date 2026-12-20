@@ -13,6 +13,10 @@
 //!   no host but `127.0.0.1` resolves.
 //! - [`Tab`] collects CSP violations and console errors, and waits on
 //!   promises built from MutationObserver or page events, never by sleeping.
+//! - When a wait, click or check fails, the tab saves a screenshot, its HTML
+//!   and a report in the test's folder, `target/pms-e2e/<test>/`
+//!   ([`test_output_dir`]); a failed [`Session::close`] saves the network
+//!   log there. The error names the files. CI uploads `target/pms-e2e/`.
 //!
 //! Tests run one browser at a time (`cargo test -p pms-e2e --locked --
 //! --test-threads=1`); [`Launch::start`] also waits for any other session in
@@ -22,6 +26,7 @@
 
 mod chrome;
 mod network;
+mod output;
 mod server;
 mod tab;
 
@@ -30,6 +35,7 @@ use std::path::{Path, PathBuf};
 
 pub use chrome::{Launch, Session};
 pub use network::{Answer, Fixture, NetworkLog, Request};
+pub use output::{output_dir, test_output_dir};
 pub use server::StaticServer;
 pub use tab::{Problems, ServiceWorker, Tab};
 
@@ -83,9 +89,12 @@ pub fn workspace_root() -> PathBuf {
         .to_path_buf()
 }
 
-/// The built site: `PMS_DIST` if set, otherwise `dist/` in the workspace.
+/// The built site: `PMS_DIST` if set, otherwise `dist/` in the workspace. A
+/// relative `PMS_DIST` is taken from the workspace root, where `cargo xtask
+/// dist --out` writes it (tests themselves run in this crate's folder).
 pub fn dist_dir() -> PathBuf {
-    std::env::var_os("PMS_DIST")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| workspace_root().join("dist"))
+    match std::env::var_os("PMS_DIST").filter(|dir| !dir.is_empty()) {
+        Some(dir) => workspace_root().join(dir),
+        None => workspace_root().join("dist"),
+    }
 }

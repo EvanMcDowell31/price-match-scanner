@@ -6,7 +6,7 @@ use pms_e2e::{Answer, Launch, Result, StaticServer};
 async fn the_hello_app_loads_offline_ready_and_reaches_the_decoder() -> Result<()> {
     let server = StaticServer::dist().await?;
     let session = Launch::new().start(&server).await?;
-    let mut tab = session.open(&server.url("")).await?;
+    let tab = session.open(&server.url("")).await?;
 
     tab.wait_for_text("h1", "Price Match Scanner").await?;
     tab.click("button").await?;

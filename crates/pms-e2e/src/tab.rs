@@ -2,6 +2,10 @@
 //! and waits that resolve on DOM mutations or page events.
 
 use std::fmt;
+use std::fmt::Write as _;
+use std::fs;
+use std::path::PathBuf;
+use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
 use chromiumoxide::cdp::browser_protocol::log::{EventEntryAdded, LogEntryLevel};
@@ -13,12 +17,13 @@ use chromiumoxide::cdp::js_protocol::runtime::{
 };
 use chromiumoxide::error::CdpError;
 use chromiumoxide::listeners::EventStream;
+use chromiumoxide::page::ScreenshotParams;
 use chromiumoxide::{Browser, Page};
 use futures::{FutureExt as _, Stream, StreamExt as _};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
-use crate::{Error, Result};
+use crate::{Error, NetworkLog, Result, output};
 
 /// The binding the page reports CSP violations through.
 const REPORT: &str = "__pmsReport";
@@ -80,6 +85,12 @@ pub struct ServiceWorker {
 /// the page, so nothing the page did before the call is missed.
 pub struct Tab {
     page: Page,
+    log: NetworkLog,
+    events: Mutex<Events>,
+}
+
+/// The page's event streams, and the problems drained from them so far.
+struct Events {
     reports: EventStream<EventBindingCalled>,
     console: EventStream<EventConsoleApiCalled>,
     exceptions: EventStream<EventExceptionThrown>,
@@ -87,8 +98,45 @@ pub struct Tab {
     problems: Problems,
 }
 
+impl Events {
+    /// Moves what the streams hold into `problems`, and returns them all.
+    fn drain(&mut self) -> Problems {
+        for event in drain(&mut self.reports) {
+            if event.name == REPORT {
+                self.problems.csp_violations.push(violation(&event.payload));
+            }
+        }
+        for event in drain(&mut self.console) {
+            if matches!(
+                event.r#type,
+                ConsoleApiCalledType::Error | ConsoleApiCalledType::Assert
+            ) {
+                let text: Vec<String> = event.args.iter().map(remote_text).collect();
+                self.problems.console_errors.push(text.join(" "));
+            }
+        }
+        for event in drain(&mut self.exceptions) {
+            self.problems
+                .console_errors
+                .push(exception_text(&event.exception_details));
+        }
+        for event in drain(&mut self.entries) {
+            let entry = &event.entry;
+            if entry.level == LogEntryLevel::Error {
+                let url = entry.url.as_deref().unwrap_or_default();
+                self.problems.console_errors.push(
+                    format!("{} {} {url}", entry.source.as_ref(), entry.text)
+                        .trim_end()
+                        .to_owned(),
+                );
+            }
+        }
+        self.problems.clone()
+    }
+}
+
 impl Tab {
-    pub(crate) async fn open(browser: &Browser, url: &str) -> Result<Self> {
+    pub(crate) async fn open(browser: &Browser, url: &str, log: NetworkLog) -> Result<Self> {
         let page = browser.new_page("about:blank").await?;
         // chromiumoxide auto-attaches to workers with waitForDebuggerOnStart
         // and resumes them, but a service worker started that way never
@@ -100,13 +148,17 @@ impl Tab {
             .build()
             .map_err(Error::new)?;
         page.execute(attach).await?;
-        let tab = Self {
+        let events = Events {
             reports: page.event_listener::<EventBindingCalled>().await?,
             console: page.event_listener::<EventConsoleApiCalled>().await?,
             exceptions: page.event_listener::<EventExceptionThrown>().await?,
             entries: page.event_listener::<EventEntryAdded>().await?,
             problems: Problems::default(),
+        };
+        let tab = Self {
             page,
+            log,
+            events: Mutex::new(events),
         };
         tab.page.execute(AddBindingParams::new(REPORT)).await?;
         tab.page
@@ -173,6 +225,17 @@ impl Tab {
 
     /// [`Tab::wait_for`] with its own time limit.
     pub async fn wait_for_within(&self, condition: &str, limit: Duration) -> Result<()> {
+        if self.wait_until(condition, limit).await? {
+            Ok(())
+        } else {
+            Err(self
+                .fail(format!("waited {} ms for {condition}", limit.as_millis()))
+                .await)
+        }
+    }
+
+    /// Whether `condition` became truthy within `limit`.
+    async fn wait_until(&self, condition: &str, limit: Duration) -> Result<bool> {
         let script = format!(
             r#"new Promise((resolve) => {{
   const ready = () => {{ try {{ return Boolean({condition}); }} catch (_) {{ return false; }} }};
@@ -184,14 +247,7 @@ impl Tab {
 }})"#,
             ms = limit.as_millis()
         );
-        if self.eval::<bool>(&script).await? {
-            Ok(())
-        } else {
-            Err(Error::new(format!(
-                "waited {} ms for {condition}",
-                limit.as_millis()
-            )))
-        }
+        self.eval::<bool>(&script).await
     }
 
     /// Waits for an element matching `selector`.
@@ -208,26 +264,97 @@ impl Tab {
             js_string(selector)
         );
         let condition = format!("{content} === {}", js_string(text));
-        if let Err(err) = self.wait_for(&condition).await {
-            let found = self.eval::<String>(&content).await.unwrap_or_default();
-            return Err(Error::new(format!("{err}; the text is {found:?}")));
+        if self.wait_until(&condition, WAIT).await? {
+            return Ok(());
         }
-        Ok(())
+        let found = self.eval::<String>(&content).await.unwrap_or_default();
+        Err(self
+            .fail(format!(
+                "waited {} ms for {condition}; the text is {found:?}",
+                WAIT.as_millis()
+            ))
+            .await)
     }
 
     /// Clicks the middle of the first element matching `selector`, as a
     /// user would (trusted mouse events).
     pub async fn click(&self, selector: &str) -> Result<()> {
-        let element = self
-            .page
-            .find_element(selector)
-            .await
-            .map_err(|err| Error::new(format!("finding {selector}: {err}")))?;
-        element
-            .click()
-            .await
-            .map_err(|err| Error::new(format!("clicking {selector}: {err}")))?;
+        let element = match self.page.find_element(selector).await {
+            Ok(element) => element,
+            Err(err) => return Err(self.fail(format!("finding {selector}: {err}")).await),
+        };
+        if let Err(err) = element.click().await {
+            return Err(self.fail(format!("clicking {selector}: {err}")).await);
+        }
         Ok(())
+    }
+
+    /// Saves a PNG of the viewport as `<name>.png` in the test's folder
+    /// ([`crate::test_output_dir`]) and returns its path.
+    pub async fn screenshot(&self, name: &str) -> Result<PathBuf> {
+        let png = self.page.screenshot(ScreenshotParams::default()).await?;
+        let path = output::prepare()?.join(format!("{}.png", output::file_name(name)));
+        fs::write(&path, png)?;
+        Ok(path)
+    }
+
+    /// The error for a failed step, after saving a screenshot, the page's
+    /// HTML and a report (the message, the page's URL, its problems and the
+    /// requests so far) in the test's folder.
+    async fn fail(&self, message: String) -> Error {
+        match self.save_failure(&message).await {
+            Ok(saved) => Error::new(format!("{message}\n  saved: {saved}")),
+            Err(err) => Error::new(format!(
+                "{message}\n  (saving the failure output failed: {err})"
+            )),
+        }
+    }
+
+    async fn save_failure(&self, message: &str) -> Result<String> {
+        let dir = output::prepare()?;
+        let stem = output::next_failure();
+        let mut report = format!("{message}\n\n");
+        match self.eval::<String>("location.href").await {
+            Ok(url) => {
+                let _ = writeln!(report, "page: {url}");
+            }
+            Err(err) => {
+                let _ = writeln!(report, "page: unknown ({err})");
+            }
+        }
+        match self.page.screenshot(ScreenshotParams::default()).await {
+            Ok(png) => fs::write(dir.join(format!("{stem}.png")), png)?,
+            Err(err) => {
+                let _ = writeln!(report, "no screenshot: {err}");
+            }
+        }
+        match self
+            .eval::<String>("document.documentElement.outerHTML")
+            .await
+        {
+            Ok(html) => fs::write(dir.join(format!("{stem}.html")), html)?,
+            Err(err) => {
+                let _ = writeln!(report, "no HTML: {err}");
+            }
+        }
+        match self.problems().await {
+            Ok(problems) if problems.is_empty() => {
+                report.push_str("no CSP violations or console errors\n");
+            }
+            Ok(problems) => {
+                let _ = write!(report, "problems:\n{problems}");
+            }
+            Err(err) => {
+                let _ = writeln!(report, "problems unknown: {err}");
+            }
+        }
+        let _ = write!(
+            report,
+            "requests so far:\n{}",
+            output::requests_text(&self.log)
+        );
+        fs::write(dir.join(format!("{stem}.txt")), report)?;
+        Ok(output::shown(&dir.join(format!("{stem}.*"))))
     }
 
     /// Waits until a service worker is active and controls the page.
@@ -259,57 +386,33 @@ impl Tab {
         let found = self.eval::<Found>(&script).await?;
         match (found.error, found.scope, found.script) {
             (None, Some(scope), Some(script)) => Ok(ServiceWorker { scope, script }),
-            (error, _, _) => Err(Error::new(
-                error.unwrap_or_else(|| "no service worker".to_owned()),
-            )),
+            (error, _, _) => Err(self
+                .fail(error.unwrap_or_else(|| "no service worker".to_owned()))
+                .await),
         }
     }
 
     /// Every CSP violation and console error since the tab opened.
-    pub async fn problems(&mut self) -> Result<Problems> {
+    pub async fn problems(&self) -> Result<Problems> {
         // The round trip: events the page sent before its reply are now in
         // the streams.
         self.run("0").await?;
-        for event in drain(&mut self.reports) {
-            if event.name == REPORT {
-                self.problems.csp_violations.push(violation(&event.payload));
-            }
-        }
-        for event in drain(&mut self.console) {
-            if matches!(
-                event.r#type,
-                ConsoleApiCalledType::Error | ConsoleApiCalledType::Assert
-            ) {
-                let text: Vec<String> = event.args.iter().map(remote_text).collect();
-                self.problems.console_errors.push(text.join(" "));
-            }
-        }
-        for event in drain(&mut self.exceptions) {
-            self.problems
-                .console_errors
-                .push(exception_text(&event.exception_details));
-        }
-        for event in drain(&mut self.entries) {
-            let entry = &event.entry;
-            if entry.level == LogEntryLevel::Error {
-                let url = entry.url.as_deref().unwrap_or_default();
-                self.problems.console_errors.push(
-                    format!("{} {} {url}", entry.source.as_ref(), entry.text)
-                        .trim_end()
-                        .to_owned(),
-                );
-            }
-        }
-        Ok(self.problems.clone())
+        Ok(self
+            .events
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .drain())
     }
 
     /// Fails if the page had any CSP violation or console error.
-    pub async fn assert_clean(&mut self) -> Result<()> {
+    pub async fn assert_clean(&self) -> Result<()> {
         let problems = self.problems().await?;
         if problems.is_empty() {
             Ok(())
         } else {
-            Err(Error::new(format!("the page had problems:\n{problems}")))
+            Err(self
+                .fail(format!("the page had problems:\n{problems}"))
+                .await)
         }
     }
 }

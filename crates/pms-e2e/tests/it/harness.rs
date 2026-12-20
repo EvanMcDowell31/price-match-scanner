@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use pms_e2e::{Answer, BASE, Fixture, Launch, Result, StaticServer};
 
-use crate::support::{API, TempDir, y4m};
+use crate::support::{API, TempDir, saved_text, take_output, y4m};
 
 fn product_fixture() -> Result<Fixture> {
     Fixture::file(
@@ -22,7 +22,7 @@ async fn fixtures_answer_external_requests() -> Result<()> {
         .fixture(product_fixture()?)
         .start(&server)
         .await?;
-    let mut tab = session.open(&server.url("")).await?;
+    let tab = session.open(&server.url("")).await?;
 
     let product: serde_json::Value = tab
         .eval(&format!(
@@ -90,7 +90,31 @@ async fn an_unanswered_external_request_fails_the_session() -> Result<()> {
 
     let err = session.close().await.unwrap_err().to_string();
     assert!(err.contains(&format!("GET {API}/products/0003")), "{err}");
+    assert!(
+        err.ends_with(&format!(
+            "\n  saved: {}/network.txt",
+            output("an_unanswered")
+        )),
+        "{err}"
+    );
+    let network = saved_text(&take_output(), "network.txt");
+    assert!(
+        network.contains(&format!("Blocked GET {API}/products/0003 [")),
+        "{network}"
+    );
+    assert!(
+        network.contains(&format!("Server GET {} [Document]", server.url(""))),
+        "{network}"
+    );
     Ok(())
+}
+
+/// Where this file's test `prefix…` saves its output, as errors show it.
+fn output(prefix: &str) -> String {
+    let dir = pms_e2e::test_output_dir();
+    let name = dir.file_name().unwrap_or_default().to_string_lossy();
+    assert!(name.starts_with(&format!("harness.{prefix}")), "{name}");
+    format!("target/pms-e2e/{name}")
 }
 
 #[tokio::test]
@@ -98,7 +122,7 @@ async fn csp_violations_and_console_errors_are_collected() -> Result<()> {
     let site = TempDir::site();
     let server = StaticServer::start(site.path(), BASE).await?;
     let session = Launch::new().start(&server).await?;
-    let mut tab = session.open(&server.url("")).await?;
+    let tab = session.open(&server.url("")).await?;
     assert!(tab.problems().await?.is_empty());
 
     let reported: bool = tab
@@ -125,7 +149,15 @@ async fn csp_violations_and_console_errors_are_collected() -> Result<()> {
             .any(|error| error == "harness check 2"),
         "{problems}"
     );
-    assert!(tab.assert_clean().await.is_err());
+    let err = tab.assert_clean().await.unwrap_err().to_string();
+    assert!(
+        err.starts_with("the page had problems:\n  CSP violation: connect-src"),
+        "{err}"
+    );
+    assert!(
+        err.contains(&format!("\n  saved: {}/failure-", output("csp_"))),
+        "{err}"
+    );
 
     // CSP stopped the fetch before it reached the network.
     let log = session.close().await?;
@@ -136,6 +168,19 @@ async fn csp_violations_and_console_errors_are_collected() -> Result<()> {
         "{:?}",
         log.requests()
     );
+
+    let saved = take_output();
+    let report = saved_text(&saved, ".txt");
+    for line in [
+        format!("page: {}", server.url("")),
+        "  CSP violation: connect-src blocked https://blocked.invalid/x".to_owned(),
+        "  console error: harness check 2".to_owned(),
+        format!("  Server GET {} [Document]", server.url("")),
+    ] {
+        assert!(report.contains(&line), "{line:?} in\n{report}");
+    }
+    assert!(saved_text(&saved, ".html").contains("<h1>Harness</h1>"));
+    assert_eq!(saved.len(), 3, "{:?}", saved.keys());
     Ok(())
 }
 
@@ -144,7 +189,7 @@ async fn waits_and_clicks_follow_the_page() -> Result<()> {
     let site = TempDir::site();
     let server = StaticServer::start(site.path(), BASE).await?;
     let session = Launch::new().start(&server).await?;
-    let mut tab = session.open(&server.url("")).await?;
+    let tab = session.open(&server.url("")).await?;
 
     tab.run(
         r#"setTimeout(() => {
@@ -170,15 +215,31 @@ async fn waits_and_clicks_follow_the_page() -> Result<()> {
         .unwrap_err()
         .to_string();
     assert!(err.starts_with("waited 200 ms for"), "{err}");
+    assert!(
+        err.contains(&format!("\n  saved: {}/failure-", output("waits_"))),
+        "{err}"
+    );
     let err = tab
         .eval::<u32>("Promise.reject(new Error('nope'))")
         .await
         .unwrap_err()
         .to_string();
     assert!(err.contains("nope"), "{err}");
+    let shot = tab.screenshot("after the click").await?;
+    assert!(shot.ends_with("after_the_click.png"), "{}", shot.display());
 
     tab.assert_clean().await?;
     session.close().await?;
+
+    let saved = take_output();
+    assert!(saved_text(&saved, ".html").contains("Clicked"));
+    assert!(saved_text(&saved, ".txt").contains("no CSP violations or console errors"));
+    let pngs: Vec<_> = saved
+        .iter()
+        .filter(|(name, _)| name.ends_with(".png"))
+        .collect();
+    assert_eq!(pngs.len(), 2, "{:?}", saved.keys());
+    assert!(pngs.iter().all(|(_, png)| png.starts_with(b"\x89PNG")));
     Ok(())
 }
 
@@ -188,7 +249,7 @@ async fn the_fake_camera_plays_a_y4m_file() -> Result<()> {
     let clip = site.write("camera.y4m", y4m(64, 48, 3));
     let server = StaticServer::start(site.path(), BASE).await?;
     let session = Launch::new().fake_camera(&clip).start(&server).await?;
-    let mut tab = session.open(&server.url("")).await?;
+    let tab = session.open(&server.url("")).await?;
 
     let size: (u32, u32) = tab
         .eval(

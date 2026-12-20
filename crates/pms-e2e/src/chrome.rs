@@ -15,7 +15,7 @@ use tokio::task::JoinHandle;
 use tokio::time::timeout;
 
 use crate::network::{self, Fixture, NetworkLog, Rules};
-use crate::{Error, Result, StaticServer, Tab};
+use crate::{Error, Result, StaticServer, Tab, output};
 
 /// Playwright's Chrome for Testing headless shell, under the home folder
 /// (docs/PLAN.md 7.3). `PMS_CHROME` overrides it.
@@ -228,7 +228,7 @@ impl Session {
     /// Opens `url` in a new tab. CSP and console collection are in place
     /// before the page's first script runs.
     pub async fn open(&self, url: &str) -> Result<Tab> {
-        Tab::open(&self.browser, url).await
+        Tab::open(&self.browser, url, self.log.clone()).await
     }
 
     /// The browser, for CDP commands the harness doesn't wrap.
@@ -243,7 +243,8 @@ impl Session {
     }
 
     /// Closes the browser and returns every request it made. Fails if an
-    /// external request had no fixture.
+    /// external request had no fixture; the whole log is then saved as
+    /// `network.txt` in the test's folder ([`crate::test_output_dir`]).
     pub async fn close(self) -> Result<NetworkLog> {
         let Session {
             interceptor: (stop, interceptor),
@@ -286,19 +287,22 @@ impl Session {
         };
 
         let blocked = log.blocked();
-        if !blocked.is_empty() {
+        let outcome = if blocked.is_empty() {
+            synced.map_err(Error::from).and(closed)
+        } else {
             let list: Vec<String> = blocked
                 .iter()
                 .map(|request| format!("{} {}", request.method, request.url))
                 .collect();
-            return Err(Error::new(format!(
+            Err(Error::new(format!(
                 "{} external request(s) had no fixture and were failed:\n  {}",
                 blocked.len(),
                 list.join("\n  ")
-            )));
+            )))
+        };
+        match outcome {
+            Ok(()) => Ok(log),
+            Err(err) => Err(output::network_failure(&log, err)),
         }
-        synced?;
-        closed?;
-        Ok(log)
     }
 }
