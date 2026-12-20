@@ -1,2 +1,18 @@
-# stub: typed rules pending
 id = "michaels"
+scope = "named"
+identity = { rule = "model_required", pins = ["brand name, size, weight, color, quantity and model number"] }
+exclude_deals = { kinds = ["clearance", "used", "open_box", "refurbished", "rebate", "coupon", "bundle", "limited_time_event", "member_price"], pins = ["clearance, closeout, liquidation", "open package, refurbished or pre-owned items", "log-in-only website prices", "coupon, gift card, rebate and mail-in offers", "bundle offers", "limited time or quantity offers and daily deals"] }
+
+# Stores match only Michaels.com, in stock and not a third-party seller.
+[own_site]
+seller = "no_marketplace"
+stock = "required"
+pins = ["third-party sellers, including on Michaels.com", "item in stock and available on Michaels.com when the match is requested"]
+
+# Competitor prices are matched on Michaels.com orders only, never in store.
+[[competitor]]
+match = "*"
+channels = ["online"]
+seller = "first_party_only"
+stock = "required"
+pins = ["Michaels.com orders only, within 7 days of purchase", "identical item in stock at the competitor", "no third-party sellers", "competitors' prices for in-store purchases"]

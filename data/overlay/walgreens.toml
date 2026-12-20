@@ -1,2 +1,9 @@
-# stub: typed rules pending
 id = "walgreens"
+identity = { rule = "model_required", pins = ["identical in brand name, description, size, weight, color, quantity and model number"] }
+
+# Stores match Walgreens.com's regular price only; a team member checks it.
+[own_site]
+channels = ["in_store"]
+exclude_deals = ["limited_time_event"]
+proof = { live_page = "accepted", screenshot = "refused", printout = "refused" }
+pins = ["Walgreens stores will price match to Walgreens.com regular price", "online sale or promotional offers", "a Walgreens team member validates the price; screenshots and printouts are not accepted", "a team member checks the Walgreens.com regular price"]
