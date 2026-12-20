@@ -8,12 +8,14 @@ on:
       - "crates/pms-bench/**"
       - "crates/pms-testkit/**"
       - "Cargo.lock"
+      - ".github/workflows/decoder-gate.yml"
   pull_request:
     paths:
       - "crates/pms-decoder/**"
       - "crates/pms-bench/**"
       - "crates/pms-testkit/**"
       - "Cargo.lock"
+      - ".github/workflows/decoder-gate.yml"
   workflow_dispatch:
 
 permissions:
@@ -44,7 +46,29 @@ jobs:
           key: ${{ runner.os }}-${{ github.job }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
           restore-keys: |
             ${{ runner.os }}-${{ github.job }}-
-      - name: Run gate G1 (synthetic corpus)
+      # G1's wasm half decodes through the real worker in the headless shell,
+      # so it needs the built site, the pinned shell and Chrome's sandbox.
+      - name: Build the site
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo xtask dist --base /price-match-scanner/
+      - name: Install the headless shell (pinned version and SHA-256)
+        shell: bash
+        run: |
+          set -euo pipefail
+          url=https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+          sha256=77a6442fd3c8acd3bef9e1067fc26f5ef464277d22f0e8cb58dc3e4077a3e458
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/chrome-headless-shell.zip" "$url"
+          echo "$sha256  $RUNNER_TEMP/chrome-headless-shell.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/chrome-headless-shell.zip" -d "$RUNNER_TEMP"
+          echo "PMS_CHROME=$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+      - name: Allow Chrome's sandbox (Ubuntu 24.04 blocks unprivileged user namespaces)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run gate G1 (synthetic corpus, native and wasm)
         shell: bash
         run: |
           set -euo pipefail
