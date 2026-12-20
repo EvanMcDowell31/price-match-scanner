@@ -459,8 +459,14 @@ textarea {
   gap: 0.5rem 0.75rem;
 }
 
-.scan-controls button {
-  flex: none;
+/* These labels may wrap (see the button rule): rows wrap first, and a
+   button shrinks only when it alone is wider than the row, its label
+   then breaking between words. With flex: none, "Start camera" at 200%
+   text overflowed 320 px in CI, whose Linux fonts are wider than a Mac's. */
+.scan-controls button,
+.scan-typed-row button,
+.scan-eight button {
+  flex: 0 1 auto;
 }
 
 .scan-toggle {
@@ -521,10 +527,6 @@ textarea {
   min-width: 0;
 }
 
-.scan-typed-row button {
-  flex: none;
-}
-
 .scan-eight {
   display: flex;
   flex-wrap: wrap;
@@ -538,10 +540,6 @@ textarea {
 .scan-eight legend {
   padding: 0 0.25rem;
   font-weight: 700;
-}
-
-.scan-eight button {
-  flex: none;
 }
 
 @media (min-aspect-ratio: 3/4) {
