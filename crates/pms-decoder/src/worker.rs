@@ -11,7 +11,7 @@ use web_sys::{
     OffscreenCanvasRenderingContext2d, Performance,
 };
 
-use crate::protocol::{READY, Reply, Request};
+use crate::protocol::{PING, READY, Reply, Request};
 use crate::{DecodeOptions, Decoded, decode_luma, rgba_to_luma};
 
 /// The worker's entry point: `decoder-worker.js` calls it once. It installs
@@ -31,10 +31,9 @@ pub fn start() -> Result<(), JsValue> {
     let reply_to = scope.clone();
     let onmessage = Closure::<dyn FnMut(MessageEvent)>::new(move |event: MessageEvent| {
         let data = event.data();
-        if data.is_string() {
-            // A ping: the string comes back as it is.
+        if data.as_string().as_deref() == Some(PING) {
             if let Err(e) = reply_to.post_message(&data) {
-                web_sys::console::error_2(&JsValue::from_str("pms-decoder: echo failed:"), &e);
+                web_sys::console::error_2(&JsValue::from_str("pms-decoder: ping failed:"), &e);
             }
             return;
         }

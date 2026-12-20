@@ -6,8 +6,9 @@
 //! - **Ready**: once `start()` has set its message handler, the worker posts
 //!   the string `"ready"` ([`READY`]), once. The page sends nothing before it:
 //!   a message posted to the worker earlier may be lost.
-//! - **Echo**: a string sent to the worker comes back unchanged, with no
-//!   decoding: a ping (the hello app's button uses it).
+//! - **Ping**: the string `"ping"` ([`PING`]) gets `"ping"` back, with no
+//!   decoding: a liveness check (the hello app's button uses it). Every other
+//!   message, another string included, is read as a request.
 //!
 //! **Request**, page to worker, with the bitmap in the transfer list:
 //!
@@ -47,6 +48,8 @@ use crate::Symbology;
 
 /// The string the worker posts once its message handler is set.
 pub const READY: &str = "ready";
+/// The liveness check: this string comes back as it is.
+pub const PING: &str = "ping";
 /// The request's frame number, echoed in the reply.
 pub const ID: &str = "id";
 /// The request's `ImageBitmap`.
@@ -223,9 +226,12 @@ mod tests {
     #[test]
     fn names_are_the_documented_keys() {
         assert_eq!(
-            [READY, ID, BITMAP, TRY_HARDER, TEXT, SYMBOLOGY, MS, ERROR],
+            [
+                READY, PING, ID, BITMAP, TRY_HARDER, TEXT, SYMBOLOGY, MS, ERROR
+            ],
             [
                 "ready",
+                "ping",
                 "id",
                 "bitmap",
                 "tryHarder",
