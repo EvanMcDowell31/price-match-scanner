@@ -1,9 +1,11 @@
 //! Price-match policies: the compiled policy table, the engine that gives each
 //! offer a verdict, purchase windows, `.ics` reminders and check-live links.
 //!
-//! The runtime part compiles for wasm: the [`Policy`] type the table holds,
-//! and the [`Registry`] that resolves merchants from APIs by domain and name
-//! ([`Registry::resolve`]).
+//! The runtime part compiles for wasm: [`table()`] parses the embedded
+//! `data/policies.compiled.json` once and answers by retailer id
+//! ([`Table::policy`], [`Table::retailer`]), resolves merchants from APIs
+//! ([`Table::resolve_merchant`]) and builds check-live links
+//! ([`Table::search_links`]).
 //!
 //! The `import` feature adds the importer (raw research schema, overlays,
 //! validation, compiler). It is native only, for `cargo xtask policies`.
@@ -14,7 +16,10 @@ compile_error!("pms-policy's `import` feature is native only: the wasm build mus
 pub mod ics;
 pub mod policy;
 pub mod registry;
+pub mod table;
 
+#[cfg(feature = "import")]
+pub mod compile;
 #[cfg(feature = "import")]
 pub mod overlay;
 #[cfg(feature = "import")]
@@ -28,3 +33,4 @@ pub use policy::{
     Target, Tri, WindowKind, WindowStart,
 };
 pub use registry::{Registry, Retailer, Search, normalize_domain, normalize_name};
+pub use table::{SearchKind, SearchLink, SearchQuery, Table, TableError, table, try_table};

@@ -4,6 +4,10 @@
 //!   research notes, byte for byte, to `data/research/<name>.json`, and records
 //!   the source's file name, both SHA-256s and the date in
 //!   `data/research/PROVENANCE.md`.
+//! - `build` compiles `data/research/`, `data/retailers.toml` and
+//!   `data/overlay/` into `data/policies.compiled.json`.
+//! - `--check` builds the table in memory and byte-compares it with the
+//!   committed file.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -11,6 +15,8 @@ use std::process::ExitCode;
 use jiff::Timestamp;
 use jiff::civil::Date;
 use jiff::tz::Offset;
+use pms_policy::Table;
+use pms_policy::compile::{self, Sources};
 use sha2::{Digest, Sha256};
 
 const USAGE: &str = "usage: cargo xtask policies <command>
@@ -18,8 +24,12 @@ const USAGE: &str = "usage: cargo xtask policies <command>
 commands:
   extract <md> <name>  copy the last ```json block of <md> to data/research/<name>.json
                        and record it in data/research/PROVENANCE.md
+  build                compile data/policies.compiled.json
+  --check              rebuild the table in memory and compare it with the committed file
 ";
 
+/// The compiled table, from the repo root.
+const COMPILED: &str = "data/policies.compiled.json";
 /// The extracted research, from the repo root.
 const RESEARCH: &str = "data/research";
 const PROVENANCE: &str = "PROVENANCE.md";
@@ -30,6 +40,8 @@ pub fn run(args: &[String]) -> ExitCode {
     let today = Offset::UTC.to_datetime(Timestamp::now()).date();
     let result = match args {
         [command, md, name] if command == "extract" => extract(&root, Path::new(md), name, today),
+        [command] if command == "build" => build(&root, today),
+        [command] if command == "--check" => check(&root, today),
         _ => {
             eprint!("{USAGE}");
             return ExitCode::from(2);
@@ -94,6 +106,37 @@ fn extract(root: &Path, md: &Path, name: &str, today: Date) -> Result<String, St
         "wrote {RESEARCH}/{file} ({} rows) and its row in {RESEARCH}/{PROVENANCE}",
         rows.len()
     ))
+}
+
+fn build(root: &Path, today: Date) -> Result<String, String> {
+    let (table, text) = fresh(root, today)?;
+    std::fs::write(root.join(COMPILED), text)
+        .map_err(|e| format!("can't write {COMPILED}: {e}"))?;
+    Ok(format!(
+        "wrote {COMPILED}: {} policies, {} retailers",
+        table.policies().len(),
+        table.retailers().len()
+    ))
+}
+
+fn check(root: &Path, today: Date) -> Result<String, String> {
+    let (_, built) = fresh(root, today)?;
+    let committed = std::fs::read_to_string(root.join(COMPILED))
+        .map_err(|e| format!("can't read {COMPILED}: {e}"))?;
+    if committed == built {
+        Ok(format!("{COMPILED} is up to date"))
+    } else {
+        Err(diff_summary(&committed, &built))
+    }
+}
+
+/// The table built from the inputs under `root`, and its bytes.
+fn fresh(root: &Path, today: Date) -> Result<(Table, String), String> {
+    let sources = Sources::read(&root.join("data")).map_err(|e| e.to_string())?;
+    let table =
+        compile::compile(&sources, today).map_err(|f| f.to_string().trim_end().to_owned())?;
+    let text = compile::to_json(&table).map_err(|e| format!("can't write the table: {e}"))?;
+    Ok((table, text))
 }
 
 /// `general_electronics`: lower-case letters and digits joined by single
@@ -208,6 +251,38 @@ fn parse_row(line: &str) -> Option<Provenance> {
     })
 }
 
+/// How the committed table differs from a fresh build, in a few lines.
+fn diff_summary(committed: &str, built: &str) -> String {
+    let old: Vec<&str> = committed.lines().collect();
+    let new: Vec<&str> = built.lines().collect();
+    let len = old.len().max(new.len());
+    let differs = |i: &usize| old.get(*i) != new.get(*i);
+    let count = (0..len).filter(differs).count();
+    let fix = "run `cargo xtask policies build` and commit the result";
+    let Some(first) = (0..len).find(differs) else {
+        return format!(
+            "{COMPILED} is out of date: the same lines, but different bytes (line endings or the final newline)\n{fix}"
+        );
+    };
+    let show = |line: Option<&&str>| line.map_or_else(|| "(end of file)".to_owned(), |l| clip(l));
+    format!(
+        "{COMPILED} is out of date: {count} of {len} lines differ ({} committed, {} built); the first is line {}\n  committed: {}\n  built:     {}\n{fix}",
+        old.len(),
+        new.len(),
+        first + 1,
+        show(old.get(first)),
+        show(new.get(first)),
+    )
+}
+
+/// At most 100 characters of a line.
+fn clip(line: &str) -> String {
+    match line.char_indices().nth(100) {
+        Some((cut, _)) => format!("{}…", &line[..cut]),
+        None => line.to_owned(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -266,6 +341,26 @@ mod tests {
         assert!(!changed.contains("| aa |"));
         let same = provenance(&changed, entry("z.json", "cc", "2027-01-05"));
         assert_eq!(same, changed);
+    }
+
+    #[test]
+    fn the_diff_summary_names_the_first_difference() {
+        let summary = diff_summary("a\nb\nc\n", "a\nB\nc\nd\n");
+        assert!(
+            summary.contains("2 of 4 lines differ (3 committed, 4 built)"),
+            "{summary}"
+        );
+        assert!(summary.contains("the first is line 2"), "{summary}");
+        assert!(
+            summary.contains("  committed: b\n  built:     B\n"),
+            "{summary}"
+        );
+        let bytes = diff_summary("a\n", "a");
+        assert!(
+            bytes.contains("the same lines, but different bytes"),
+            "{bytes}"
+        );
+        assert_eq!(clip(&"x".repeat(150)).chars().count(), 101);
     }
 
     #[test]
