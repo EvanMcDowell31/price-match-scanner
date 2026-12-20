@@ -6,7 +6,7 @@
       "home improvement"
     ],
     "matchesCompetitors": true,
-    "matchesOwnOnline": false,
+    "matchesOwnOnline": null,
     "onlineCompetitors": [
       {
         "name": "Lowe's",
@@ -1083,7 +1083,7 @@
       "grocery"
     ],
     "matchesCompetitors": null,
-    "matchesOwnOnline": false,
+    "matchesOwnOnline": null,
     "onlineCompetitors": null,
     "localCompetitorAds": null,
     "excluded": null,

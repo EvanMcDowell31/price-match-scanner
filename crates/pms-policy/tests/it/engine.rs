@@ -1172,12 +1172,27 @@ fn staples_black_friday_offers() {
     expect(&eval("staples", &o, &c), Outcome::WillMatch, &[]);
 }
 
+/// Changed by T24F: it was Won't match (`OwnSiteNotMatched`). The words
+/// refuse homedepot.com's price only "where online and store prices differ
+/// on purpose", so the row's matchesOwnOnline is null.
 #[test]
-fn homedepot_own_site_is_not_matched() {
+fn homedepot_own_site_is_a_check() {
     expect(
         &eval("home-depot", &offer("home-depot"), &ctx()),
-        Outcome::WontMatch,
-        &[OwnSiteNotMatched],
+        Outcome::CheckFirst,
+        &[OwnSiteUnclear],
+    );
+}
+
+/// Changed by T24F: H-E-B's row had matchesOwnOnline false from words that
+/// say its stores "will have no obligation to honor or match such prices",
+/// which don't refuse; the row's field is null now.
+#[test]
+fn heb_own_site_is_a_check() {
+    expect(
+        &eval("h-e-b", &offer("h-e-b"), &ctx()),
+        Outcome::CheckFirst,
+        &[OwnSiteUnclear],
     );
 }
 

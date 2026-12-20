@@ -4415,7 +4415,7 @@
       "local_ads": "unknown",
       "local_store_rule": null,
       "matches_competitors": "unknown",
-      "matches_own_online": "no",
+      "matches_own_online": "unknown",
       "member_tiers": [],
       "name": "H-E-B",
       "online": "unknown",
@@ -4827,7 +4827,7 @@
         "target": "unnamed"
       },
       "matches_competitors": "yes",
-      "matches_own_online": "no",
+      "matches_own_online": "unknown",
       "member_tiers": [],
       "name": "The Home Depot",
       "online": "yes",
