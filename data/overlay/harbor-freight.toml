@@ -1,2 +1,2 @@
-# stub: typed rules pending
+# No typed rules: the row finds no price-match policy, only a coupon-adjustment rule.
 id = "harbor-freight"

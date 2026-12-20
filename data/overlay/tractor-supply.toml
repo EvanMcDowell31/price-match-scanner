@@ -1,3 +1,9 @@
-# stub: typed rules pending
 id = "tractor-supply"
 scope = { rule = "unnamed", pins = ["Qualifying competitors are not named"] }
+exclude_deals = { kinds = ["used", "refurbished", "clearance", "bundle", "rebate", "special_order"], pins = ["used, refurbished or pre-owned versions", "close-outs or liquidations", "clearance items", "bundle offers, instant rebates, mail-in offers", "special orders"] }
+
+[[competitor]]
+match = "unnamed"
+seller = "no_marketplace"
+stock = "required"
+pins = ["third-party or marketplace sellers (e.g., eBay, Amazon Marketplace)", "item in stock"]

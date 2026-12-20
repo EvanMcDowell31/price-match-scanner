@@ -1,2 +1,2 @@
-# stub: typed rules pending
 id = "petco"
+status = { rule = "unconfirmed", pins = ["Current policy unknown"] }

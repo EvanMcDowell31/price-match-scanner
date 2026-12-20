@@ -1,3 +1,2 @@
-# stub: typed rules pending
 id = "menards"
 window = { kind = "sale_starts_within", pins = ["within 14 days prior to the start of the sale"] }

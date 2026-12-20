@@ -1,2 +1,22 @@
-# stub: typed rules pending
 id = "lowes"
+scope = "named"
+shipping = { rule = "included", pins = ["compared including shipping or delivery cost", "shipping or delivery cost added to its price"] }
+exclude_deals = { kinds = ["clearance", "open_box", "refurbished", "used", "rebate", "limited_time_event", "bundle", "special_order", "coupon"], pins = ["discontinued, used, refurbished, open-box, clearance, seasonal, closeout or damaged merchandise", "rebates, free offers", "one-time, seasonal and holiday promotions", "bundle offers", "custom and special-order configured products", "discount or coupon"] }
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+printout = "accepted"
+photo = "accepted"
+pins = ["show the website, ad, printout or photo to an associate"]
+
+[[competitor]]
+match = "*"
+stock = "required"
+membership_price = "excluded"
+pins = ["identical in-stock item", "discounts for select groups such as military or loyalty members"]
+
+[[competitor]]
+match = "amazon.com"
+seller = "first_party_only"
+pins = ["items sold by Amazon.com only, not third-party sellers"]

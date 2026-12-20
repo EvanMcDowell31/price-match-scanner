@@ -1,4 +1,25 @@
-# stub: typed rules pending
 id = "bass-pro-shops-cabelas"
 scope = { rule = "manufacturer_direct", entries = ["Manufacturer selling direct to consumers online"], pins = ["Manufacturer selling direct to consumers online"] }
 status = { rule = "unconfirmed", pins = ["Possibly stale"] }
+quote_source = { url = "https://www.basspro.com/shop/en/pricematch", pins = ["https://www.basspro.com/shop/en/pricematch"] }
+exclude_deals = { kinds = ["limited_time_event", "rebate", "bundle", "clearance"], pins = ["flash sales or hot buys", "rebates, mail-in offers, free item or gift card with purchase, and other bundled offers", "clearance, wholesale or liquidation sales"] }
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+pins = ["show the qualifying ad or website to an Outfitter"]
+
+[[member_tiers]]
+name = "Bass Pro Shops CLUB member"
+beat_bp = 500
+pins = ["CLUB members get a further 5% off matches"]
+
+[[competitor]]
+match = "*"
+membership_price = "excluded"
+pins = ["loyalty program offers"]
+
+[[competitor]]
+match = ["amazon.com", "walmart.com"]
+seller = "first_party_only"
+pins = ["excludes items sold by a third party", "third-party sellers on Amazon and Walmart"]

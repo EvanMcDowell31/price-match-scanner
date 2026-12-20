@@ -1,2 +1,37 @@
-# stub: typed rules pending
 id = "home-depot"
+scope = "named"
+identity = { rule = "model_required", pins = ["same brand, model and size"] }
+shipping = { rule = "excluded", pins = ["shipping and service costs"] }
+exclude_deals = { kinds = ["clearance", "special_order", "limited_time_event", "coupon"], pins = ["special order and custom items", "clearance and closeout items", "Black Friday, flash sales and special holiday discounts", "coupons or promo codes combined with a price match"] }
+exclude_retailers = { retailers = ["ebay.com", "wayfair.com", "costco.com", "samsclub.com"], pins = ["auction, marketplace or membership-based sites (e.g., eBay, Wayfair, Costco, Sam's Club)"] }
+
+# The 2026 Black Friday sale, from the holiday2026 note.
+[[blackouts]]
+kind = "dates"
+from = 2026-11-05
+to = 2026-11-30
+pins = ["Black Friday sale (Nov 5-30, 2026)"]
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+printout = "accepted"
+pins = ["show the ad, printout or link to the cashier"]
+
+# Every listed competitor: in stock, no marketplace sellers.
+[[competitor]]
+match = "*"
+seller = "no_marketplace"
+stock = "required"
+pins = ["third-party marketplace sellers on the named sites", "in stock at Home Depot and at the competitor's store or website"]
+
+[[competitor]]
+match = ["lowes.com", "walmart.com", "bestbuy.com", "target.com"]
+seller = "first_party_only"
+pins = ["sold and fulfilled by the retailer, not a marketplace seller"]
+
+[[competitor]]
+match = "amazon.com"
+seller = "first_party_only"
+proof = { live_page = "accepted", screenshot = "accepted" }
+pins = ["sold and fulfilled by the retailer, not a marketplace seller", "in store a screenshot or link is accepted"]

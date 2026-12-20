@@ -1,2 +1,2 @@
-# stub: typed rules pending
 id = "ace-hardware"
+quote_source = { url = "https://www.acehardware.com/about-us", pins = ["https://www.acehardware.com/about-us"] }

@@ -1,3 +1,32 @@
-# stub: typed rules pending
 id = "dicks-sporting-goods"
 scope = { rule = "manufacturer_direct", entries = ["Brands on DICK'S Shop All Brands page"], pins = ["brand direct to consumer"] }
+identity = { rule = "model_required", pins = ["identical: same brand, model number, color, size, weight and quantity"] }
+shipping = { rule = "excluded", pins = ["shipping, delivery and assembly fees"] }
+exclude_deals = { kinds = ["clearance", "rebate", "refurbished", "used"], pins = ["clearance, items more than 80% off", "rebates and gifts with purchase", "refurbished, pre-owned, used, demo or floor-model products"] }
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+screenshot = "refused"
+photo = "refused"
+pins = ["proof: the original print ad or the live URL; screenshots and photos are not accepted"]
+
+[proof.online]
+live_page = "accepted"
+printed_ad = "accepted"
+digital_ad = "accepted"
+screenshot = "refused"
+photo = "refused"
+pins = ["proof: the original print ad or the live URL; screenshots and photos are not accepted", "chat with a link to the retailer's site or digital ad"]
+
+[[competitor]]
+match = "*"
+seller = "no_marketplace"
+stock = "required"
+membership_price = "excluded"
+pins = ["online marketplaces and third-party sellers on eligible", "immediately available at a qualifying retailer's store or website", "member-only, loyalty and individualized pricing"]
+
+[[competitor]]
+match = "amazon.com"
+seller = "first_party_only"
+pins = ["ecommerce or department store; excludes third-party resellers and marketplaces on the site"]

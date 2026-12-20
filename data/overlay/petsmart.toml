@@ -1,2 +1,14 @@
-# stub: typed rules pending
 id = "petsmart"
+scope = { rule = "unnamed", pins = ["Competitors are defined by category, not named"] }
+exclude_retailers = { retailers = ["ebay.com"], pins = ["marketplaces (e.g., eBay, Amazon Marketplace"] }
+exclude_deals = { kinds = ["clearance", "limited_time_event", "rebate"], pins = ["clearance, liquidation or other special-event prices", "rebates"] }
+
+[proof.in_store]
+printed_ad = "accepted"
+pins = ["receipt, advertisement or other confirmation"]
+
+[[competitor]]
+match = "unnamed"
+seller = "no_marketplace"
+stock = "required"
+pins = ["marketplaces (e.g., eBay, Amazon Marketplace", "identical, in-stock item at a lower price from a competitor"]

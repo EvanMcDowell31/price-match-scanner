@@ -1,2 +1,22 @@
-# stub: typed rules pending
 id = "academy-sports-outdoors"
+scope = "named"
+identity = { rule = "model_required", pins = ["identical item: same brand and model number"] }
+beat = { bp = 500, pins = ["beat by 5%"] }
+exclude_deals = { kinds = ["clearance", "limited_time_event", "rebate", "coupon"], pins = ["closeout and going-out-of-business prices", "timed events", "rebates", "coupons"] }
+local_ads = { channels = ["in_store"], proof = { printed_ad = "accepted", pins = ["the entire printed ad"] }, pins = ["Any local retailer's printed ad qualifies"] }
+
+[proof.in_store]
+live_page = "accepted"
+printed_ad = "accepted"
+digital_ad = "accepted"
+pins = ["a digital version on a mobile device in store"]
+
+[proof.online]
+live_page = "accepted"
+pins = ["validates the competitor's ad or website"]
+
+[[competitor]]
+match = "*"
+seller = "no_marketplace"
+membership_price = "excluded"
+pins = ["excludes items sold by a third party", "prices that require a club membership"]
