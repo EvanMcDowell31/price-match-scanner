@@ -10,6 +10,8 @@ publish.workspace = true
 pms-core.workspace = true
 pms-sources.workspace = true
 axum.workspace = true
+# Keepa answers gzip; reqwest is built without decompression.
+flate2.workspace = true
 getrandom.workspace = true
 jiff.workspace = true
 reqwest.workspace = true

@@ -2156,6 +2156,7 @@ name = "pms-relay"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "flate2",
  "getrandom 0.4.3",
  "jiff",
  "pms-core",

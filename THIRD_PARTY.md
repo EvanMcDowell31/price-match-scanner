@@ -10,7 +10,7 @@ The direct dependencies, pinned in the root `Cargo.toml`, with the licence strin
 | base64 | https://crates.io/crates/base64 | MIT OR Apache-2.0 | 0.22.1 | e2e: bodies of intercepted requests (CDP) |
 | chromiumoxide | https://crates.io/crates/chromiumoxide | MIT OR Apache-2.0 | 0.9.1 | drives headless Chromium in e2e and the decoder bench |
 | console_error_panic_hook | https://crates.io/crates/console_error_panic_hook | Apache-2.0/MIT | 0.1.7 | panic messages in the browser console (app, decoder worker) |
-| flate2 | https://crates.io/crates/flate2 | MIT OR Apache-2.0 | 1.1.11 | gzip sizes in `xtask dist` |
+| flate2 | https://crates.io/crates/flate2 | MIT OR Apache-2.0 | 1.1.11 | gzip sizes in `xtask dist`; gzip replies in the relay |
 | futures | https://crates.io/crates/futures | MIT OR Apache-2.0 | 0.3.34 | async combinators (app, bench, e2e) |
 | getrandom | https://crates.io/crates/getrandom | MIT OR Apache-2.0 | 0.4.3 | relay device tokens |
 | icalendar | https://crates.io/crates/icalendar | MIT/Apache-2.0 | 0.17.17 | tests: the `.ics` output parses |
