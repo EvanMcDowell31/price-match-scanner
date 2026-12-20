@@ -33,6 +33,10 @@
 //!                                       # store's gets the `*` entry's. Optional: miles = 20
 //!                                       # (only stores that close: a check), channels, and
 //!                                       # proof = { … } as below, over the rule's proof
+//! refuses_competitors = { channels = ["in_store", "online"], pins = ["…"] }
+//!                                       # rows with matchesCompetitors: false: the sides the words
+//!                                       # refuse on where inStore or online is null. On another
+//!                                       # null side the refusal is a check
 //!
 //! [own_site]                            # matching the store's own website
 //! channels = ["in_store"]               # in_store | online
@@ -101,6 +105,7 @@ pub struct Overlay {
     pub exclude_deals: Option<ExcludeDeals>,
     pub exclude_retailers: Option<ExcludeRetailers>,
     pub local_ads: Option<LocalAds>,
+    pub refuses_competitors: Option<RefusesCompetitors>,
     pub own_site: Option<OwnSite>,
     #[serde(default)]
     pub proof: ProofRules,
@@ -251,6 +256,15 @@ pub struct LocalAds {
     pub miles: Option<i64>,
     pub channels: Option<Vec<Channel>>,
     pub proof: Option<ProofSetRule>,
+    pub pins: Vec<String>,
+}
+
+/// `refuses_competitors`: where the row has `matchesCompetitors: false`, the
+/// store sides its words refuse on though the row's side field is null.
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RefusesCompetitors {
+    pub channels: Vec<Channel>,
     pub pins: Vec<String>,
 }
 

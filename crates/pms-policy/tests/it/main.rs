@@ -19,5 +19,6 @@ mod registry;
 mod review_ab;
 mod review_c;
 mod review_d;
+mod store_side;
 mod table;
 mod windows;

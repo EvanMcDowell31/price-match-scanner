@@ -349,11 +349,17 @@ fn meijer_own_weekly_ad_only() {
 // ---- Toys"R"Us ----
 
 /// ToysRUs.com price drops within 10 days of purchase, refunded; never a
-/// competitor's price.
+/// competitor's price on ToysRUs.com. The stores are inside Macy's and the
+/// words don't reach them, so in store is a check (changed by T24F: it was
+/// Won't).
 #[test]
 fn toysrus_own_price_drops_only() {
     let p = item("Toys > Building Sets");
     let v = eval("toys-r-us", &p, &offer("amazon"), &ctx());
+    expect(&v, Outcome::CheckFirst, &[ChannelUnconfirmed]);
+    let mut online = ctx();
+    online.channel = Channel::Online;
+    let v = eval("toys-r-us", &p, &offer("amazon"), &online);
     expect(&v, Outcome::WontMatch, &[StoreDoesNotMatchCompetitors]);
     let w = own_window("toys-r-us", date(2026, 12, 1));
     assert_eq!(w.kind, Adjustment::OwnPriceDrop);

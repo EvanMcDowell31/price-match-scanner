@@ -352,6 +352,11 @@ pub struct Policy {
     pub in_store: Tri,
     /// Some match can be asked for on an online order.
     pub online: Tri,
+    /// The store sides on which the words behind `matches_competitors = no`
+    /// refuse competitors though `in_store` or `online` is unknown (REI: "We
+    /// do not price match with competitors."). On another unknown side the
+    /// refusal is a check.
+    pub refuses_competitors: Vec<Channel>,
     /// One rule per listed competitor, in the research list's order, then the
     /// generic rule (`any`, `unnamed`, …) if the policy has one.
     pub competitors: Vec<CompetitorRule>,

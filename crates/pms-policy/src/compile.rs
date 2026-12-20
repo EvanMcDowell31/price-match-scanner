@@ -313,6 +313,32 @@ fn build_policy(
         .and_then(|l| l.proof.as_ref())
         .map(overlay::ProofSetRule::to_set);
 
+    let refuses_competitors = match &o.refuses_competitors {
+        Some(rule) => {
+            if row.matches_competitors != Some(false) {
+                c.fail(
+                    "refuses_competitors",
+                    "the research row doesn't say the store refuses competitors (matchesCompetitors: false)",
+                );
+            }
+            let sides = [
+                (Channel::InStore, "inStore", row.in_store),
+                (Channel::Online, "online", row.online),
+            ];
+            for (side, key, known) in sides {
+                if let Some(value) = known
+                    && rule.channels.contains(&side)
+                {
+                    c.fail(
+                        "refuses_competitors.channels",
+                        format!("the research row already decides this side ({key}: {value})"),
+                    );
+                }
+            }
+            channels(c, "refuses_competitors.channels", Some(&rule.channels))
+        }
+        None => Vec::new(),
+    };
     let own_site = own_site(c, row, o);
     let proof = Proof {
         in_store: o
@@ -352,6 +378,7 @@ fn build_policy(
         matches_own_online: Tri::from(row.matches_own_online),
         in_store: Tri::from(row.in_store),
         online: Tri::from(row.online),
+        refuses_competitors,
         competitors,
         local_ads: Tri::from(row.local_competitor_ads),
         local_ad_stores,

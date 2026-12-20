@@ -1,2 +1,4 @@
-# No typed rules: matchesCompetitors is false and the 14-day own-price window is in the row.
+# matchesCompetitors is false and the 14-day own-price window is in the row.
 id = "rei"
+# The refusal names no side, so it covers both (the side fields are null).
+refuses_competitors = { channels = ["in_store", "online"], pins = ["We do not price match with competitors."] }

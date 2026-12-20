@@ -437,6 +437,7 @@
       },
       "quote": "Academy doesn't just match competitor prices: we beat them by 5% so you can always know you're getting the best deal.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item: same brand and model number",
         "advertised product in stock at Academy at the time of purchase",
@@ -518,6 +519,7 @@
       },
       "quote": "Ace Hardware has over 5,000 stores around the world with the majority of those stores independently owned and operated by local entrepreneurs.",
       "quote_source": "https://www.acehardware.com/about-us",
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -645,6 +647,7 @@
       },
       "quote": "Advance Auto Parts will price match most of its direct competitors on valid, published prices offered for the same items, subject to the exclusions below.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "valid, published price from a direct competitor",
         "same item",
@@ -725,6 +728,7 @@
       },
       "quote": "We will accept only coupons issued by Us or the manufacturer of the relevant product.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -801,6 +805,7 @@
       },
       "quote": null,
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -880,6 +885,9 @@
       },
       "quote": "As a result, we don't offer price matching compensation.",
       "quote_source": null,
+      "refuses_competitors": [
+        "in_store"
+      ],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -959,6 +967,7 @@
       },
       "quote": "Should Apple reduce the price on any Apple-branded product within 14 calendar days from the date you receive your product, visit an Apple Store location or contact Retail Customer Care at 1-800-MY-APPLE within 14 days of the price change to request a refund or credit of the difference in price.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "Apple-branded product",
         "Apple cuts the price within 14 calendar days from the date you receive the product",
@@ -1040,6 +1049,7 @@
       },
       "quote": null,
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -1495,6 +1505,7 @@
       },
       "quote": "However, if you find an identical product currently being sold at a lower price by another retailer within 100 miles of your local Bass Pro Shops or Cabela's store, or on a qualifying website, we will match that price at the time of purchase.",
       "quote_source": "https://www.basspro.com/shop/en/pricematch",
+      "refuses_competitors": [],
       "requirements": [
         "identical product",
         "competitor within 100 miles of the Bass Pro Shops or Cabela's store, or a qualifying website",
@@ -1993,6 +2004,7 @@
       },
       "quote": "We'll match the current product price of key online and local competitors (\"Qualified Competitors\") for immediately available new products sold from Best Buy (excludes Marketplace Products, clearance, refurbished and open-box items).",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical: brand, model number, color; new",
         "sold from Best Buy, not Marketplace",
@@ -2095,6 +2107,7 @@
       },
       "quote": "If you find a lower price for an immediately available product, your purchase may be eligible for price matching.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "immediately available product",
         "send all relevant details to the Product Specialist Team"
@@ -2388,6 +2401,7 @@
       },
       "quote": "BJ’s will match the current online or in-store TV price for Eligible TVs sold by Eligible Competitors on the day of purchase.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "Eligible TV: new in box; in stock for shipping or store pickup from an Eligible Competitor; identical brand, model number and color",
         "current ad or competitor website showing the lower price",
@@ -2468,6 +2482,7 @@
       },
       "quote": "We do not price match with competitor retailers at this time.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "unconfirmed"
@@ -2544,6 +2559,7 @@
       },
       "quote": null,
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -2625,6 +2641,7 @@
       },
       "quote": "Costco does not price match with other businesses or retailers.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "member who is not a reseller",
         "price reduced within 30 days of purchase",
@@ -2706,6 +2723,7 @@
       },
       "quote": "CVS/pharmacy does accept competitor coupon and transfer offers; however, matching or providing incentive for an automatic refill program is strictly prohibited.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -3488,6 +3506,7 @@
       },
       "quote": "The product is immediately available at a qualifying retailer's store or website.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical: same brand, model number, color, size, weight and quantity",
         "immediately available at a qualifying retailer's store or website",
@@ -3569,6 +3588,7 @@
       },
       "quote": null,
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -4278,6 +4298,7 @@
       },
       "quote": "Starting August 19th, if our price or offer isn’t already the best one you see advertised, Fred Meyer is happy to match the price you find in a retail competitor's ad or online for an identical available product in our Home, Apparel or Home Electronics departments.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical available product in the Home, Apparel or Home Electronics departments",
         "local competitor store within 20 miles, or an online competitor shipping within 20 miles",
@@ -4360,6 +4381,7 @@
       },
       "quote": null,
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -4436,6 +4458,7 @@
       },
       "quote": "Prices at physical H-E-B stores or on other sites or services may vary from the prices listed on the Service, and these stores will have no obligation to honor or match such prices if an order has not been placed on the Service or if a promotion does not apply.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -4513,6 +4536,7 @@
       },
       "quote": "Coupons are not valid on prior purchases after 30 days from the original purchase date.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -4589,6 +4613,7 @@
       },
       "quote": "The Site does not have a price match guarantee.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -4845,6 +4870,7 @@
       },
       "quote": "We price match with a variety of local retailers and select online competitors.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "same brand, model and size",
         "in stock at Home Depot and at the competitor's store or website",
@@ -4936,6 +4962,7 @@
       },
       "quote": "The purchase must be made within the last 90 days if your IKEA Family card was used, or 14 days if not",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "original proof of purchase (receipt or order number)",
         "within 14 days, or 90 days if the IKEA Family card was used (online: signed in to IKEA Family when ordering)",
@@ -5083,6 +5110,7 @@
       },
       "quote": "Yes, we offer our price match guarantee on any retailer’s in-store and online prices.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item: brand, style, color, quantity, size, model number, weight",
         "complete original advertisement; photocopies and phone versions may be accepted",
@@ -5207,6 +5235,7 @@
       },
       "quote": "Upon request, Kohl's stores may match a competitor's in-store price and will also match Kohls.com pricing (which sometimes varies from Kohl's store prices) on an identical item as outlined below.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item",
         "in store: printed copy of the competitor's local ad showing the current price and item description",
@@ -5288,6 +5317,7 @@
       },
       "quote": null,
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -5442,6 +5472,7 @@
       },
       "quote": "If you find a current lower price on an identical in-stock item from another local retailer, we’ll match the price.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item",
         "current lower price",
@@ -5537,6 +5568,7 @@
       },
       "quote": "A price adjustment is a refund of the difference between the price originally paid and a qualifying lower advertised Macy’s price.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "lower advertised Macy's price within the window",
         "receipt for in-store purchases; order number for online purchases"
@@ -5622,6 +5654,10 @@
       },
       "quote": "In order to maintain our prices, Meijer does not match prices, promotions or other offers in ads from competitors.",
       "quote_source": null,
+      "refuses_competitors": [
+        "in_store",
+        "online"
+      ],
       "requirements": [
         "(own price adjustment) item goes on sale in the Meijer weekly ad within 10 days of purchase",
         "receipt"
@@ -5704,6 +5740,7 @@
       },
       "quote": "The merchandise was purchased within 14 days prior to the start of the sale when the merchandise was discounted.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "(own sale-price adjustment) bought within 14 days before the sale started",
         "item featured in the current sale flyer; request during the sale",
@@ -5999,6 +6036,7 @@
       },
       "quote": "We're sorry, for in store purchases we do not match competitors' online or in store prices.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item: brand name, size, weight, color, quantity and model number",
         "in store: item in stock and available on Michaels.com when the match is requested",
@@ -6113,6 +6151,7 @@
       },
       "quote": "We are able to price match most major retailers and manufacturer websites.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "exact same model number and/or UPC",
         "competitor has it in stock (store competitors: at the store nearest your Micro Center)",
@@ -6225,6 +6264,7 @@
       },
       "quote": "If the price of that same item drops on Newegg.com within 7 calendar days of your purchase, you may request a price match.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "item sold and shipped by Newegg on Newegg.com",
         "exact same item: model number, item number, specifications",
@@ -6311,6 +6351,7 @@
       },
       "quote": "We stand behind our everyday pricing, so we don't price match other retailers.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "bought at full price",
         "same color and size still available",
@@ -6429,6 +6470,7 @@
       },
       "quote": "If you find a lower price on a new, identical, in stock item in-store or online at one of the Competitors at the time of purchase or within 14 days after your purchase, show us the lower price and we will match the price or refund you the difference.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "new, identical item: same model number, features and warranty",
         "in stock and available at the advertised price",
@@ -6545,6 +6587,7 @@
       },
       "quote": "Our retail locations offer a low price guarantee, meaning we will price match qualifying prices from nearby brick-and-mortar competitors on identical, in-stock items with current proof of price.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "nearby brick-and-mortar competitor",
         "identical item",
@@ -6626,6 +6669,7 @@
       },
       "quote": "On petco.com we'll match the online advertised price for these key competitors: chewy.com, petsmart.com, walmart.com, target.com, amazon.com, and jet.com.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "unconfirmed"
@@ -6745,6 +6789,7 @@
       },
       "quote": "If you find an identical, in-stock item at a lower price from a competitor, we’ll match it!",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item",
         "in stock",
@@ -6827,6 +6872,7 @@
       },
       "quote": "Manufacturer coupons, Publix coupons, Internet coupons, and coupons from nearby competitors (a list of which are posted at each Publix store).",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -6907,6 +6953,10 @@
       },
       "quote": "We do not price match with competitors.",
       "quote_source": null,
+      "refuses_competitors": [
+        "in_store",
+        "online"
+      ],
       "requirements": [
         "(own price adjustment) same product, color and size",
         "request within 14 days of the original purchase date"
@@ -6989,6 +7039,9 @@
       },
       "quote": "Sam's Club does not price match competitors.",
       "quote_source": null,
+      "refuses_competitors": [
+        "online"
+      ],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -7298,6 +7351,7 @@
       },
       "quote": "Staples In-Store Price Match Guarantee — Staples stores will gladly match the price on an eligible product sold in store or online at an In-Store Qualifying Competitor (defined below) or online at Staples.com®.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical: brand name, size, weight, color, quantity, model number, warranty",
         "new and in stock for shipping, delivery or pickup",
@@ -7413,6 +7467,7 @@
       },
       "quote": "Target does not price match to competitors.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item: brand name, size, weight, color, quantity, model number",
         "lower price listed, valid at the time of match and verifiable by Target",
@@ -7498,6 +7553,7 @@
       },
       "quote": "Price adjustments are valid for ToysRUs.com prices only and cannot be adjusted to price match competitors.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "(own price adjustment) item further reduced on ToysRUs.com within 10 days of purchase",
         "original purchase made without a promotion code",
@@ -7614,6 +7670,7 @@
       },
       "quote": "If you find an identical item for less from a qualifying competitor, we’ll match the price.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item",
         "qualifying competitor",
@@ -7698,6 +7755,10 @@
       },
       "quote": "At this time Ulta does not price match prior purchases or other retailers.",
       "quote_source": null,
+      "refuses_competitors": [
+        "in_store",
+        "online"
+      ],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -7794,6 +7855,7 @@
       },
       "quote": "Upon request, Walgreens stores will price match to Walgreens.com regular price.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "Walgreens.com regular price only",
         "identical in brand name, description, size, weight, color, quantity and model number",
@@ -7888,6 +7950,7 @@
       },
       "quote": "For items purchased in a Walmart U.S. store, we will match the price of the identical item advertised on Walmart.com.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [
         "identical item (size, model, quantity, brand, color)",
         "in stock and available to buy on Walmart.com when the match is requested",
@@ -7973,6 +8036,7 @@
       },
       "quote": "We do not price match.",
       "quote_source": null,
+      "refuses_competitors": [],
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"

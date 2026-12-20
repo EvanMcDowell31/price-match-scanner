@@ -489,3 +489,62 @@ fn every_failure_is_reported_together() {
         "{text}"
     );
 }
+
+#[test]
+fn local_ads_must_say_whose_and_agree_with_the_row() {
+    let mut s = sources();
+    replace_once(
+        &mut s.overlay_mut("lowes").unwrap().text,
+        "local_ads = { stores = \"any\", pins = [\"from another local retailer\"] }\n",
+        "",
+    );
+    replace_once(
+        &mut s.overlay_mut("target").unwrap().text,
+        "id = \"target\"\n",
+        "id = \"target\"\nlocal_ads = { stores = \"any\", pins = [\"Target\"] }\n",
+    );
+    replace_once(
+        &mut s.overlay_mut("fred-meyer").unwrap().text,
+        "miles = 20,",
+        "miles = 0,",
+    );
+    let f = failures(&s);
+    assert_mentions(
+        &f,
+        &["lowes: local_ads:", "local_ads.stores must say whose"],
+    );
+    assert_mentions(&f, &["target: local_ads:", "doesn't say local ads qualify"]);
+    assert_mentions(
+        &f,
+        &["fred-meyer: local_ads.miles: 0 miles is outside 1–1000"],
+    );
+}
+
+#[test]
+fn a_refusal_side_must_be_open_in_a_refusing_row() {
+    let mut s = sources();
+    replace_once(
+        &mut s.overlay_mut("target").unwrap().text,
+        "id = \"target\"\n",
+        "id = \"target\"\nrefuses_competitors = { channels = [\"online\"], pins = [\"competitors' prices (ended 28 Jul 2025)\"] }\n",
+    );
+    replace_once(
+        &mut s.overlay_mut("best-buy").unwrap().text,
+        "id = \"best-buy\"\n",
+        "id = \"best-buy\"\nrefuses_competitors = { channels = [\"in_store\"], pins = [\"Qualified Competitors\"] }\n",
+    );
+    let f = failures(&s);
+    assert_mentions(
+        &f,
+        &[
+            "target: refuses_competitors.channels: the research row already decides this side (online: true)",
+        ],
+    );
+    assert_mentions(
+        &f,
+        &[
+            "best-buy: refuses_competitors:",
+            "matchesCompetitors: false",
+        ],
+    );
+}

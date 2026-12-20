@@ -1,2 +1,4 @@
-# No typed rules: the row says Sam's Club does not match competitors, and states no own-price window.
+# The row says Sam's Club does not match competitors, and states no own-price window.
 id = "sams-club"
+# The refusal names no side, so it covers Sam's Club online too (online is null).
+refuses_competitors = { channels = ["online"], pins = ["Sam's Club does not price match competitors."] }

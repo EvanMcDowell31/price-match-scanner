@@ -114,7 +114,7 @@ pub struct Verdict {
     pub suggestions: Vec<Suggestion>,
     /// The price to ask for: the competitor's price, plus its shipping where
     /// the policy counts shipping, less any beat. `None` when the rules
-    /// stopped before the price (rules 2 and 3).
+    /// stopped before the price (rule 2, and rule 3's Won't match).
     pub ask: Option<Cents>,
     /// The shelf price less the ask, when the shelf price is known and the
     /// competitor's price is below it.
@@ -365,17 +365,8 @@ impl<'a> Run<'a> {
     fn competitor(&mut self) {
         let p = self.policy;
         let store = self.store();
-        let unclear = p.matches_competitors == Tri::Unknown;
-        if unclear {
-            self.push(
-                ReasonCode::PolicyUnclear,
-                format!(
-                    "The policy doesn't say whether {store} matches other stores' prices: ask at the register."
-                ),
-            );
-            self.no_policy_found();
-        }
-        if p.matches_competitors == Tri::No {
+        let side = self.ctx.channel;
+        if p.matches_competitors == Tri::No && self.refused_on(side) {
             self.push(
                 ReasonCode::StoreDoesNotMatchCompetitors,
                 format!("{store} doesn't match other stores' prices."),
@@ -385,6 +376,42 @@ impl<'a> Run<'a> {
             }
             self.policy_age();
             return;
+        }
+        let unclear = p.matches_competitors != Tri::Yes;
+        match p.matches_competitors {
+            Tri::Unknown => {
+                self.push(
+                    ReasonCode::PolicyUnclear,
+                    format!(
+                        "The policy doesn't say whether {store} matches other stores' prices: ask at the register."
+                    ),
+                );
+                self.no_policy_found();
+            }
+            // Rule 3 on a side the refusal doesn't reach: the row leaves it
+            // open (Hobby Lobby's refusal is in its website's terms).
+            Tri::No => {
+                let on = text::on_channel(side);
+                let other = match side {
+                    Channel::InStore => Channel::Online,
+                    Channel::Online => Channel::InStore,
+                };
+                let text = if self.refused_on(other) {
+                    let there = text::on_channel(other);
+                    format!(
+                        "{store} doesn't match other stores' prices {there}, and the policy doesn't say whether it does {on}: ask at the register."
+                    )
+                } else {
+                    format!(
+                        "The policy doesn't say whether {store} matches other stores' prices {on}: ask at the register."
+                    )
+                };
+                self.push(ReasonCode::ChannelUnconfirmed, text);
+                if p.matches_own_online != Tri::No {
+                    self.suggest_own_site();
+                }
+            }
+            Tri::Yes => {}
         }
         let side_ok = self.store_side(unclear);
         let cover = self.cover();
@@ -413,6 +440,18 @@ impl<'a> Run<'a> {
         self.price(true);
         self.policy_age();
         self.info(rule);
+    }
+
+    /// Rule 3: under `matches_competitors = no`, whether the refusal reaches
+    /// `side`: the row's side field is known, or the overlay types the words
+    /// as covering it.
+    fn refused_on(&self, side: Channel) -> bool {
+        let p = self.policy;
+        let field = match side {
+            Channel::InStore => p.in_store,
+            Channel::Online => p.online,
+        };
+        field != Tri::Unknown || p.refuses_competitors.contains(&side)
     }
 
     /// Rule 1's addition: neither a quote nor a policy page was found.

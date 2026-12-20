@@ -1,2 +1,4 @@
-# No typed rules: the row says Amazon offers no price matching of any kind.
+# The row says Amazon offers no price matching of any kind.
 id = "amazon"
+# "all price matching" is excluded, whatever the side (inStore is null).
+refuses_competitors = { channels = ["in_store"], pins = ["all price matching"] }

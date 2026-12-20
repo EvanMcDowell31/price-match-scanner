@@ -1,2 +1,3 @@
-# No typed rules: the row says "We do not price match." and sets both match flags to false.
+# No typed rules. "We do not price match." is from the website's terms (online
+# false); the row leaves the stores open (inStore null), so in store is a check.
 id = "wayfair"
