@@ -1,1 +1,2 @@
 mod gtin;
+mod money;

@@ -12,6 +12,6 @@ pub use gtin::{
     Gtin14, GtinClass, GtinError, Lookup, Symbology, check_digit, classify, normalize,
     upce_compress, upce_expand,
 };
-pub use money::Cents;
+pub use money::{Cents, MoneyError};
 pub use offer::*;
 pub use retailer::{RetailerId, RetailerIdError};
