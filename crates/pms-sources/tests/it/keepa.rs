@@ -46,6 +46,11 @@ fn sample_gives_amazons_own_price_and_the_marketplace_low() {
     assert_eq!(amazon.in_stock, InStock::Yes);
     assert_eq!(amazon.channel, OfferChannel::Online);
     assert_eq!(amazon.identity, IdentityBasis::ExactGtin);
+    assert_eq!(
+        amazon.model.as_deref(),
+        Some("EX-100"),
+        "model, not partNumber"
+    );
     assert_eq!(amazon.url, None);
     // lastUpdate is in Keepa minutes: 8 398 800 + 21 564 000 minutes after the Unix epoch.
     assert_eq!(
@@ -56,6 +61,7 @@ fn sample_gives_amazons_own_price_and_the_marketplace_low() {
     let new = &reply.offers[1];
     assert_eq!(new.price, Cents(1549));
     assert_eq!(new.seller, Seller::Marketplace);
+    assert_eq!(new.model.as_deref(), Some("EX-100"));
 }
 
 fn product(csv: &str) -> String {
@@ -114,6 +120,10 @@ fn the_asin_whose_codes_match_wins_and_a_barcode_model_is_dropped() {
         "model equal to the UPC is skipped"
     );
     assert_eq!(r.offers[0].price, Cents(300));
+    assert_eq!(
+        r.offers[0].model, None,
+        "the part number is not the listing's model"
+    );
 }
 
 #[test]

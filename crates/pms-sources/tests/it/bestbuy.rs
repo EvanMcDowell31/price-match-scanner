@@ -55,11 +55,16 @@ fn sample_gives_the_model_number_and_best_buys_own_sale_price() {
     assert_eq!(o.in_stock, InStock::Yes);
     assert_eq!(o.channel, OfferChannel::Online);
     assert_eq!(o.identity, IdentityBasis::ExactGtin);
+    assert_eq!(o.model.as_deref(), Some("EX-100"), "modelNumber");
     assert_eq!(o.observed_at.to_string(), "2026-12-19T09:30:00Z");
     assert_eq!(
         o.url.as_deref(),
         Some("https://www.bestbuy.com/site/example/1234567.p?skuId=1234567")
     );
+    // Resolving the merchant carries the model number over.
+    let best_buy = pms_core::RetailerId::new("best-buy").unwrap();
+    let resolved = o.clone().resolve(|_, _| Some(best_buy.clone())).unwrap();
+    assert_eq!(resolved.model.as_deref(), Some("EX-100"));
 }
 
 #[test]
@@ -85,6 +90,8 @@ fn stock_and_dates_are_read_leniently() {
     let reply = parse(&nutella(), now(), 200, &no_headers(), body).unwrap();
     assert_eq!(reply.offers.len(), 2, "no salePrice, no offer");
     assert_eq!(reply.offers[0].in_stock, InStock::No);
+    assert_eq!(reply.offers[0].model.as_deref(), Some("M-1"));
+    assert_eq!(reply.offers[1].model, None, "no modelNumber");
     assert_eq!(
         reply.offers[0].observed_at.to_string(),
         "2026-12-01T12:00:00Z"

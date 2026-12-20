@@ -89,7 +89,7 @@ fn same_code(list: &Option<Vec<String>>, gtin: &Gtin14) -> bool {
         .any(|c| c.trim_start_matches('0') == key)
 }
 
-fn amazon_offer(price: Cents, seller: Seller, seen: Timestamp) -> RawOffer {
+fn amazon_offer(price: Cents, seller: Seller, seen: Timestamp, model: Option<String>) -> RawOffer {
     RawOffer {
         merchant_name: Some("Amazon".to_owned()),
         merchant_domain: Some("amazon.com".to_owned()),
@@ -101,6 +101,7 @@ fn amazon_offer(price: Cents, seller: Seller, seen: Timestamp) -> RawOffer {
         channel: OfferChannel::Online,
         url: None,
         observed_at: seen,
+        model,
         identity: IdentityBasis::ExactGtin,
         deal_flags: Vec::new(),
         source: SourceId::Keepa,
@@ -179,6 +180,8 @@ pub fn parse(
     let Some(p) = products.into_iter().nth(index) else {
         return Err(SourceError::BadPayload("product list changed".to_owned()));
     };
+    // The listing's own model number (not the part number) goes on its offers.
+    let listed_model = usable_model(p.model.as_deref(), gtin);
     let mut product = Product::bare(gtin.clone());
     set_field(
         &mut product,
@@ -224,12 +227,22 @@ pub fn parse(
     let new = current(&csv, NEW);
     let mut offers = Vec::new();
     if let Some((t, price)) = amazon {
-        offers.push(amazon_offer(price, Seller::FirstParty, seen(t)));
+        offers.push(amazon_offer(
+            price,
+            Seller::FirstParty,
+            seen(t),
+            listed_model.clone(),
+        ));
     }
     if let Some((t, price)) = new
         && amazon.is_none_or(|(_, a)| price < a)
     {
-        offers.push(amazon_offer(price, Seller::Marketplace, seen(t)));
+        offers.push(amazon_offer(
+            price,
+            Seller::Marketplace,
+            seen(t),
+            listed_model,
+        ));
     }
     Ok(SourceReply {
         source,

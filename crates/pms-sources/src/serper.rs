@@ -112,6 +112,7 @@ pub fn parse(
             channel: OfferChannel::Online,
             url: clean(item.link.as_deref()),
             observed_at: now,
+            model: None,
             identity: IdentityBasis::Fuzzy,
             deal_flags: Vec::new(),
             source,

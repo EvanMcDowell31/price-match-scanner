@@ -135,6 +135,7 @@ fn offer(o: Offer, notes: &mut Vec<String>) -> Option<RawOffer> {
             .updated_t
             .and_then(ts_from_secs)
             .unwrap_or(Timestamp::UNIX_EPOCH),
+        model: None,
         identity: IdentityBasis::ExactGtin,
         deal_flags,
         source: SourceId::UpcItemDb,

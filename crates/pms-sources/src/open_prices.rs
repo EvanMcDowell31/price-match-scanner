@@ -120,6 +120,7 @@ pub fn parse(
             channel: OfferChannel::LocalAd,
             url: None,
             observed_at,
+            model: None,
             identity: IdentityBasis::ExactGtin,
             deal_flags,
             source: SourceId::OpenPrices,

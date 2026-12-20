@@ -74,6 +74,9 @@ pub struct RawOffer {
     pub channel: OfferChannel,
     pub url: Option<String>,
     pub observed_at: Timestamp,
+    /// The model number the source lists for the offer's item.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
     pub identity: IdentityBasis,
     pub deal_flags: Vec<DealKind>,
     pub source: SourceId,
@@ -103,6 +106,7 @@ impl RawOffer {
                 channel: self.channel,
                 url: self.url,
                 observed_at: self.observed_at,
+                model: self.model,
                 identity: self.identity,
                 deal_flags: self.deal_flags,
                 source: self.source,

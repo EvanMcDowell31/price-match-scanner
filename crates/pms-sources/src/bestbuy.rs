@@ -150,6 +150,7 @@ pub fn parse(
                 .as_deref()
                 .and_then(ts_lenient)
                 .unwrap_or(now),
+            model: usable_model(item.model_number.as_deref(), gtin),
             identity: IdentityBasis::ExactGtin,
             deal_flags: Vec::new(),
             source,

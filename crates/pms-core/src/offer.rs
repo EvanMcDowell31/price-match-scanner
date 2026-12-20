@@ -178,6 +178,10 @@ pub struct Offer {
     pub url: Option<String>,
     /// When the price was seen (by the source, or typed by the shopper).
     pub observed_at: jiff::Timestamp,
+    /// The model number the competitor lists for the item, when the source
+    /// gives one. The policy engine compares it with the product's.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
     pub identity: IdentityBasis,
     pub deal_flags: Vec<DealKind>,
     pub source: SourceId,
