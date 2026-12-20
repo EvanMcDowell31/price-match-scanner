@@ -17,6 +17,7 @@ pub mod ics;
 pub mod policy;
 pub mod registry;
 pub mod table;
+pub mod windows;
 
 #[cfg(feature = "import")]
 pub mod compile;
@@ -34,3 +35,4 @@ pub use policy::{
 };
 pub use registry::{Registry, Retailer, Search, normalize_domain, normalize_name};
 pub use table::{SearchKind, SearchLink, SearchQuery, Table, TableError, table, try_table};
+pub use windows::{Adjustment, CloseBasis, Purchase, Window, windows};
