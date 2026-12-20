@@ -1,8 +1,19 @@
 //! Keys and tokens never reach the logs (docs/PLAN.md 6.1). A full request
 //! cycle runs with `SENTINEL-KEY-123` as both keys and a known token, through
 //! the real transport to a fake upstream, with every target logging at TRACE
-//! (far below the relay's INFO floor). The capture is the process's global
-//! subscriber, so it also sees every other test running at the same time.
+//! (far below the relay's INFO floor).
+//!
+//! This test has a binary of its own, unlike the rest of the relay's tests
+//! (`tests/it/`). The capture is the process's global subscriber, and tracing
+//! caches each callsite's interest. In a shared binary, another test that
+//! first hit the request log's callsite while this one was installing the
+//! subscriber could leave that callsite switched off for the whole process,
+//! and the capture then missed this test's own lines (seen on 20 Dec 2026).
+//! Alone in its process, the subscriber goes in before any callsite registers.
+
+// clippy.toml allows unwrap and expect inside #[test] functions only; the
+// helpers here are test code too.
+#![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use std::io::Write;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -11,7 +22,11 @@ use axum::extract::Request;
 use pms_relay::auth::{hash_token, hex};
 use tracing_subscriber::fmt::MakeWriter;
 
-use crate::support::*;
+#[allow(dead_code)]
+#[path = "it/support.rs"]
+mod support;
+
+use support::*;
 
 #[derive(Clone, Default)]
 struct Capture(Arc<Mutex<Vec<u8>>>);

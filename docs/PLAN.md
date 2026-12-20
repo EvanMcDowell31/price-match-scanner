@@ -618,6 +618,7 @@ After deploy, the lead mints device tokens and sets the relay origin in `web/con
 
 ### 7.1 Unit tests (native `cargo test`, one binary per crate under `tests/it/`)
 
+- **One exception to one binary per crate.** pms-relay's `tests/logs.rs` runs in a process of its own: its log capture is the global subscriber, which must go in before any other test registers a callsite.
 - **GTIN.**
   - Port all 68 checks of `gtin_check.py`: the GS1 7.9.1 example, real codes, the 4 UPC-E figures, the rejection list, the key table and the per-service spellings.
   - Also the exhaustive 1,000,000 six-digit UPC-E strings (90,000 non-canonical), the 200,000-code GTIN-12 round trip and the 580,000 EAN-8/UPC-E overlap count.
