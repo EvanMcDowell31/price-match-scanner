@@ -1,0 +1,3 @@
+URL: https://keepa.com/api-docs/request-basics.html
+Date read: 2026-12-20 (saved with the research notes)
+What it is: the page's "Example error response" (HTTP 429, out of tokens), copied as shown.

@@ -84,6 +84,13 @@ pub(crate) fn ts_from_secs(s: i64) -> Option<Timestamp> {
     Timestamp::from_second(s).ok()
 }
 
+/// A Keepa time: minutes since 2011-01-01 00:00 UTC.
+pub(crate) fn ts_from_keepa_minutes(m: i64) -> Option<Timestamp> {
+    // 21 564 000 minutes from the Unix epoch to 2011-01-01.
+    let unix_minutes = m.checked_add(21_564_000)?;
+    ts_from_secs(unix_minutes.checked_mul(60)?)
+}
+
 /// A day, as noon UTC, so no US time zone moves it to another date.
 pub(crate) fn ts_from_date(s: &str) -> Option<Timestamp> {
     let date: civil::Date = s.trim().parse().ok()?;
@@ -176,6 +183,12 @@ pub(crate) fn parse_shipping(text: &str, notes: &mut Vec<String>) -> Option<pms_
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keepa_time_zero_is_2011() {
+        let ts = ts_from_keepa_minutes(0).unwrap();
+        assert_eq!(ts.to_string(), "2011-01-01T00:00:00Z");
+    }
 
     #[test]
     fn dates_and_times() {

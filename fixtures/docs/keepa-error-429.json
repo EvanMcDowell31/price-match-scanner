@@ -1,0 +1,13 @@
+{
+  "processingTimeInMs": 2,
+  "tokensLeft": -3,
+  "refillIn": 12844,
+  "refillRate": 5,
+  "tokenFlowReduction": 0.0,
+  "tokensConsumed": 0,
+  "error": {
+    "type": "documentationExample",
+    "message": "You are out of tokens.",
+    "details": "Wait until your token bucket refills."
+  }
+}

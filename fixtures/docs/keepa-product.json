@@ -1,0 +1,54 @@
+{
+  "processingTimeInMs": 32,
+  "tokensLeft": 279,
+  "refillIn": 41565,
+  "refillRate": 20,
+  "tokenFlowReduction": 0.0,
+  "tokensConsumed": 1,
+  "products": [
+    {
+      "asin": "B0EXAMPLE01",
+      "domainId": 1,
+      "title": "Example Product, 16 oz",
+      "brand": "Example Brand",
+      "model": "EX-100",
+      "partNumber": "EX-100-16",
+      "color": "White",
+      "size": "16 oz",
+      "upcList": [
+        "012345678905"
+      ],
+      "eanList": [
+        "0012345678905"
+      ],
+      "lastUpdate": 8398800,
+      "lastPriceChange": 8397360,
+      "csv": [
+        [
+          8369333,
+          2499,
+          8386000,
+          1999,
+          8397360,
+          1899
+        ],
+        [
+          8369333,
+          1799,
+          8386000,
+          1699,
+          8397360,
+          1549
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

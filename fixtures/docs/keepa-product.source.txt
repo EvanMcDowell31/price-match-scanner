@@ -1,0 +1,5 @@
+URL: https://keepa.com/api-docs/product-object.html and https://keepa.com/api-docs/request-basics.html
+Date read: 2026-12-20 (saved with the research notes)
+What it is: built by hand from those two pages. The envelope fields (`processingTimeInMs`, `tokensLeft`, `refillIn`, `refillRate`, `tokenFlowReduction`, `tokensConsumed`, `products`) are the page's example response. The product's field names (`asin`, `domainId`, `title`, `brand`, `model`, `partNumber`, `color`, `size`, `upcList`, `eanList`, `lastUpdate`, `lastPriceChange`, `csv`) are the Product Object's. Every value is made up, and the pages give no full product example.
+The documented rules it follows: `csv[0]` is AMAZON and `csv[1]` is NEW (marketplace new, Amazon included), each [time, value, time, value, ...]; times are Keepa minutes (Unix minutes minus 21564000); values are integer cents; -1 means no offer; a type with no history is null. Here AMAZON ends at 1899 (cents) and NEW at 1549.
+Not real: nothing was fetched with a key. To be replaced by a recorded response once a key exists.

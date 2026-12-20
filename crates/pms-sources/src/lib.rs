@@ -15,8 +15,10 @@
 //! - a price with more than two decimals is rounded half up and noted in
 //!   `SourceReply::notes`.
 
+pub mod bestbuy;
 mod common;
 mod decimal;
+pub mod keepa;
 pub mod off;
 pub mod open_prices;
 pub mod searchapi;

@@ -3,6 +3,8 @@
 // and tables here are test code too.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
+mod bestbuy;
+mod keepa;
 mod off;
 mod open_prices;
 mod searchapi;
