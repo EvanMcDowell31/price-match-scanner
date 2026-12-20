@@ -10,6 +10,7 @@ pub mod report;
 pub mod rng;
 pub mod rule;
 pub mod stats;
+pub mod wasm;
 
 use std::path::{Path, PathBuf};
 

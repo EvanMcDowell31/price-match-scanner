@@ -209,24 +209,24 @@
       "misreads_per_1000": 0.3636,
       "timing": {
         "n": 5500,
-        "median_ms": 0.01,
-        "p95_ms": 0.09,
-        "mean_ms": 0.025,
-        "max_ms": 0.557
+        "median_ms": 0.009,
+        "p95_ms": 0.073,
+        "mean_ms": 0.022,
+        "max_ms": 0.143
       },
       "timing_with_code": {
         "n": 4500,
-        "median_ms": 0.008,
-        "p95_ms": 0.047,
-        "mean_ms": 0.014,
-        "max_ms": 0.137
+        "median_ms": 0.007,
+        "p95_ms": 0.051,
+        "mean_ms": 0.013,
+        "max_ms": 0.143
       },
       "timing_without_code": {
         "n": 1000,
-        "median_ms": 0.077,
-        "p95_ms": 0.105,
-        "mean_ms": 0.076,
-        "max_ms": 0.557
+        "median_ms": 0.066,
+        "p95_ms": 0.082,
+        "mean_ms": 0.064,
+        "max_ms": 0.114
       }
     },
     {
@@ -400,24 +400,24 @@
       "misreads_per_1000": 0.9091,
       "timing": {
         "n": 5500,
-        "median_ms": 0.01,
-        "p95_ms": 1.048,
-        "mean_ms": 0.209,
-        "max_ms": 4.151
+        "median_ms": 0.009,
+        "p95_ms": 0.893,
+        "mean_ms": 0.19,
+        "max_ms": 1.779
       },
       "timing_with_code": {
         "n": 4500,
-        "median_ms": 0.008,
-        "p95_ms": 0.538,
-        "mean_ms": 0.058,
-        "max_ms": 1.368
+        "median_ms": 0.007,
+        "p95_ms": 0.602,
+        "mean_ms": 0.059,
+        "max_ms": 1.779
       },
       "timing_without_code": {
         "n": 1000,
-        "median_ms": 0.86,
-        "p95_ms": 1.243,
-        "mean_ms": 0.889,
-        "max_ms": 4.151
+        "median_ms": 0.791,
+        "p95_ms": 0.951,
+        "mean_ms": 0.779,
+        "max_ms": 1.071
       }
     },
     {
@@ -587,24 +587,24 @@
       "misreads_per_1000": 0.7273,
       "timing": {
         "n": 5500,
-        "median_ms": 0.016,
-        "p95_ms": 0.886,
-        "mean_ms": 0.123,
-        "max_ms": 4.151
+        "median_ms": 0.014,
+        "p95_ms": 0.815,
+        "mean_ms": 0.111,
+        "max_ms": 1.779
       },
       "timing_with_code": {
         "n": 4500,
-        "median_ms": 0.013,
-        "p95_ms": 0.086,
-        "mean_ms": 0.041,
-        "max_ms": 1.368
+        "median_ms": 0.011,
+        "p95_ms": 0.094,
+        "mean_ms": 0.04,
+        "max_ms": 1.779
       },
       "timing_without_code": {
         "n": 1000,
-        "median_ms": 0.383,
-        "p95_ms": 1.194,
-        "mean_ms": 0.493,
-        "max_ms": 4.151
+        "median_ms": 0.114,
+        "p95_ms": 0.928,
+        "mean_ms": 0.428,
+        "max_ms": 1.012
       }
     }
   ],
@@ -675,8 +675,69 @@
     }
   ],
   "wasm": {
-    "status": "not_run",
-    "reason": "the headless-Chromium run needs the dist build and the e2e harness"
+    "status": "run",
+    "browser": "HeadlessChrome/159.0.8154.6",
+    "decoder_wasm": "pms_decoder_bg.f3139a096c8b9007.wasm",
+    "decoder_wasm_bytes": 132145,
+    "sample": "every 11th Corpus S frame from frame 0, each sent with TryHarder off and on (the alternate schedule's value first), after 5 warm-up frames sent both ways and not counted",
+    "frames": 500,
+    "requests": 1000,
+    "warmup_requests": 10,
+    "round_trip": [
+      {
+        "name": "off",
+        "n": 500,
+        "median_ms": 1.0,
+        "p95_ms": 1.3,
+        "mean_ms": 1.03,
+        "max_ms": 3.1
+      },
+      {
+        "name": "on",
+        "n": 500,
+        "median_ms": 1.1,
+        "p95_ms": 2.1,
+        "mean_ms": 1.246,
+        "max_ms": 3.5
+      },
+      {
+        "name": "alternate",
+        "n": 500,
+        "median_ms": 1.1,
+        "p95_ms": 2.0,
+        "mean_ms": 1.173,
+        "max_ms": 3.5
+      }
+    ],
+    "worker": [
+      {
+        "name": "off",
+        "n": 500,
+        "median_ms": 0.9,
+        "p95_ms": 1.1,
+        "mean_ms": 0.9,
+        "max_ms": 1.5
+      },
+      {
+        "name": "on",
+        "n": 500,
+        "median_ms": 0.9,
+        "p95_ms": 2.0,
+        "mean_ms": 1.105,
+        "max_ms": 3.4
+      },
+      {
+        "name": "alternate",
+        "n": 500,
+        "median_ms": 0.9,
+        "p95_ms": 1.9,
+        "mean_ms": 1.025,
+        "max_ms": 3.4
+      }
+    ],
+    "same_as_native": 1000,
+    "differ_from_native": [],
+    "errors": []
   },
   "tuning_note": "TryHarder scans tried while tuning, with seed 2026 and TryHarder on alternate frames: measured during development, not re-run by this gate. Each kept the clean frames at 100% read with 0 misreads, and had 0 wrong accepts in the bursts and the negative set under both readings. In these 360-row frames a middle band's rows are the first rows of the full scan, in the same order and binarised the same way, so a band can only lose reads and misreads against the full scan, never gain one.",
   "tuning": [
@@ -769,15 +830,21 @@
     {
       "name": "wasm in headless Chromium, median per frame (round trip, TryHarder alternate)",
       "threshold": "<= 30 ms",
-      "value": "not run",
-      "pass": null
+      "value": "1.1 ms",
+      "pass": true
     },
     {
       "name": "wasm in headless Chromium, p95 per frame (round trip, TryHarder alternate)",
       "threshold": "<= 80 ms",
-      "value": "not run",
-      "pass": null
+      "value": "2 ms",
+      "pass": true
+    },
+    {
+      "name": "wasm worker replies match the native decoder",
+      "threshold": "every reply, no errors",
+      "value": "1000 of 1000, 0 errors",
+      "pass": true
     }
   ],
-  "verdict": "incomplete"
+  "verdict": "pass"
 }

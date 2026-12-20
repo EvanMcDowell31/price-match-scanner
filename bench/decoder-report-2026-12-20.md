@@ -1,6 +1,6 @@
 # Decoder gate G1, 2026-12-20
 
-**Verdict: INCOMPLETE.** rxing 0.9.4 (oned, decoders, encoding_rs, wasm_support), Corpus S seed 2026, 5500 frames, CPU Apple M5 Max. Reference decoder: none: no reference decoder was run (the lead's call: nothing fetched from npm), so G1 gates on the absolute thresholds only.
+**Verdict: PASS.** rxing 0.9.4 (oned, decoders, encoding_rs, wasm_support), Corpus S seed 2026, 5500 frames, CPU Apple M5 Max. Reference decoder: none: no reference decoder was run (the lead's call: nothing fetched from npm), so G1 gates on the absolute thresholds only.
 
 | Check | Threshold | Result | |
 |---|---|---|---|
@@ -10,16 +10,17 @@
 | wrong accepts in the bursts, two-read rule (both readings) | 0 | consecutive reads: 0; consecutive frames: 0 | pass |
 | negative set accepts, two-read rule (both readings) | 0 | consecutive reads: 0 clutter, 0 wrong digit; consecutive frames: 0 clutter, 0 wrong digit | pass |
 | median frames-to-accept (consecutive frames, the slower reading) | <= 6 | 2 | pass |
-| wasm in headless Chromium, median per frame (round trip, TryHarder alternate) | <= 30 ms | not run | not run |
-| wasm in headless Chromium, p95 per frame (round trip, TryHarder alternate) | <= 80 ms | not run | not run |
+| wasm in headless Chromium, median per frame (round trip, TryHarder alternate) | <= 30 ms | 1.1 ms | pass |
+| wasm in headless Chromium, p95 per frame (round trip, TryHarder alternate) | <= 80 ms | 2 ms | pass |
+| wasm worker replies match the native decoder | every reply, no errors | 1000 of 1000, 0 errors | pass |
 
 ## Read rates by TryHarder mode
 
 | TryHarder | Clean | Degraded | Misreads / 1,000 | Native median | Native p95 |
 |---|---|---|---|---|---|
-| off | 100.00% | 92.75% | 0.3636 | 0.01 ms | 0.09 ms |
-| on | 100.00% | 96.90% | 0.9091 | 0.01 ms | 1.048 ms |
-| alternate | 100.00% | 94.90% | 0.7273 | 0.016 ms | 0.886 ms |
+| off | 100.00% | 92.75% | 0.3636 | 0.009 ms | 0.073 ms |
+| on | 100.00% | 96.90% | 0.9091 | 0.009 ms | 0.893 ms |
+| alternate | 100.00% | 94.90% | 0.7273 | 0.014 ms | 0.815 ms |
 
 ## Degraded read rate, TryHarder alternate
 
@@ -45,7 +46,13 @@ TryHarder: on alternate frames, as the scan loop does (docs/PLAN.md 2.3); single
 
 ## Wasm in headless Chromium
 
-Not run: the headless-Chromium run needs the dist build and the e2e harness.
+HeadlessChrome/159.0.8154.6, decoder `pms_decoder_bg.f3139a096c8b9007.wasm` (132145 bytes raw). Sample: every 11th Corpus S frame from frame 0, each sent with TryHarder off and on (the alternate schedule's value first), after 5 warm-up frames sent both ways and not counted (500 frames, 1000 timed requests through the worker protocol). Round trip: from just before `postMessage` of the bitmap to the reply, timed in the page with `performance.now()`, which steps by 0.1 ms in a page that isn't cross-origin isolated; worker: the reply's `ms`. Replies equal to the native decoder's: 1000 of 1000; errors: 0.
+
+| TryHarder | Round-trip median | p95 | max | Worker median | p95 |
+|---|---|---|---|---|---|
+| off | 1 ms | 1.3 ms | 3.1 ms | 0.9 ms | 1.1 ms |
+| on | 1.1 ms | 2.1 ms | 3.5 ms | 0.9 ms | 2 ms |
+| alternate | 1.1 ms | 2 ms | 3.5 ms | 0.9 ms | 1.9 ms |
 
 ## Tuning
 

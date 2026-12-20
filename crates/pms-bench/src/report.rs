@@ -39,9 +39,16 @@ pub enum Wasm {
 #[derive(Clone, Debug, Serialize)]
 pub struct WasmRun {
     pub browser: String,
+    /// The decoder build that ran: its file in the site, and its raw size
+    /// (`cargo xtask dist` prints the gzip size against the budget).
+    pub decoder_wasm: String,
+    pub decoder_wasm_bytes: u64,
+    pub sample: String,
     /// Frames in the sample, each sent with TryHarder off and on.
     pub frames: usize,
+    /// Timed requests, and the warm-up requests sent before them.
     pub requests: usize,
+    pub warmup_requests: usize,
     /// Page-timed: `postMessage` of the bitmap to the reply, per mode.
     pub round_trip: Vec<Named<Timing>>,
     /// The `ms` the worker reports, per mode.
@@ -49,6 +56,7 @@ pub struct WasmRun {
     /// Replies equal to the native result for the same frame and mode.
     pub same_as_native: usize,
     pub differ_from_native: Vec<String>,
+    /// Error replies, and errors the page logged.
     pub errors: Vec<String>,
 }
 
@@ -420,19 +428,31 @@ pub fn markdown(r: &Report) -> String {
     match &r.wasm {
         Wasm::Run(w) => {
             s.push_str(&format!(
-                "\n## Wasm in headless Chromium\n\n{}; {} frames, each sent with TryHarder off \
-                 and on ({} requests) through the worker protocol. Round trip is timed in the \
-                 page with `performance.now()`.\n\n| TryHarder | Round-trip median | p95 | \
-                 Worker median | p95 |\n|---|---|---|---|---|\n",
-                w.browser, w.frames, w.requests
+                "\n## Wasm in headless Chromium\n\n{}, decoder `{}` ({} bytes raw). Sample: {} \
+                 ({} frames, {} timed requests through the worker protocol). Round trip: from \
+                 just before `postMessage` of the bitmap to the reply, timed in the page with \
+                 `performance.now()`, which steps by 0.1 ms in a page that isn't cross-origin \
+                 isolated; worker: the reply's `ms`. Replies equal to the native \
+                 decoder's: {} of {}; errors: {}.\n\n| TryHarder | Round-trip median | p95 | \
+                 max | Worker median | p95 |\n|---|---|---|---|---|---|\n",
+                w.browser,
+                w.decoder_wasm,
+                w.decoder_wasm_bytes,
+                w.sample,
+                w.frames,
+                w.requests,
+                w.same_as_native,
+                w.requests,
+                w.errors.len()
             ));
             for t in &w.round_trip {
                 let wk = w.worker.iter().find(|x| x.name == t.name);
                 s.push_str(&format!(
-                    "| {} | {} ms | {} ms | {} | {} |\n",
+                    "| {} | {} ms | {} ms | {} ms | {} | {} |\n",
                     t.name,
                     t.value.median_ms,
                     t.value.p95_ms,
+                    t.value.max_ms,
                     wk.map_or(String::new(), |x| format!("{} ms", x.value.median_ms)),
                     wk.map_or(String::new(), |x| format!("{} ms", x.value.p95_ms)),
                 ));
