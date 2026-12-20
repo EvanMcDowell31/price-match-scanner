@@ -2,7 +2,9 @@ id = "fred-meyer"
 scope = "named"
 status = { rule = "unconfirmed", pins = ["status in December 2026 is unconfirmed"] }
 exclude_deals = { kinds = ["limited_time_event", "member_price", "bundle", "coupon", "rebate", "open_box", "clearance", "refurbished", "used"], pins = ["special-hours sale events (e.g., door busters)", "loyalty offers or log-in-only website prices", "item bundles and free gift with purchase", "promotional codes and instant rebates", "open-box, clearance, discontinued, refurbished or used items"] }
-local_ads = { channels = ["in_store"], pins = ["local competitor store within 20 miles"] }
+# Any local competitor store's price, but only within 20 miles: the app can't
+# tell, so a local ad is a check. The department rule reaches it too.
+local_ads = { stores = "any", miles = 20, channels = ["in_store"], pins = ["local competitor store within 20 miles"] }
 # Warehouse stores never qualify, even as a local store's ad: the registry's wholesale clubs.
 exclude_retailers = { retailers = ["costco", "sams-club", "bjs"], pins = ["outlet center membership or warehouse stores"] }
 # No `window`: the 30-day own window counts from the purchase, the default

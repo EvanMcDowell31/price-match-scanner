@@ -2,13 +2,17 @@ id = "petsmart"
 scope = { rule = "unnamed", pins = ["Competitors are defined by category, not named"] }
 exclude_retailers = { retailers = ["ebay.com"], pins = ["marketplaces (e.g., eBay, Amazon Marketplace"] }
 exclude_deals = { kinds = ["clearance", "limited_time_event", "rebate"], pins = ["clearance, liquidation or other special-event prices", "rebates"] }
+# A local store's ad counts only from a direct seller of the four kinds, and
+# never from a closeout or discount outlet: the app can't tell, so a check.
+local_ads = { stores = "unnamed", pins = ["competitor is a direct seller in pet specialty, grocery, pharmacy or big-box retail (store or official website)", "closeout or discount outlets"] }
 
 [proof.in_store]
 printed_ad = "accepted"
 pins = ["receipt, advertisement or other confirmation"]
 
+# Every competitor, local stores included: in stock, no marketplace sellers.
 [[competitor]]
-match = "unnamed"
+match = "*"
 seller = "no_marketplace"
 stock = "required"
 pins = ["marketplaces (e.g., eBay, Amazon Marketplace", "identical, in-stock item at a lower price from a competitor"]

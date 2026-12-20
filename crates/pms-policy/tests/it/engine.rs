@@ -429,6 +429,8 @@ fn bestbuy_own_site_marketplace() {
     assert!(!v.has(CompetitorConditions));
 }
 
+/// Local competitors are Qualified Competitors too: Newegg's local ad isn't
+/// matched (changed by T24F: it was Will + `LocalAreaRequired`).
 #[test]
 fn bestbuy_local_ad() {
     let mut o = offer("newegg");
@@ -436,7 +438,7 @@ fn bestbuy_local_ad() {
     let mut c = ctx();
     c.proof = ProofForm::PrintedAd;
     let v = eval("best-buy", &o, &c);
-    expect(&v, Outcome::WillMatch, &[LocalAreaRequired]);
+    expect(&v, Outcome::WontMatch, &[NotOnCompetitorList]);
 }
 
 #[test]

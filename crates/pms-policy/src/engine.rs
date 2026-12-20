@@ -22,8 +22,8 @@ use pms_core::{
 use serde::{Deserialize, Serialize};
 
 use crate::policy::{
-    Blackout, CompetitorRule, Identity, MembershipPrice, Policy, ProofSet, ProofStance, SellerRule,
-    Shipping, Status, StockRule, Target, Tri,
+    Blackout, CompetitorRule, Identity, LocalStores, MembershipPrice, Policy, ProofSet,
+    ProofStance, SellerRule, Shipping, Status, StockRule, Target, Tri,
 };
 use crate::registry::normalize_name;
 use crate::table::{SearchLink, SearchQuery, Table};
@@ -241,9 +241,13 @@ fn competitor_name(table: &Table, offer: &Offer) -> String {
 enum Cover<'a> {
     /// In `exclude_retailers`.
     Excluded,
-    /// A local store's ad under `local_ads = yes`, with the competitor's
-    /// named rule if it has one.
-    Local(Option<&'a CompetitorRule>),
+    /// A local store's ad the words take (`local_ad_stores` any, or a listed
+    /// store's under unnamed): the store's named rule, else the local-store
+    /// rule.
+    Local(&'a CompetitorRule),
+    /// A local store's ad under `local_ad_stores = unnamed`, the store off
+    /// the list: the local-store rule.
+    LocalUnnamed(&'a CompetitorRule),
     /// Named, `any`, or `any_with_stores` with stores.
     Listed(&'a CompetitorRule),
     Unpublished(&'a CompetitorRule),
@@ -260,8 +264,9 @@ impl<'a> Cover<'a> {
     /// The rule whose seller, stock, category and membership terms apply.
     fn rule(self) -> Option<&'a CompetitorRule> {
         match self {
-            Cover::Local(named) => named,
-            Cover::Listed(r)
+            Cover::Local(r)
+            | Cover::LocalUnnamed(r)
+            | Cover::Listed(r)
             | Cover::Unpublished(r)
             | Cover::CaseByCase(r)
             | Cover::BrandSite(r) => Some(r),
@@ -270,15 +275,10 @@ impl<'a> Cover<'a> {
     }
 
     /// The store sides that take this kind of competitor, if any rule says.
-    fn channels(self, policy: &'a Policy) -> Option<&'a [Channel]> {
+    fn channels(self) -> Option<&'a [Channel]> {
         match self {
-            Cover::Local(_) => Some(&policy.local_ad_channels),
-            Cover::Listed(r)
-            | Cover::Unpublished(r)
-            | Cover::CaseByCase(r)
-            | Cover::BrandSite(r) => Some(&r.channels),
             Cover::NotListed(generic) => generic.map(|r| r.channels.as_slice()),
-            Cover::Excluded | Cover::LocalUnclear => None,
+            _ => self.rule().map(|r| r.channels.as_slice()),
         }
     }
 }
@@ -407,11 +407,9 @@ impl<'a> Run<'a> {
         self.blackouts();
         self.identity();
         self.freshness();
-        let proof_override = match cover {
-            Cover::Local(_) => p.local_ad_proof.as_ref(),
-            _ => rule.and_then(|r| r.proof_override.as_ref()),
-        };
-        self.proof(proof_override, unclear);
+        let local_proof = p.local_ad_proof.as_ref().filter(|_| self.local_ad());
+        let proof_override = over(rule.and_then(|r| r.proof_override.as_ref()), local_proof);
+        self.proof(proof_override.as_ref(), unclear);
         self.price(true);
         self.policy_age();
         self.info(rule);
@@ -483,12 +481,16 @@ impl<'a> Run<'a> {
         }
     }
 
-    /// Rule 4, the competitor's side: the store sides its rule names.
+    /// Rule 4, the competitor's side: the store sides its rule names, and
+    /// for a local ad the sides that take local ads.
     fn competitor_side(&mut self, cover: Cover<'a>) {
-        let Some(channels) = cover.channels(self.policy) else {
+        let Some(channels) = cover.channels() else {
             return;
         };
-        if channels.contains(&self.ctx.channel) {
+        let side = self.ctx.channel;
+        if channels.contains(&side)
+            && (!self.local_ad() || self.policy.local_ad_channels.contains(&side))
+        {
             return;
         }
         let store = self.store();
@@ -501,7 +503,13 @@ impl<'a> Run<'a> {
         self.push(ReasonCode::ChannelNotAccepted, text);
     }
 
-    /// Rule 5's classification.
+    /// A local store's ad at a store whose research says local ads qualify.
+    fn local_ad(&self) -> bool {
+        self.offer.channel == OfferChannel::LocalAd && self.policy.local_ads == Tri::Yes
+    }
+
+    /// Rule 5's classification. A local ad goes by `local_ad_stores`: under
+    /// `listed` it is resolved like the store's online price.
     fn cover(&self) -> Cover<'a> {
         let p = self.policy;
         let offer = self.offer;
@@ -510,8 +518,21 @@ impl<'a> Run<'a> {
         }
         let named = p.competitor(&Target::Named(offer.competitor.clone()));
         let local_ad = offer.channel == OfferChannel::LocalAd;
-        if local_ad && p.local_ads == Tri::Yes {
-            return Cover::Local(named);
+        if self.local_ad() {
+            let local = p.local_store_rule.as_ref();
+            match (p.local_ad_stores, named) {
+                (Some(LocalStores::Listed), _) => {}
+                (Some(LocalStores::Any | LocalStores::Unnamed), Some(rule)) => {
+                    return Cover::Local(rule);
+                }
+                (Some(LocalStores::Any), None) => {
+                    return local.map_or(Cover::LocalUnclear, Cover::Local);
+                }
+                (Some(LocalStores::Unnamed), None) => {
+                    return local.map_or(Cover::LocalUnclear, Cover::LocalUnnamed);
+                }
+                (None, _) => return Cover::LocalUnclear,
+            }
         }
         if let Some(rule) = named {
             return Cover::Listed(rule);
@@ -553,8 +574,26 @@ impl<'a> Run<'a> {
         !brand.is_empty() && normalize_name(merchant) == brand
     }
 
-    /// Rule 5's reasons.
+    /// Rule 5's reasons, then the local-ad distance a covered ad must be
+    /// within.
     fn scope(&mut self, cover: Cover<'a>) {
+        self.cover_reason(cover);
+        if let Some(miles) = self.policy.local_ad_miles
+            && self.local_ad()
+            && cover.rule().is_some()
+        {
+            let store = self.store();
+            let competitor = &self.competitor;
+            self.push(
+                ReasonCode::DistanceUnconfirmed,
+                format!(
+                    "{store} matches a local ad only from a store within {miles} miles of its own: make sure this {competitor} store is that close."
+                ),
+            );
+        }
+    }
+
+    fn cover_reason(&mut self, cover: Cover<'a>) {
         let store = self.store();
         let competitor = &self.competitor;
         let (code, text) = match cover {
@@ -571,6 +610,16 @@ impl<'a> Run<'a> {
                 ReasonCode::LocalAreaRequired,
                 "The ad must be from a store in the local area.".to_owned(),
             ),
+            Cover::LocalUnnamed(_) => {
+                let text = format!(
+                    "{store} matches some local stores' ads but doesn't say which: ask whether {competitor}'s counts."
+                );
+                self.push(
+                    ReasonCode::LocalAreaRequired,
+                    "The ad must be from a store in the local area.".to_owned(),
+                );
+                (ReasonCode::CompetitorListUnpublished, text)
+            }
             Cover::LocalUnclear => (
                 ReasonCode::LocalAdsUnclear,
                 format!("The policy doesn't say whether {store} matches local stores' ads."),
@@ -1063,6 +1112,21 @@ impl<'a> Run<'a> {
             self.push(ReasonCode::HowToRequest, how.to_owned());
         }
     }
+}
+
+/// `top`'s stated forms over `base`.
+fn over(base: Option<&ProofSet>, top: Option<&ProofSet>) -> Option<ProofSet> {
+    let Some(top) = top else {
+        return base.copied();
+    };
+    let mut set = base.copied().unwrap_or_default();
+    for form in PROOF_FORMS {
+        let stance = top.stance(form);
+        if stance != ProofStance::Unstated {
+            set.set(form, stance);
+        }
+    }
+    Some(set)
 }
 
 fn non_empty(text: Option<&str>) -> Option<&str> {

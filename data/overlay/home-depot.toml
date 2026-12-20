@@ -8,6 +8,9 @@ shipping = { rule = "excluded", pins = ["shipping and service costs"] }
 # nothing about a competitor's coupon price.
 exclude_deals = { kinds = ["clearance", "special_order", "limited_time_event"], pins = ["special order and custom items", "clearance and closeout items", "Black Friday, flash sales and special holiday discounts"] }
 exclude_retailers = { retailers = ["ebay.com", "wayfair.com", "costco.com", "samsclub.com", "bjs.com"], pins = ["auction, marketplace or membership-based sites (e.g., eBay, Wayfair, Costco, Sam's Club)"] }
+# "a variety of local retailers": a listed competitor's local ad counts on its
+# rule; another local store's is a check.
+local_ads = { stores = "unnamed", pins = ["We price match with a variety of local retailers", "competitor operates or delivers in the shopper's area"] }
 
 # The 2026 Black Friday sale, from the holiday2026 note: no price matching
 # at all while it runs.

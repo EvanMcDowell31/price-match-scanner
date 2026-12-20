@@ -267,6 +267,20 @@ pub enum Blackout {
     Dates { from: Date, to: Date },
 }
 
+/// Which local stores' ads qualify, as the overlay types the words.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LocalStores {
+    /// Any local store's ad (Lowe's: "from another local retailer").
+    Any,
+    /// Only the stores the competitor list covers, on their rules' terms
+    /// (Best Buy's "Qualified Competitors").
+    Listed,
+    /// Some local stores, not named: each store off the list is a check
+    /// (Home Depot: "a variety of local retailers").
+    Unnamed,
+}
+
 /// Whether the policy is believed to be still in force.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -341,11 +355,23 @@ pub struct Policy {
     /// One rule per listed competitor, in the research list's order, then the
     /// generic rule (`any`, `unnamed`, …) if the policy has one.
     pub competitors: Vec<CompetitorRule>,
-    /// Any local store's price or ad can qualify.
+    /// Some local store's price or ad can qualify (the research's
+    /// `localCompetitorAds`).
     pub local_ads: Tri,
+    /// Which local stores' ads qualify, from the words. `None` unless
+    /// `local_ads` is yes.
+    pub local_ad_stores: Option<LocalStores>,
+    /// Only stores within this many miles of the store qualify (Bass Pro:
+    /// 100). The app can't tell the distance, so such an ad is a check.
+    pub local_ad_miles: Option<u16>,
     /// The store sides that accept local ads.
     pub local_ad_channels: Vec<Channel>,
+    /// Applied over the competitor rule's proof for a local ad.
     pub local_ad_proof: Option<ProofSet>,
+    /// The rule for the ad of a local store that isn't on the list, when the
+    /// words take such stores (`local_ad_stores` any or unnamed): the terms
+    /// the overlay's `*` entry sets for every competitor.
+    pub local_store_rule: Option<CompetitorRule>,
     pub own_site: OwnSiteRule,
     /// Never matched, whatever else the policy says (Home Depot: eBay, …).
     pub exclude_retailers: Vec<RetailerId>,

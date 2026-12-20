@@ -1,6 +1,8 @@
 id = "kohls"
 scope = { rule = "any_with_stores", entries = ["Direct competitors: non-wholesale retailers with physical stores and an online presence (none named)"], pins = ["non-wholesale retailers with physical stores and an online presence"] }
-local_ads = { channels = ["in_store"], proof = { printed_ad = "required" }, pins = ["in store: printed copy of the competitor's local ad"] }
+# Stores take any competitor's in-store price, shown by its printed local ad;
+# the "direct competitors" definition is Kohls.com's.
+local_ads = { stores = "any", channels = ["in_store"], proof = { printed_ad = "required" }, pins = ["Kohl's stores may match a competitor's in-store price", "in store: printed copy of the competitor's local ad"] }
 
 # Kohl's stores take only printed local ads; online prices only on Kohls.com orders.
 [[competitor]]

@@ -14,8 +14,8 @@ use pms_core::{Channel, DealKind, RetailerId};
 use crate::engine::Category;
 use crate::overlay::{self, CompetitorOverlay, Overlay, ScopeKind};
 use crate::policy::{
-    BOTH_CHANNELS, Blackout, CompetitorRule, MemberTier, OwnSiteRule, OwnWindow, Policy, Proof,
-    Target, Tri,
+    BOTH_CHANNELS, Blackout, CompetitorRule, LocalStores, MemberTier, OwnSiteRule, OwnWindow,
+    Policy, Proof, Target, Tri,
 };
 use crate::raw::{self, Holiday2026};
 use crate::registry::{self, Registry, normalize_domain};
@@ -251,8 +251,15 @@ fn build_policy(
     registry: &Registry,
     id: RetailerId,
 ) -> Option<Policy> {
+    let local_ads = o.local_ads.as_ref();
+    let local_ad_stores = local_ads.map(|l| l.stores);
     let mut competitors = competitor_rules(c, row, o, registry);
-    apply_competitor_overlays(c, o, registry, &mut competitors);
+    let mut local_store_rule = match local_ad_stores {
+        Some(LocalStores::Any) => Some(rule_for(Target::Any)),
+        Some(LocalStores::Unnamed) => Some(rule_for(Target::Unnamed)),
+        Some(LocalStores::Listed) | None => None,
+    };
+    apply_competitor_overlays(c, o, registry, &mut competitors, local_store_rule.as_mut());
 
     let quote_source = o
         .quote_source
@@ -277,20 +284,32 @@ fn build_policy(
     );
     let exclude_retailers = excluded_retailers(c, o, registry);
 
-    if o.local_ads.is_some() && row.local_competitor_ads != Some(true) {
-        c.fail(
+    match (local_ads, row.local_competitor_ads) {
+        (Some(_), Some(true)) | (None, Some(false) | None) => {}
+        (Some(_), _) => c.fail(
             "local_ads",
             "the research row doesn't say local ads qualify (localCompetitorAds)",
+        ),
+        (None, Some(true)) => c.fail(
+            "local_ads",
+            "the research row says local stores' ads qualify (localCompetitorAds: true): local_ads.stores must say whose, from the words",
+        ),
+    }
+    if local_ad_stores == Some(LocalStores::Listed) && competitors.is_empty() {
+        c.fail(
+            "local_ads.stores",
+            "\"listed\" needs a competitor list or a generic scope",
         );
     }
+    let local_ad_miles = local_ads
+        .and_then(|l| l.miles)
+        .and_then(|m| c.miles("local_ads.miles", m));
     let local_ad_channels = channels(
         c,
         "local_ads.channels",
-        o.local_ads.as_ref().and_then(|l| l.channels.as_deref()),
+        local_ads.and_then(|l| l.channels.as_deref()),
     );
-    let local_ad_proof = o
-        .local_ads
-        .as_ref()
+    let local_ad_proof = local_ads
         .and_then(|l| l.proof.as_ref())
         .map(overlay::ProofSetRule::to_set);
 
@@ -335,8 +354,11 @@ fn build_policy(
         online: Tri::from(row.online),
         competitors,
         local_ads: Tri::from(row.local_competitor_ads),
+        local_ad_stores,
+        local_ad_miles,
         local_ad_channels,
         local_ad_proof,
+        local_store_rule,
         own_site,
         exclude_retailers,
         exclude_deals,
@@ -511,12 +533,14 @@ fn resolve_reference(registry: &Registry, reference: &str) -> Option<RetailerId>
 }
 
 /// Applies `[[competitor]]` entries: `"*"` first, as defaults, then the
-/// specific ones. A rule may be claimed by one specific entry only.
+/// specific ones. A rule may be claimed by one specific entry only. `"*"`
+/// also reaches `local`, the rule for local stores off the list.
 fn apply_competitor_overlays(
     c: &mut Checker<'_>,
     o: &Overlay,
     registry: &Registry,
     rules: &mut [CompetitorRule],
+    mut local: Option<&mut CompetitorRule>,
 ) {
     let is_star = |e: &CompetitorOverlay| e.matches.0.iter().any(|m| m == "*");
     let stars = o.competitor.iter().filter(|e| is_star(e));
@@ -593,26 +617,50 @@ fn apply_competitor_overlays(
             out
         });
         for i in hits {
-            let rule = &mut rules[i];
-            if let Some(list) = &entry_channels {
-                rule.channels.clone_from(list);
-            }
-            if let Some(seller) = entry.seller {
-                rule.seller = seller;
-            }
-            if let Some(stock) = entry.stock {
-                rule.stock = stock;
-            }
-            if let Some(categories) = &categories {
-                rule.categories.clone_from(categories);
-            }
-            if let Some(price) = entry.membership_price {
-                rule.membership_price = price;
-            }
-            if let Some(proof) = &entry.proof {
-                rule.proof_override = Some(proof.to_set());
-            }
+            set_terms(
+                &mut rules[i],
+                entry,
+                entry_channels.as_deref(),
+                categories.as_deref(),
+            );
         }
+        if is_star(entry)
+            && let Some(rule) = local.as_deref_mut()
+        {
+            set_terms(
+                rule,
+                entry,
+                entry_channels.as_deref(),
+                categories.as_deref(),
+            );
+        }
+    }
+}
+
+/// One `[[competitor]]` entry's terms on one rule.
+fn set_terms(
+    rule: &mut CompetitorRule,
+    entry: &CompetitorOverlay,
+    channels: Option<&[Channel]>,
+    categories: Option<&[String]>,
+) {
+    if let Some(list) = channels {
+        rule.channels = list.to_vec();
+    }
+    if let Some(seller) = entry.seller {
+        rule.seller = seller;
+    }
+    if let Some(stock) = entry.stock {
+        rule.stock = stock;
+    }
+    if let Some(categories) = categories {
+        rule.categories = categories.to_vec();
+    }
+    if let Some(price) = entry.membership_price {
+        rule.membership_price = price;
+    }
+    if let Some(proof) = &entry.proof {
+        rule.proof_override = Some(proof.to_set());
     }
 }
 

@@ -6,8 +6,9 @@ window = { starts_from = "purchase", pins = ["Own price drops are refunded withi
 # Special sales are a deal kind, not a blackout: a regular price on Black
 # Friday is still matched.
 exclude_deals = { kinds = ["limited_time_event", "clearance", "refurbished", "used", "open_box", "rebate", "coupon", "bundle"], pins = ["special sales such as Black Friday and Cyber Monday", "clearance", "refurbished, remanufactured, off-lease, pre-owned, open-box", "mail-in or instant rebates", "competitors' coupons, promos and bundles"] }
-# Local ads too are matched only at a Micro Center store.
-local_ads = { channels = ["in_store"], pins = ["printed page or webpage on a phone, at a Micro Center store"] }
+# Local ads too are matched only at a Micro Center store, and only from the
+# retailers it matches, which it doesn't name: a check.
+local_ads = { stores = "listed", channels = ["in_store"], pins = ["printed page or webpage on a phone, at a Micro Center store", "store competitors: at the store nearest your Micro Center"] }
 
 [proof.in_store]
 live_page = "accepted"

@@ -24,7 +24,15 @@
 //!                                       # starts_from: purchase | receipt | delivery; credit: refund | store_credit
 //! exclude_deals = { kinds = ["clearance", "open_box"], pins = ["…"] }   # pms_core::DealKind names
 //! exclude_retailers = { retailers = ["ebay.com", "Costco"], pins = ["…"] } # registry ids, domains or names
-//! local_ads = { channels = ["in_store"], pins = ["…"] }  # optional proof = { … } as below
+//! local_ads = { stores = "listed", channels = ["in_store"], pins = ["…"] }
+//!                                       # required when the row has localCompetitorAds: true.
+//!                                       # stores: any (any local store's ad) | listed (only the
+//!                                       # stores the competitor list covers, on their rules) |
+//!                                       # unnamed (some local stores, not named: a check).
+//!                                       # A listed store's ad keeps its rule's terms; another
+//!                                       # store's gets the `*` entry's. Optional: miles = 20
+//!                                       # (only stores that close: a check), channels, and
+//!                                       # proof = { … } as below, over the rule's proof
 //!
 //! [own_site]                            # matching the store's own website
 //! channels = ["in_store"]               # in_store | online
@@ -74,8 +82,8 @@ use serde::Deserialize;
 use serde::de::{self, Deserializer, IntoDeserializer, MapAccess, SeqAccess, Visitor};
 
 use crate::policy::{
-    Credit, Identity, MembershipPrice, ProofSet, ProofStance, SellerRule, Shipping, StockRule,
-    WindowKind, WindowStart,
+    Credit, Identity, LocalStores, MembershipPrice, ProofSet, ProofStance, SellerRule, Shipping,
+    StockRule, WindowKind, WindowStart,
 };
 
 /// One overlay file.
@@ -233,10 +241,14 @@ pub struct ExcludeRetailers {
     pub pins: Vec<String>,
 }
 
-/// `local_ads`: where a local store's ad qualifies.
+/// `local_ads`: whose local ads qualify, and where. Required when the row
+/// has `localCompetitorAds: true`.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct LocalAds {
+    pub stores: LocalStores,
+    /// Only stores within this many miles qualify.
+    pub miles: Option<i64>,
     pub channels: Option<Vec<Channel>>,
     pub proof: Option<ProofSetRule>,
     pub pins: Vec<String>,
@@ -479,6 +491,17 @@ mod tests {
         .unwrap();
         assert_eq!(o.competitor[0].matches.0, ["amazon.com"]);
         assert_eq!(o.competitor[1].matches.0, ["a.com", "b.com"]);
+    }
+
+    #[test]
+    fn local_ads_say_whose() {
+        let o = parse("id = \"x\"\nlocal_ads = { stores = \"any\", miles = 20, pins = [\"p\"] }\n")
+            .unwrap();
+        let ads = o.local_ads.unwrap();
+        assert_eq!(ads.stores, LocalStores::Any);
+        assert_eq!(ads.miles, Some(20));
+        assert!(parse("id = \"x\"\nlocal_ads = { pins = [\"p\"] }\n").is_err());
+        assert!(parse("id = \"x\"\nlocal_ads = { stores = \"some\", pins = [\"p\"] }\n").is_err());
     }
 
     #[test]

@@ -2,6 +2,8 @@ id = "bjs"
 identity = { rule = "model_required", pins = ["identical brand, model number and color"] }
 shipping = { rule = "excluded", pins = ["services, including delivery and installation", "sales tax (TV price only)"] }
 exclude_deals = { kinds = ["clearance", "refurbished", "open_box", "used", "limited_time_event"], pins = ["clearance, liquidation, refurbished, open box", "Eligible TV: new in box", "special daily or hourly sales"] }
+# An in-store price counts only from the nine Eligible Competitors.
+local_ads = { stores = "listed", pins = ["current online or in-store TV price for Eligible TVs sold by Eligible Competitors"] }
 
 [proof.in_store]
 live_page = "accepted"

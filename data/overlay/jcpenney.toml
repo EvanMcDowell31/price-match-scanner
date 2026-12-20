@@ -2,6 +2,8 @@ id = "jcpenney"
 scope = { rule = "any", entries = ["Any retailer (advertised in-store and online prices)"], pins = ["any retailer’s in-store and online prices"] }
 identity = { rule = "model_required", pins = ["identical item: brand, style, color, quantity, size, model number, weight"] }
 shipping = { rule = "excluded", pins = ["shipping charges"] }
+# A local store's ad is a retailer's in-store price: the list's `any` rule.
+local_ads = { stores = "listed", pins = ["any retailer’s in-store and online prices"] }
 exclude_deals = { kinds = ["bundle", "rebate", "clearance", "open_box", "used", "coupon", "member_price"], pins = ["free, special or bundled offers, rebates, discontinued, clearance, liquidation, closeout prices", "open box, display, outlet or used merchandise", "coupon-required or gift card offers", "club or loyalty card prices"] }
 
 # Matching JCPenney.com: no clearance, no online-only coupons.

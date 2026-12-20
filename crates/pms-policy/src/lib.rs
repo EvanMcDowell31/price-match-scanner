@@ -34,9 +34,9 @@ pub use engine::{
     Verdict, blackout_dates, evaluate, thanksgiving,
 };
 pub use policy::{
-    Blackout, CompetitorRule, Credit, Holiday, Identity, MemberTier, MembershipPrice, OwnSiteRule,
-    OwnWindow, Policy, Proof, ProofSet, ProofStance, SellerRule, Shipping, Status, StockRule,
-    Target, Tri, WindowKind, WindowStart,
+    Blackout, CompetitorRule, Credit, Holiday, Identity, LocalStores, MemberTier, MembershipPrice,
+    OwnSiteRule, OwnWindow, Policy, Proof, ProofSet, ProofStance, SellerRule, Shipping, Status,
+    StockRule, Target, Tri, WindowKind, WindowStart,
 };
 pub use registry::{Registry, Retailer, Search, normalize_domain, normalize_name};
 pub use table::{SearchKind, SearchLink, SearchQuery, Table, TableError, table, try_table};

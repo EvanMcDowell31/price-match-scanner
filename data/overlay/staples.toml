@@ -5,8 +5,9 @@ identity = { rule = "model_required", pins = ["identical: brand name, size, weig
 # Black Friday is still matched.
 exclude_deals = { kinds = ["clearance", "rebate", "limited_time_event", "used", "open_box", "refurbished"], pins = ["closeout, clearance, liquidation", "competitors' mail-in rebates", "holiday sale offers including Black Friday and Cyber Monday", "new and in stock for shipping, delivery or pickup"] }
 # A local ad is an in-store price, which only Staples stores match: Staples.com
-# takes the competitor's website.
-local_ads = { channels = ["in_store"], pins = ["sold in store or online at an In-Store Qualifying Competitor", "Staples.com proof: competitor name, website and product details"] }
+# takes the competitor's website. It counts only from a listed competitor, on
+# its rule (Grainger and the others matched on Staples.com only never count).
+local_ads = { stores = "listed", channels = ["in_store"], pins = ["sold in store or online at an In-Store Qualifying Competitor", "Staples.com proof: competitor name, website and product details"] }
 
 # Store proof: ad, signage, a photo of signage, or an offer on a phone.
 # Screenshots count only "if complete, legible and verifiable", which the app

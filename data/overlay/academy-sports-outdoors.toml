@@ -8,7 +8,7 @@ exclude_deals = { kinds = ["clearance", "limited_time_event", "rebate", "coupon"
 exclude_retailers = { retailers = ["costco.com", "samsclub.com", "bjs.com"], pins = ["prices that require a club membership"] }
 # A local printed ad counts for store purchases and, sent by email or mail,
 # for Academy.com and app orders.
-local_ads = { proof = { printed_ad = "accepted", pins = ["the entire printed ad"] }, pins = ["Any local retailer's printed ad qualifies", "email or mail for Academy.com and app orders"] }
+local_ads = { stores = "any", proof = { printed_ad = "accepted", pins = ["the entire printed ad"] }, pins = ["Any local retailer's printed ad qualifies", "email or mail for Academy.com and app orders"] }
 
 [proof.in_store]
 live_page = "accepted"

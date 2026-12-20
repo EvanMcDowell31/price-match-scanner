@@ -4,6 +4,9 @@ status = { rule = "unconfirmed", pins = ["Possibly stale"] }
 quote_source = { url = "https://www.basspro.com/shop/en/pricematch", pins = ["https://www.basspro.com/shop/en/pricematch"] }
 exclude_deals = { kinds = ["limited_time_event", "rebate", "bundle", "clearance"], pins = ["flash sales or hot buys", "rebates, mail-in offers, free item or gift card with purchase, and other bundled offers", "clearance, wholesale or liquidation sales"] }
 exclude_retailers = { retailers = ["costco.com", "samsclub.com", "bjs.com"], pins = ["unauthorized sellers, membership clubs and wholesale distributors"] }
+# Any other retailer's store price, but only within 100 miles: the app can't
+# tell, so a local ad is a check.
+local_ads = { stores = "any", miles = 100, pins = ["another retailer within 100 miles of your local Bass Pro Shops or Cabela's store", "competitor within 100 miles of the Bass Pro Shops or Cabela's store"] }
 
 [proof.in_store]
 live_page = "accepted"

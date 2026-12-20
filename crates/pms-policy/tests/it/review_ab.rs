@@ -130,7 +130,8 @@ fn bestbuy_blackout_counts_the_shoppers_local_day() {
 }
 
 /// "Eligible TV: new in box"; BJs.com takes "a current ad or competitor
-/// website" by phone or chat, so a local ad counts online as well as in club.
+/// website" by phone or chat, so an Eligible Competitor's local ad counts
+/// online as well as in club.
 #[test]
 fn bjs_new_in_box_and_bjs_com_proof() {
     let mut o = offer("amazon");
@@ -145,7 +146,7 @@ fn bjs_new_in_box_and_bjs_com_proof() {
     expect(
         &eval("bjs", &local_ad("target"), &c),
         Outcome::WillMatch,
-        &[LocalAreaRequired],
+        &[],
     );
 }
 
@@ -205,7 +206,7 @@ fn staples_com_refuses_pictures_and_local_ads() {
     expect(
         &eval("staples", &ad, &store(ProofForm::PrintedAd)),
         Outcome::WillMatch,
-        &[LocalAreaRequired],
+        &[],
     );
 }
 

@@ -74,6 +74,9 @@ pub enum ReasonCode {
     LocalAreaRequired,
     /// Rule 5: a local ad, and the policy doesn't say whether those count.
     LocalAdsUnclear,
+    /// Rule 5: local ads count only from stores within some miles of the
+    /// store, which the app can't tell.
+    DistanceUnconfirmed,
     /// Rule 5: competitors count, but the policy doesn't name them.
     CompetitorListUnpublished,
     /// Rule 5: the store decides each request.
@@ -154,7 +157,7 @@ pub enum ReasonCode {
 
 impl ReasonCode {
     /// Every code, in rule order.
-    pub const ALL: [ReasonCode; 48] = [
+    pub const ALL: [ReasonCode; 49] = [
         ReasonCode::NoPolicyFound,
         ReasonCode::PolicyUnclear,
         ReasonCode::OwnSiteNotMatched,
@@ -165,6 +168,7 @@ impl ReasonCode {
         ReasonCode::NotOnCompetitorList,
         ReasonCode::LocalAreaRequired,
         ReasonCode::LocalAdsUnclear,
+        ReasonCode::DistanceUnconfirmed,
         ReasonCode::CompetitorListUnpublished,
         ReasonCode::CaseByCase,
         ReasonCode::BrandSiteUnconfirmed,
@@ -229,6 +233,7 @@ impl ReasonCode {
             | ReasonCode::OwnSiteUnclear
             | ReasonCode::ChannelUnconfirmed
             | ReasonCode::LocalAdsUnclear
+            | ReasonCode::DistanceUnconfirmed
             | ReasonCode::CompetitorListUnpublished
             | ReasonCode::CaseByCase
             | ReasonCode::BrandSiteUnconfirmed

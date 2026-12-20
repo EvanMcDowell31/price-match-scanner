@@ -368,6 +368,7 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": {
         "digital_ad": "unstated",
         "live_page": "unstated",
@@ -376,7 +377,22 @@
         "printout": "unstated",
         "screenshot": "unstated"
       },
+      "local_ad_stores": "any",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "excluded",
+        "names": [],
+        "proof_override": null,
+        "seller": "no_marketplace",
+        "stock": "unstated",
+        "target": "any"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -453,8 +469,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -564,8 +583,24 @@
       "local_ad_channels": [
         "in_store"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "unnamed",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "unstated",
+        "names": [],
+        "proof_override": null,
+        "seller": "no_marketplace",
+        "stock": "unstated",
+        "target": "unnamed"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -641,8 +676,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -714,8 +752,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -790,8 +831,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -866,8 +910,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -944,8 +991,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -1377,8 +1427,24 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": 100,
       "local_ad_proof": null,
+      "local_ad_stores": "any",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "excluded",
+        "names": [],
+        "proof_override": null,
+        "seller": "unstated",
+        "stock": "unstated",
+        "target": "any"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "yes",
       "member_tiers": [
@@ -1872,8 +1938,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "listed",
       "local_ads": "yes",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "yes",
       "member_tiers": [
@@ -1977,8 +2046,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -2267,8 +2339,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "listed",
       "local_ads": "yes",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -2344,8 +2419,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -2417,8 +2495,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -2495,8 +2576,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -2573,8 +2657,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -3352,8 +3439,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -3430,8 +3520,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -4119,8 +4212,28 @@
       "local_ad_channels": [
         "in_store"
       ],
+      "local_ad_miles": 20,
       "local_ad_proof": null,
+      "local_ad_stores": "any",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [
+          "home",
+          "apparel",
+          "home_electronics"
+        ],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "unstated",
+        "names": [],
+        "proof_override": null,
+        "seller": "first_party_only",
+        "stock": "required",
+        "target": "any"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -4198,8 +4311,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -4271,8 +4387,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "no",
       "member_tiers": [],
@@ -4345,8 +4464,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -4418,8 +4540,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -4658,8 +4783,24 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "unnamed",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "unstated",
+        "names": [],
+        "proof_override": null,
+        "seller": "no_marketplace",
+        "stock": "required",
+        "target": "unnamed"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "no",
       "member_tiers": [],
@@ -4740,8 +4881,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [
@@ -4887,8 +5031,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "listed",
       "local_ads": "yes",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -4991,6 +5138,7 @@
       "local_ad_channels": [
         "in_store"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": {
         "digital_ad": "unstated",
         "live_page": "unstated",
@@ -4999,7 +5147,22 @@
         "printout": "unstated",
         "screenshot": "unstated"
       },
+      "local_ad_stores": "any",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "unstated",
+        "names": [],
+        "proof_override": null,
+        "seller": "unstated",
+        "stock": "unstated",
+        "target": "any"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -5076,8 +5239,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -5214,8 +5380,24 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "any",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "excluded",
+        "names": [],
+        "proof_override": null,
+        "seller": "no_marketplace",
+        "stock": "required",
+        "target": "any"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -5304,8 +5486,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -5388,8 +5573,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -5467,8 +5655,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -5759,8 +5950,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -5870,8 +6064,11 @@
       "local_ad_channels": [
         "in_store"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "listed",
       "local_ads": "yes",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -5972,8 +6169,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -6062,8 +6262,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -6177,8 +6380,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "listed",
       "local_ads": "yes",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -6277,8 +6483,24 @@
       "local_ad_channels": [
         "in_store"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "unnamed",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "unstated",
+        "names": [],
+        "proof_override": null,
+        "seller": "unstated",
+        "stock": "unstated",
+        "target": "unnamed"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -6355,8 +6577,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -6458,8 +6683,24 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "unnamed",
       "local_ads": "yes",
+      "local_store_rule": {
+        "categories": [],
+        "channels": [
+          "in_store",
+          "online"
+        ],
+        "conditions": [],
+        "membership_price": "unstated",
+        "names": [],
+        "proof_override": null,
+        "seller": "no_marketplace",
+        "stock": "required",
+        "target": "unnamed"
+      },
       "matches_competitors": "yes",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -6537,8 +6778,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -6614,8 +6858,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -6693,8 +6940,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -6999,8 +7249,11 @@
       "local_ad_channels": [
         "in_store"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": "listed",
       "local_ads": "yes",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -7096,8 +7349,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -7193,8 +7449,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -7306,8 +7565,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "yes",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -7387,8 +7649,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "unknown",
       "member_tiers": [],
@@ -7466,8 +7731,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "unknown",
+      "local_store_rule": null,
       "matches_competitors": "unknown",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -7565,8 +7833,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "yes",
       "member_tiers": [],
@@ -7653,8 +7924,11 @@
         "in_store",
         "online"
       ],
+      "local_ad_miles": null,
       "local_ad_proof": null,
+      "local_ad_stores": null,
       "local_ads": "no",
+      "local_store_rule": null,
       "matches_competitors": "no",
       "matches_own_online": "no",
       "member_tiers": [],

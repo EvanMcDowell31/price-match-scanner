@@ -108,6 +108,17 @@ impl<'a> Checker<'a> {
         }
     }
 
+    /// A distance: 1–1000 miles.
+    pub fn miles(&mut self, field: &str, miles: i64) -> Option<u16> {
+        match u16::try_from(miles) {
+            Ok(m) if (1..=1000).contains(&m) => Some(m),
+            _ => {
+                self.fail(field, format!("{miles} miles is outside 1–1000"));
+                None
+            }
+        }
+    }
+
     /// Basis points: 1–10000.
     pub fn basis_points(&mut self, field: &str, bp: i64) -> Option<u16> {
         match u16::try_from(bp) {

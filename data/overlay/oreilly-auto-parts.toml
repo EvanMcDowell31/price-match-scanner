@@ -1,4 +1,6 @@
 id = "oreilly-auto-parts"
 scope = { rule = "unnamed", pins = ["nearby brick-and-mortar competitors"] }
 exclude_deals = { kinds = ["clearance", "refurbished", "special_order"], pins = ["clearance, refurbished, closeout and special order items"] }
-local_ads = { channels = ["in_store"], pins = ["At an O'Reilly store, with current proof of the competitor's price"] }
+# "nearby brick-and-mortar competitors": nearby isn't defined and none are
+# named, so a local store's ad is a check.
+local_ads = { stores = "unnamed", channels = ["in_store"], pins = ["nearby brick-and-mortar competitors", "At an O'Reilly store, with current proof of the competitor's price"] }
