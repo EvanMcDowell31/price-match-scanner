@@ -1,0 +1,915 @@
+# Retailer registry: every store or competitor the app can name. See data/README.md.
+# Format fixed by the plan (3.2); search templates are unverified until tapped on a phone.
+
+schema = 1
+
+# ---- The 51 retailers with a researched policy row (same ids as the research rows) ----
+
+[[retailer]]
+id = "target"
+name = "Target"
+domains = ["target.com"]
+aliases = ["Target Corporation"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.target.com/s?searchTerm={q}", verified = false }
+
+[[retailer]]
+id = "walmart"
+name = "Walmart"
+domains = ["walmart.com"]
+aliases = ["Wal-Mart", "Walmart Inc"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.walmart.com/search?q={q}", verified = false }
+
+[[retailer]]
+id = "best-buy"
+name = "Best Buy"
+domains = ["bestbuy.com"]
+aliases = ["Best Buy", "BestBuy", "Best Buy Co"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.bestbuy.com/site/searchpage.jsp?st={q}", verified = false }
+
+[[retailer]]
+id = "amazon"
+name = "Amazon"
+domains = ["amazon.com"]
+aliases = ["Amazon.com", "Amazon.com Inc"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.amazon.com/s?k={q}", verified = false }
+
+[[retailer]]
+id = "costco"
+name = "Costco"
+domains = ["costco.com"]
+aliases = ["Costco Wholesale", "Costco.com"]
+has_stores = true
+wholesale_club = true
+search = { text = "https://www.costco.com/CatalogSearch?keyword={q}", verified = false }
+
+[[retailer]]
+id = "sams-club"
+name = "Sam's Club"
+domains = ["samsclub.com"]
+aliases = ["Sams Club", "Sam's Club Inc"]
+has_stores = true
+wholesale_club = true
+search = { text = "https://www.samsclub.com/s/{q}", verified = false }
+
+[[retailer]]
+id = "bjs"
+name = "BJ's Wholesale Club"
+domains = ["bjs.com"]
+aliases = ["BJs", "BJ's", "BJs Wholesale Club", "BJ's Wholesale"]
+has_stores = true
+wholesale_club = true
+search = { text = "https://www.bjs.com/search/{q}", verified = false }
+
+[[retailer]]
+id = "kohls"
+name = "Kohl's"
+domains = ["kohls.com"]
+aliases = ["Kohls"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.kohls.com/search.jsp?search={q}", verified = false }
+
+[[retailer]]
+id = "macys"
+name = "Macy's"
+domains = ["macys.com"]
+aliases = ["Macys"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.macys.com/shop/featured/{q}", verified = false }
+
+[[retailer]]
+id = "nordstrom"
+name = "Nordstrom"
+domains = ["nordstrom.com"]
+aliases = ["Nordstrom Inc"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.nordstrom.com/sr?keyword={q}", verified = false }
+
+[[retailer]]
+id = "jcpenney"
+name = "JCPenney"
+domains = ["jcpenney.com"]
+aliases = ["JC Penney", "J.C. Penney", "JCP"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.jcpenney.com/s?searchTerm={q}", verified = false }
+
+[[retailer]]
+id = "staples"
+name = "Staples"
+domains = ["staples.com"]
+aliases = ["Staples Inc"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.staples.com/search?query={q}", verified = false }
+
+[[retailer]]
+id = "office-depot"
+name = "Office Depot/OfficeMax"
+domains = ["officedepot.com", "officemax.com"]
+aliases = ["Office Depot", "OfficeMax", "Office Depot OfficeMax", "Office Depot and OfficeMax"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.officedepot.com/catalog/search.do?Ntt={q}", verified = false }
+
+[[retailer]]
+id = "micro-center"
+name = "Micro Center"
+domains = ["microcenter.com"]
+aliases = ["Microcenter", "MicroCenter"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.microcenter.com/search/search_results.aspx?Ntt={q}", verified = false }
+
+[[retailer]]
+id = "newegg"
+name = "Newegg"
+domains = ["newegg.com"]
+aliases = ["Newegg.com"]
+has_stores = false
+wholesale_club = false
+search = { text = "https://www.newegg.com/p/pl?d={q}", verified = false }
+
+[[retailer]]
+id = "bh-photo"
+name = "B&H Photo"
+domains = ["bhphotovideo.com"]
+aliases = ["B&H Photo Video", "B&H", "BH Photo", "BH Photo Video", "B and H Photo Video"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.bhphotovideo.com/c/search?q={q}", verified = false }
+
+[[retailer]]
+id = "apple"
+name = "Apple Store"
+domains = ["apple.com"]
+aliases = ["Apple", "Apple Inc"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.apple.com/us/search/{q}", verified = false }
+
+[[retailer]]
+id = "gamestop"
+name = "GameStop"
+domains = ["gamestop.com"]
+aliases = ["Game Stop"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.gamestop.com/search/?q={q}", verified = false }
+
+[[retailer]]
+id = "ikea"
+name = "IKEA"
+domains = ["ikea.com"]
+aliases = ["Ikea"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.ikea.com/us/en/search/?q={q}", verified = false }
+
+[[retailer]]
+id = "wayfair"
+name = "Wayfair"
+domains = ["wayfair.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+search = { text = "https://www.wayfair.com/keyword.php?keyword={q}", verified = false }
+
+[[retailer]]
+id = "home-depot"
+name = "The Home Depot"
+domains = ["homedepot.com"]
+aliases = ["Home Depot"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.homedepot.com/s/{q}", verified = false }
+
+[[retailer]]
+id = "lowes"
+name = "Lowe's"
+domains = ["lowes.com"]
+aliases = ["Lowes", "Lowe's Home Improvement"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.lowes.com/search?searchTerm={q}", verified = false }
+
+[[retailer]]
+id = "menards"
+name = "Menards"
+domains = ["menards.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.menards.com/main/search.html?search={q}", verified = false }
+
+[[retailer]]
+id = "ace-hardware"
+name = "Ace Hardware"
+domains = ["acehardware.com"]
+aliases = ["Ace"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.acehardware.com/search?query={q}", verified = false }
+
+[[retailer]]
+id = "harbor-freight"
+name = "Harbor Freight"
+domains = ["harborfreight.com"]
+aliases = ["Harbor Freight Tools"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.harborfreight.com/catalogsearch/result/?q={q}", verified = false }
+
+[[retailer]]
+id = "tractor-supply"
+name = "Tractor Supply"
+domains = ["tractorsupply.com"]
+aliases = ["Tractor Supply Co", "Tractor Supply Company"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.tractorsupply.com/tsc/search/{q}", verified = false }
+
+[[retailer]]
+id = "dicks-sporting-goods"
+name = "Dick's Sporting Goods"
+domains = ["dickssportinggoods.com"]
+aliases = ["Dicks Sporting Goods", "Dick's", "DICK'S Sporting Goods"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm={q}", verified = false }
+
+[[retailer]]
+id = "academy-sports-outdoors"
+name = "Academy Sports + Outdoors"
+domains = ["academy.com"]
+aliases = ["Academy", "Academy Sports", "Academy Sports and Outdoors"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "bass-pro-shops-cabelas"
+name = "Bass Pro Shops / Cabela's"
+domains = ["basspro.com", "cabelas.com"]
+aliases = ["Bass Pro Shops", "Bass Pro", "Cabela's", "Cabelas", "Bass Pro Shops and Cabela's"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.basspro.com/shop/en/SearchDisplay?searchTerm={q}", verified = false }
+
+[[retailer]]
+id = "rei"
+name = "REI"
+domains = ["rei.com"]
+aliases = ["REI Co-op"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.rei.com/search?q={q}", verified = false }
+
+[[retailer]]
+id = "petsmart"
+name = "PetSmart"
+domains = ["petsmart.com"]
+aliases = ["Pet Smart"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.petsmart.com/search?q={q}", verified = false }
+
+[[retailer]]
+id = "petco"
+name = "Petco"
+domains = ["petco.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.petco.com/shop/SearchDisplay?searchTerm={q}", verified = false }
+
+[[retailer]]
+id = "chewy"
+name = "Chewy"
+domains = ["chewy.com"]
+aliases = ["Chewy.com"]
+has_stores = false
+wholesale_club = false
+search = { text = "https://www.chewy.com/s?query={q}", verified = false }
+
+[[retailer]]
+id = "kroger"
+name = "Kroger"
+domains = ["kroger.com"]
+aliases = ["The Kroger Co"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.kroger.com/search?query={q}", verified = false }
+
+[[retailer]]
+id = "fred-meyer"
+name = "Fred Meyer (Kroger)"
+domains = ["fredmeyer.com"]
+aliases = ["Fred Meyer"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.fredmeyer.com/search?query={q}", verified = false }
+
+[[retailer]]
+id = "publix"
+name = "Publix"
+domains = ["publix.com"]
+aliases = ["Publix Super Markets"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "h-e-b"
+name = "H-E-B"
+domains = ["heb.com"]
+aliases = ["HEB", "H E B"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.heb.com/search?q={q}", verified = false }
+
+[[retailer]]
+id = "albertsons-safeway"
+name = "Albertsons / Safeway"
+domains = ["albertsons.com", "safeway.com"]
+aliases = ["Albertsons", "Safeway", "Albertsons Safeway", "Albertsons and Safeway"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.safeway.com/shop/search-results.html?q={q}", verified = false }
+
+[[retailer]]
+id = "meijer"
+name = "Meijer"
+domains = ["meijer.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.meijer.com/shopping/search.html?text={q}", verified = false }
+
+[[retailer]]
+id = "aldi"
+name = "Aldi"
+domains = ["aldi.us"]
+aliases = ["ALDI", "Aldi USA"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.aldi.us/results?q={q}", verified = false }
+
+[[retailer]]
+id = "food-lion"
+name = "Food Lion"
+domains = ["foodlion.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "walgreens"
+name = "Walgreens"
+domains = ["walgreens.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.walgreens.com/search/results.jsp?Ntt={q}", verified = false }
+
+[[retailer]]
+id = "cvs"
+name = "CVS"
+domains = ["cvs.com"]
+aliases = ["CVS Pharmacy", "CVS Health"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.cvs.com/search?searchTerm={q}", verified = false }
+
+[[retailer]]
+id = "ulta-beauty"
+name = "Ulta Beauty"
+domains = ["ulta.com"]
+aliases = ["Ulta"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "michaels"
+name = "Michaels"
+domains = ["michaels.com"]
+aliases = ["Michaels Stores"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.michaels.com/search?q={q}", verified = false }
+
+[[retailer]]
+id = "hobby-lobby"
+name = "Hobby Lobby"
+domains = ["hobbylobby.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "toys-r-us"
+name = "Toys“R”Us"
+domains = ["toysrus.com"]
+aliases = ["Toys R Us", "Toys “R” Us"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "buybuy-baby"
+name = "buybuy BABY"
+domains = ["buybuybaby.com"]
+aliases = ["Buy Buy Baby", "buybuyBaby"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "autozone"
+name = "AutoZone"
+domains = ["autozone.com"]
+aliases = ["Auto Zone"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.autozone.com/searchresult?searchText={q}", verified = false }
+
+[[retailer]]
+id = "oreilly-auto-parts"
+name = "O'Reilly Auto Parts"
+domains = ["oreillyauto.com"]
+aliases = ["O’Reilly Auto Parts", "OReilly Auto Parts", "O'Reilly"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.oreillyauto.com/search?q={q}", verified = false }
+
+[[retailer]]
+id = "advance-auto-parts"
+name = "Advance Auto Parts"
+domains = ["advanceautoparts.com"]
+aliases = ["Advance Auto"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://shop.advanceautoparts.com/web/SearchResults?searchTerm={q}", verified = false }
+
+# ---- Competitors named in the research rows, with no policy row of their own ----
+
+[[retailer]]
+id = "abt"
+name = "Abt"
+domains = ["abt.com"]
+aliases = ["Abt Electronics"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "adidas"
+name = "adidas"
+domains = ["adidas.com"]
+aliases = ["Adidas"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.adidas.com/us/search?q={q}", verified = false }
+
+[[retailer]]
+id = "at-home"
+name = "At Home"
+domains = ["athome.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "backcountry"
+name = "Backcountry"
+domains = ["backcountry.com"]
+aliases = ["Backcountry.com"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "barnes-and-noble"
+name = "Barnes & Noble"
+domains = ["barnesandnoble.com"]
+aliases = ["Barnes and Noble", "Barnes & Noble Booksellers"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.barnesandnoble.com/s/{q}", verified = false }
+
+[[retailer]]
+id = "bed-bath-and-beyond"
+name = "Bed Bath & Beyond"
+domains = ["bedbathandbeyond.com"]
+aliases = ["Bed Bath and Beyond"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "big-5"
+name = "Big 5"
+domains = ["big5sportinggoods.com"]
+aliases = ["Big 5 Sporting Goods"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "brandsmart-usa"
+name = "BrandsMart USA"
+domains = ["brandsmartusa.com"]
+aliases = ["BrandsMart"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "brownells"
+name = "Brownells"
+domains = ["brownells.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+search = { text = "https://www.brownells.com/search/index.htm?k={q}", verified = false }
+
+[[retailer]]
+id = "carls-golfland"
+name = "Carl's Golfland"
+domains = ["carlsgolfland.com"]
+aliases = ["Carls Golfland"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "champs-sports"
+name = "Champs"
+domains = ["champssports.com"]
+aliases = ["Champs Sports", "Champs Sporting Goods"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.champssports.com/search?query={q}", verified = false }
+
+[[retailer]]
+id = "cheaper-than-dirt"
+name = "Cheaper Than Dirt"
+domains = ["cheaperthandirt.com"]
+aliases = ["Cheaper Than Dirt!"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "crutchfield"
+name = "Crutchfield"
+domains = ["crutchfield.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "dunhams-sports"
+name = "Dunham's"
+domains = ["dunhamssports.com"]
+aliases = ["Dunhams", "Dunham's Sports", "Dunhams Sports"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "fanatics"
+name = "Fanatics"
+domains = ["fanatics.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "fedex-office"
+name = "FedEx Office"
+domains = ["fedex.com"]
+aliases = ["FedEx", "FedEx Office Print & Ship"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "finish-line"
+name = "Finish Line"
+domains = ["finishline.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "foot-locker"
+name = "Foot Locker"
+domains = ["footlocker.com"]
+aliases = ["Footlocker"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.footlocker.com/search?query={q}", verified = false }
+
+[[retailer]]
+id = "grainger"
+name = "Grainger"
+domains = ["grainger.com"]
+aliases = ["W.W. Grainger", "WW Grainger"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.grainger.com/search?searchQuery={q}", verified = false }
+
+[[retailer]]
+id = "hibbett"
+name = "Hibbett"
+domains = ["hibbett.com"]
+aliases = ["Hibbett Sports"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "joann"
+name = "JOANN"
+domains = ["joann.com"]
+aliases = ["Joann Fabrics", "JOANN Fabric and Craft Stores"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "just-bats"
+name = "Just Bats"
+domains = ["justbats.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "kmart"
+name = "Kmart"
+domains = ["kmart.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "ll-bean"
+name = "L.L. Bean"
+domains = ["llbean.com"]
+aliases = ["LL Bean"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.llbean.com/llb/search?freeText={q}", verified = false }
+
+[[retailer]]
+id = "macks-prairie-wings"
+name = "Mack's Prairie Wings"
+domains = ["mackspw.com"]
+aliases = ["Macks Prairie Wings"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "midway-usa"
+name = "Midway USA"
+domains = ["midwayusa.com"]
+aliases = ["MidwayUSA"]
+has_stores = false
+wholesale_club = false
+search = { text = "https://www.midwayusa.com/s?searchTerm={q}", verified = false }
+
+[[retailer]]
+id = "nebraska-furniture-mart"
+name = "Nebraska Furniture Mart"
+domains = ["nfm.com"]
+aliases = ["NFM"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "nike"
+name = "Nike"
+domains = ["nike.com"]
+aliases = ["NIKE"]
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.nike.com/w?q={q}", verified = false }
+
+[[retailer]]
+id = "optics-planet"
+name = "Optics Planet"
+domains = ["opticsplanet.com"]
+aliases = ["OpticsPlanet"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "patagonia"
+name = "Patagonia"
+domains = ["patagonia.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+search = { text = "https://www.patagonia.com/search/?q={q}", verified = false }
+
+[[retailer]]
+id = "pc-richard"
+name = "P.C. Richard"
+domains = ["pcrichard.com"]
+aliases = ["PC Richard", "P.C. Richard & Son", "PC Richard & Son"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "pga-superstore"
+name = "PGA Superstore"
+domains = ["pgatoursuperstore.com"]
+aliases = ["PGA Tour Superstore"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "popshelf"
+name = "Popshelf"
+domains = ["popshelf.com"]
+aliases = ["Pop Shelf"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "public-lands"
+name = "Public Lands"
+domains = ["publiclands.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "quill"
+name = "Quill"
+domains = ["quill.com"]
+aliases = ["Quill.com"]
+has_stores = false
+wholesale_club = false
+search = { text = "https://www.quill.com/search?keywords={q}", verified = false }
+
+[[retailer]]
+id = "rally-house"
+name = "Rally House"
+domains = ["rallyhouse.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "rc-willey"
+name = "RC Willey"
+domains = ["rcwilley.com"]
+aliases = ["R.C. Willey"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "scheels"
+name = "Scheels"
+domains = ["scheels.com"]
+aliases = ["Scheels All Sports"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "sears"
+name = "Sears"
+domains = ["sears.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "soccer-com"
+name = "Soccer.com"
+domains = ["soccer.com"]
+aliases = ["Soccer"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "sportsmans-warehouse"
+name = "Sportsman's Warehouse"
+domains = ["sportsmans.com"]
+aliases = ["Sportsmans Warehouse"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "tackle-warehouse"
+name = "Tackle Warehouse"
+domains = ["tacklewarehouse.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "the-golf-warehouse"
+name = "The Golf Warehouse (TGW)"
+domains = ["tgw.com"]
+aliases = ["Golf Warehouse", "TGW", "The Golf Warehouse"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "the-north-face"
+name = "The North Face"
+domains = ["thenorthface.com"]
+aliases = ["North Face"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "the-ups-store"
+name = "The UPS Store"
+domains = ["theupsstore.com"]
+aliases = ["UPS Store"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "uline"
+name = "Uline"
+domains = ["uline.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "under-armour"
+name = "Under Armour"
+domains = ["underarmour.com"]
+aliases = []
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "wb-mason"
+name = "WB Mason"
+domains = ["wbmason.com"]
+aliases = ["W.B. Mason"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "worldwide-golf-shops"
+name = "Worldwide Golf Shops"
+domains = ["worldwidegolfshops.com"]
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "zappos"
+name = "Zappos"
+domains = ["zappos.com"]
+aliases = ["Zappos.com"]
+has_stores = false
+wholesale_club = false
+search = { text = "https://www.zappos.com/search?term={q}", verified = false }
+
+# ---- Named stores with no domain, and eBay (named in exclusions) ----
+
+[[retailer]]
+id = "eastbay"
+name = "Eastbay"
+domains = []
+aliases = ["East Bay"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "carters-country"
+name = "Carter's Country"
+domains = []
+aliases = ["Carters Country"]
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "kansas-sampler"
+name = "Kansas Sampler"
+domains = []
+aliases = []
+has_stores = false
+wholesale_club = false
+
+[[retailer]]
+id = "field-and-stream"
+name = "Field & Stream"
+domains = []
+aliases = ["Field and Stream"]
+has_stores = true
+wholesale_club = false
+
+[[retailer]]
+id = "ebay"
+name = "eBay"
+domains = ["ebay.com"]
+aliases = ["eBay.com"]
+has_stores = false
+wholesale_club = false
+search = { text = "https://www.ebay.com/sch/i.html?_nkw={q}", verified = false }
