@@ -1,6 +1,6 @@
 //! Prices as text to `Cents`, never through a float (docs/PLAN.md 5, "Money").
 
-use pms_core::Cents;
+use pms_core::{Cents, MoneyError};
 use serde_json::value::RawValue;
 
 /// A parsed price. `rounded` is set when the text had more than two decimals
@@ -11,39 +11,32 @@ pub(crate) struct Money {
     pub rounded: bool,
 }
 
-/// Parses plain decimal digits: `1299.99`, `1,299`, `.5`. More than two
-/// decimals round half up.
+/// Parses plain decimal digits (`1299.99`, `1,299`, `.5`). `Cents::parse`
+/// reads up to two decimals; more than two are cut to two here and rounded
+/// half up on the third digit, which core refuses to do for typed prices.
 fn parse_decimal(token: &str) -> Option<Money> {
-    let (int_part, frac_part) = match token.split_once('.') {
-        Some((i, f)) => (i, f),
-        None => (token, ""),
-    };
-    if frac_part.contains(',') {
-        return None;
+    match Cents::parse(token) {
+        Ok(cents) => Some(Money {
+            cents,
+            rounded: false,
+        }),
+        Err(MoneyError::TooManyDecimals) => {
+            let (whole, frac) = token.split_once('.')?;
+            let (keep, extra) = frac.split_at(2);
+            let base = Cents::parse(&format!("{whole}.{keep}")).ok()?;
+            let up = extra.bytes().next().is_some_and(|d| d >= b'5');
+            let cents = if up {
+                base.checked_add(Cents(1))?
+            } else {
+                base
+            };
+            Some(Money {
+                cents,
+                rounded: extra.bytes().any(|d| d != b'0'),
+            })
+        }
+        Err(_) => None,
     }
-    let int_digits: String = int_part.chars().filter(|c| *c != ',').collect();
-    if (int_digits.is_empty() && frac_part.is_empty())
-        || !int_digits.bytes().all(|b| b.is_ascii_digit())
-        || !frac_part.bytes().all(|b| b.is_ascii_digit())
-    {
-        return None;
-    }
-    let mut cents: i64 = 0;
-    for b in int_digits.bytes() {
-        cents = cents.checked_mul(10)?.checked_add(i64::from(b - b'0'))?;
-    }
-    cents = cents.checked_mul(100)?;
-    let frac = frac_part.as_bytes();
-    let digit = |i: usize| frac.get(i).map_or(0, |b| i64::from(b - b'0'));
-    cents = cents.checked_add(digit(0) * 10 + digit(1))?;
-    let rounded = frac.iter().skip(2).any(|b| *b != b'0');
-    if digit(2) >= 5 {
-        cents = cents.checked_add(1)?;
-    }
-    Some(Money {
-        cents: Cents(cents),
-        rounded,
-    })
 }
 
 /// Reads the first price in free text such as `$1,299.99`, `$399.99 now` or

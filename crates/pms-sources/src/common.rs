@@ -66,18 +66,12 @@ pub(crate) fn decode_entities(s: &str) -> String {
         .replace("&amp;", "&")
 }
 
-/// 12 to 14 digits and nothing else: a barcode, not a model number. Inlined
-/// until `pms_core::model::looks_like_upc` is merged.
-pub(crate) fn looks_like_upc(s: &str) -> bool {
-    (12..=14).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit())
-}
-
 /// A model number worth keeping: not empty, not the barcode in disguise.
 pub(crate) fn usable_model(model: Option<&str>, gtin: &Gtin14) -> Option<String> {
     let m = clean(model)?;
     let same_code = m.bytes().all(|b| b.is_ascii_digit())
         && m.trim_start_matches('0') == gtin.as_str().trim_start_matches('0');
-    (!looks_like_upc(&m) && !same_code).then_some(m)
+    (!pms_core::model::looks_like_upc(&m) && !same_code).then_some(m)
 }
 
 pub(crate) fn ts_from_secs(s: i64) -> Option<Timestamp> {
