@@ -4,7 +4,7 @@ A phone-first PWA that scans a barcode and shows which competitor prices a store
 
 ## Rules
 
-- **Rust only.** The non-Rust seam is fixed (plan 1.2): `web/sw.js`, `web/boot.js`, `web/decoder-worker.js`, `index.html`, `styles.css`, `manifest.webmanifest`, the glue wasm-bindgen generates, the CI workflows and the relay's Dockerfile. Test only: a vendored `axe.min.js` and the zxing-wasm reference reader, each pinned by SHA-256 in THIRD_PARTY.md. Nothing else.
+- **Rust only.** The non-Rust seam is fixed (plan 1.2): `web/sw.js`, `web/boot.js`, `web/decoder-worker.js`, `index.html`, `styles.css`, `manifest.webmanifest`, the glue wasm-bindgen generates, the CI workflows and the relay's Dockerfile. Test only: a vendored `axe.min.js`, pinned by SHA-256 in THIRD_PARTY.md. Nothing else.
 - **Never fetch a retailer's web page,** from the app, the tests or the tools. Check-live links open in the user's own browser; nothing here loads them.
 - **Never log or display a key or token.** Keys show masked (last 4 characters); the relay stores token hashes only.
 - **No `unwrap` or `expect` on request paths.** Clippy warns on both outside tests, and the gates deny warnings.
@@ -23,10 +23,10 @@ A phone-first PWA that scans a barcode and shows which competitor prices a store
 
 ```sh
 export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
-export CARGO_TARGET_DIR=~/.cache/pms-target
+export CARGO_TARGET_DIR=~/.cache/pms-target-<agent>   # the lead's main checkout: pms-target-main
 ```
 
-Every agent shares that target dir, so run one cargo process at a time, as `CARGO_BUILD_JOBS=4 nice -n 10 cargo …`. While iterating, test one module (`cargo test -p pms-core gtin::`); run the gates before each commit.
+Each worktree builds in its own target dir. Worktrees of one workspace that share one overwrite each other's builds of the workspace crates, and cargo can then take a stale build as fresh. Run one cargo process at a time, as `CARGO_BUILD_JOBS=4 nice -n 10 cargo …`. While iterating, test one module (`cargo test -p pms-core gtin::`); run the gates before each commit.
 
 ## Gates
 

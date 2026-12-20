@@ -41,7 +41,7 @@ axe-core is optional. Add it only if its fetch is allowed and its release is at 
 **A6. Gate G1 (7.2).**
 - Add the dev plan's negative set to Corpus S: 500 frames with no code, plus codes with one wrong digit. Thresholds stay as in 7.2.
 - Add one more threshold: median frames-to-accept ≤ 6 under the two-read rule.
-- The zxing-wasm reference is optional. If its fetch is refused, G1 gates on the absolute thresholds only, and the report says so.
+- No zxing-wasm reference (lead's decision, 20 Dec 2026): G1 gates on the absolute thresholds only, and the report says so. That keeps npm and C++ out of the tests.
 
 **A7. Errors on the browser side.** Use the dev plan's `pms_sources::SourceError`: `NotFound`, `RateLimited { retry_after }`, `Unavailable`, `AuthFailed`, `QuotaExhausted`, `BadPayload`, `Blocked` (a CORS or TypeError failure). One table test maps each upstream status or body to one class. The relay's mapping (6.2) is unchanged.
 
@@ -51,7 +51,7 @@ axe-core is optional. Add it only if its fetch is allowed and its release is at 
 - T02 declares every crate's dependencies up front, with `[workspace.lints.cargo] unused_dependencies = "allow"` until the code lands.
 - T02 also generates Cargo.lock and passes the lock-age check. Later tasks never touch `Cargo.toml` or `Cargo.lock`; if one must, it asks the lead.
 - Each agent works in its own git worktree, on its own crate or files, and commits on its own branch. The lead reviews, merges and pushes.
-- Builds share `CARGO_TARGET_DIR=~/.cache/pms-target`, so cargo's lock runs them one at a time.
+- Each worktree builds in its own target dir (`~/.cache/pms-target-<agent>`; the lead's gates use `pms-target-main`). Worktrees that share one overwrite each other's builds of the workspace crates, and cargo can then take a stale build as fresh (found 20 Dec 2026).
 
 **A10. Licence.** No LICENSE file yet, and Cargo.toml has `publish = false` and no `license` field. Choosing one is the owner's call (for example Apache-2.0 or FSL-1.1-ALv2). No licence words appear on any public page until the owner approves them.
 
@@ -118,7 +118,7 @@ Dependencies point one way: `pms-core` ← `pms-policy`, `pms-sources` ← `pms-
 | `web/boot.js` | 3 lines | the page needs a module entry; an external file keeps the CSP free of `'unsafe-inline'` | `init({module_or_path: "./pms_web_bg.<hash>.wasm"})` |
 | `index.html`, `styles.css`, `manifest.webmanifest` | markup/data | platform formats | shell, CSP meta, styles, install data |
 | wasm-bindgen glue | generated | produced by `wasm-bindgen-cli-support` | JS↔wasm bindings |
-| Test only: `axe.min.js` (vendored, pinned, SHA-256 in THIRD_PARTY.md); zxing-wasm 3.1.9 reader in the bench page | — | third-party test tools | accessibility audit; reference decoder |
+| Test only: `axe.min.js` (vendored, pinned, SHA-256 in THIRD_PARTY.md) | — | third-party test tool | accessibility audit |
 | `ci.yml`, `deploy.yml`, relay `Dockerfile` | config | platform formats | CI, Pages, container |
 
 ### 1.3 Data flow, scan to cashier card
@@ -186,7 +186,7 @@ After the first load, the shell, both wasm files and the policies are precached.
 - `opt-level = "z"` workspace-wide, with `[profile.release.package.pms-decoder] opt-level = 3` because decode speed matters.
 - Target features stay at Rust 1.100's defaults. Never enable relaxed-simd or memory64, since iOS 26 has neither. Add `+simd128` to the decoder only if the gate shows a gain (Safari has it since 16.4).
 
-**Pinned tools.** The toolchain is pinned by rust-toolchain.toml. Every crate is in Cargo.lock under the two-week rule, checked by `cargo xtask lock-age`, a Rust port of the owner's lock-age script, with an allowlist file. GitHub Actions are pinned by commit SHA. The headless Chromium used in CI is pinned by version and SHA-256.
+**Pinned tools.** The toolchain is pinned by rust-toolchain.toml. Every crate is in Cargo.lock under the two-week rule, checked by `cargo xtask lock-age`, with an allowlist file. GitHub Actions are pinned by commit SHA. The headless Chromium used in CI is pinned by version and SHA-256.
 
 **CI** runs the same xtask: see 7.5.
 
@@ -646,7 +646,7 @@ After deploy, the lead mints device tokens and sets the relay origin in `web/con
 
 **Corpus R (optional):** public real-photo sets, such as the WWU Muenster Barcode Database and the ArTe-Lab 1D Medium Barcode set, if their licences allow (check at build time).
 
-**Reference:** zxing-cpp 3.2.2 as zxing-wasm 3.1.9's `zxing_reader.wasm`, taken from the npm tarball by curl with its SHA-256 checked, run in the same headless Chromium page. Test-only.
+**Reference:** none (A6). G1 gates on the absolute thresholds below.
 
 **Gate G1** must pass before T33 wires the decoder in. These are starting thresholds; the lead may tune them.
 
@@ -709,7 +709,7 @@ Steps:
 
 `deploy.yml` runs on push to main after CI passes. It needs `permissions: pages: write, id-token: write`, uses concurrency group `pages`, builds dist, deploys and runs the smoke test from 2.6. The relay workflow builds and tests only; it never deploys.
 
-**On this Mac:** one cargo process at a time. Every agent uses the same `CARGO_TARGET_DIR=~/.cache/pms-target`, so cargo's lock on the build directory queues concurrent builds. Builds run as `CARGO_BUILD_JOBS=4 nice -n 10`. While iterating, run single modules (`cargo test -p pms-core gtin::`). Only the lead runs e2e, one browser at a time.
+**On this Mac:** each agent builds in its own target dir (A9), one cargo process at a time. Builds run as `CARGO_BUILD_JOBS=4 nice -n 10`. While iterating, run single modules (`cargo test -p pms-core gtin::`). Only the lead runs e2e, one browser at a time.
 
 ## 8. Build order
 
@@ -722,7 +722,7 @@ Tiers: scout = mechanical, dev = one well-scoped file or crate, deep = cross-cra
 | T02 | deep | Workspace skeleton: pins from 2.7, lints, toolchain, CLAUDE.md, THIRD_PARTY.md stub, empty crates for both targets, a hello Leptos app | this plan | compiling workspace | gates green; `cargo build --target wasm32-unknown-unknown -p pms-web` |
 | T03 | deep | `xtask dist` (2.2) and templates in `web/` | T02 | `dist/` | loads at `/price-match-scanner/`; sizes printed; version check fires when tampered |
 | T04 | deep | e2e harness (7.3): launcher, static server, CDP helpers, fixture interception | T03 | `pms-e2e` | hello smoke test passes headless |
-| T05 | dev | `xtask lock-age` (Rust port of the owner's lock_age.py) + allowlist | Cargo.lock | report + `--precise` lines | flags a crate published under 14 days ago, in a test with a canned API reply |
+| T05 | dev | `xtask lock-age` + allowlist | Cargo.lock | report + `--precise` lines | flags a crate published under 14 days ago, in a test with a canned API reply |
 | T06 | dev | ci.yml + deploy.yml (7.5) | T03–T05 | green CI, live Pages | URL serves hello; wasm `content-type` correct |
 | **Wave 1, all ∥** | | | | | |
 | T10 | dev | `pms-core::gtin` + vectors + proptest | gtin_check.py + output | module + tests | 68 + exhaustive tests pass; differential run has 0 differences |
