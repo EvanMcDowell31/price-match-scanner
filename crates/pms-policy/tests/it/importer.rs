@@ -548,3 +548,17 @@ fn a_refusal_side_must_be_open_in_a_refusing_row() {
         ],
     );
 }
+
+#[test]
+fn a_window_note_never_says_lowest() {
+    let mut s = sources();
+    replace_once(
+        &mut s.overlay_mut("best-buy").unwrap().text,
+        "you can also ask during the return period",
+        "you can also ask for the lowest price during the return period",
+    );
+    assert_mentions(
+        &failures(&s),
+        &["best-buy: competitor_window.note: says \"lowest\" or \"guarantee\""],
+    );
+}

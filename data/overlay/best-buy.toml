@@ -9,6 +9,9 @@ exclude_deals = { kinds = ["clearance", "open_box", "refurbished", "used", "coup
 # Local competitors are Qualified Competitors too: a local store's ad counts
 # only from a store on the list, on its rule.
 local_ads = { stores = "listed", pins = ['key online and local competitors ("Qualified Competitors")', "retailers not on the Qualified Competitor list"] }
+# Competitor window 0 (at the time of sale) is one page's; the FAQ says the
+# return period. The window shows with this note and no close date.
+competitor_window = { note = "Best Buy's price match page matches a competitor's price only at the time of sale, but its FAQ says you can also ask during the return period. Ask Best Buy before you count on a match after the purchase.", pins = ["Competitor window 0 follows the guarantee page (at the time of sale)", "the FAQ says requests can also be made during the return period, so this is unresolved"] }
 
 # Matching BestBuy.com in store: Best Buy's own stock, never Marketplace.
 [own_site]

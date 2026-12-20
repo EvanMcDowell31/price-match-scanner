@@ -356,6 +356,7 @@ fn build_policy(
     };
     let member_tiers = member_tiers(c, o);
     let blackouts = blackouts(c, o);
+    let competitor_window_note = competitor_window_note(c, o);
 
     let holiday_note = match &row.holiday2026 {
         Some(Holiday2026::Note(note)) => Some(note.clone()),
@@ -395,6 +396,7 @@ fn build_policy(
         beat_bp,
         own_window,
         competitor_window_days: facts.competitor_days,
+        competitor_window_note,
         member_tiers,
         holiday: facts.holiday,
         holiday_note,
@@ -746,6 +748,25 @@ fn excluded_retailers(c: &mut Checker<'_>, o: &Overlay, registry: &Registry) -> 
         }
     }
     out
+}
+
+/// `competitor_window.note`: shown as written, so it must have words and
+/// never say "lowest" or "guarantee(d)".
+fn competitor_window_note(c: &mut Checker<'_>, o: &Overlay) -> Option<String> {
+    let note = o.competitor_window.as_ref()?.note.trim();
+    let lower = note.to_lowercase();
+    if note.is_empty() {
+        c.fail("competitor_window.note", "is empty");
+        return None;
+    }
+    if lower.contains("lowest") || lower.contains("guarante") {
+        c.fail(
+            "competitor_window.note",
+            "says \"lowest\" or \"guarantee\", which the app never does",
+        );
+        return None;
+    }
+    Some(note.to_owned())
 }
 
 fn own_site(c: &mut Checker<'_>, row: &raw::Retailer, o: &Overlay) -> OwnSiteRule {

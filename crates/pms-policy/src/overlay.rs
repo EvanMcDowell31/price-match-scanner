@@ -37,6 +37,10 @@
 //!                                       # rows with matchesCompetitors: false: the sides the words
 //!                                       # refuse on where inStore or online is null. On another
 //!                                       # null side the refusal is a check
+//! competitor_window = { note = "…", pins = ["…"] }
+//!                                       # a note shown with the competitor window, in plain
+//!                                       # words (never "lowest" or "guarantee"); with a window
+//!                                       # of 0 days the window shows with no close date
 //!
 //! [own_site]                            # matching the store's own website
 //! channels = ["in_store"]               # in_store | online
@@ -106,6 +110,7 @@ pub struct Overlay {
     pub exclude_retailers: Option<ExcludeRetailers>,
     pub local_ads: Option<LocalAds>,
     pub refuses_competitors: Option<RefusesCompetitors>,
+    pub competitor_window: Option<CompetitorWindow>,
     pub own_site: Option<OwnSite>,
     #[serde(default)]
     pub proof: ProofRules,
@@ -265,6 +270,14 @@ pub struct LocalAds {
 #[serde(deny_unknown_fields)]
 pub struct RefusesCompetitors {
     pub channels: Vec<Channel>,
+    pub pins: Vec<String>,
+}
+
+/// `competitor_window`: a note shown with the competitor window.
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CompetitorWindow {
+    pub note: String,
     pub pins: Vec<String>,
 }
 

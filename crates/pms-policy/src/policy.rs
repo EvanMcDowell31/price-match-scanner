@@ -390,6 +390,10 @@ pub struct Policy {
     /// The research's `competitorPriceDropWindowDays`: 0 means only at the
     /// time of purchase; `None` means not stated.
     pub competitor_window_days: Option<u16>,
+    /// A note in plain words shown with the competitor window, from the
+    /// overlay (Best Buy: its pages disagree on whether that window is 0
+    /// days or the return period).
+    pub competitor_window_note: Option<String>,
     pub member_tiers: Vec<MemberTier>,
     pub holiday: Option<Holiday>,
     /// The research's holiday note, when it gave text instead of dates.

@@ -68,7 +68,8 @@ pub struct Window {
     pub store_name: String,
     /// The day the days count from.
     pub opens: Date,
-    /// The last day, inclusive. `None`: the policy states no length.
+    /// The last day, inclusive. `None`: the policy states no length, or its
+    /// pages disagree on it (the notes say how).
     pub closes: Option<Date>,
     pub basis: CloseBasis,
     /// How the store pays an own-price adjustment.
@@ -86,7 +87,8 @@ pub struct Window {
 /// The windows `policy` gives `purchase`: the store's own window first
 /// (price drop, or Menards' sale start), then the competitor window.
 /// A window of 0 days is no window; one the policy doesn't state comes back
-/// with no close date.
+/// with no close date. A competitor window with a note on it comes back with
+/// the note, and with no close date when it has no days (Best Buy).
 pub fn windows(policy: &Policy, purchase: &Purchase) -> Vec<Window> {
     [
         own_window(policy, purchase),
@@ -209,10 +211,24 @@ fn own_window(p: &Policy, purchase: &Purchase) -> Option<Window> {
     Some(window(p, kind, opens, closes, basis, notes))
 }
 
-/// The competitor window, if the policy has one of at least a day. The
-/// holiday stretches it only when the holiday covers competitors.
+/// The competitor window, if the policy has one of at least a day or a note
+/// on it. The holiday stretches it only when the holiday covers competitors.
 fn competitor_window(p: &Policy, purchase: &Purchase) -> Option<Window> {
-    let days = p.competitor_window_days.filter(|&d| d > 0)?;
+    let note = p.competitor_window_note.clone();
+    let Some(days) = p.competitor_window_days.filter(|&d| d > 0) else {
+        // No days, but a note on them (Best Buy's pages disagree): the
+        // window shows with the note and no close date.
+        let mut w = window(
+            p,
+            Adjustment::CompetitorPriceDrop,
+            purchase.date,
+            None,
+            CloseBasis::Standard,
+            vec![note?],
+        );
+        w.credit = Credit::Unstated;
+        return Some(w);
+    };
     let standard = add_days(purchase.date, days)?;
     let holiday = p
         .holiday
@@ -229,6 +245,7 @@ fn competitor_window(p: &Policy, purchase: &Purchase) -> Option<Window> {
         }
         _ => (standard, CloseBasis::Standard),
     };
+    notes.extend(note);
     let mut w = window(
         p,
         Adjustment::CompetitorPriceDrop,

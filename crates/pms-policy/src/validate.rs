@@ -373,7 +373,7 @@ fn pinned_rules(o: &Overlay) -> Vec<Pinned<'_>> {
             required: s.rule != crate::overlay::ScopeKind::Named,
         });
     }
-    let simple: [(&str, Option<&[String]>); 10] = [
+    let simple: [(&str, Option<&[String]>); 11] = [
         ("status", o.status.as_ref().map(|r| r.pins.as_slice())),
         (
             "quote_source",
@@ -395,6 +395,10 @@ fn pinned_rules(o: &Overlay) -> Vec<Pinned<'_>> {
         (
             "refuses_competitors",
             o.refuses_competitors.as_ref().map(|r| r.pins.as_slice()),
+        ),
+        (
+            "competitor_window",
+            o.competitor_window.as_ref().map(|r| r.pins.as_slice()),
         ),
     ];
     for (field, pins) in simple {

@@ -97,10 +97,22 @@ fn bestbuy_counts_from_the_day_received() {
     );
 }
 
+/// Changed by T24F: there was no competitor window. Best Buy's pages
+/// disagree on it (0 days, at the time of sale, or the return period), so it
+/// shows with a note, no close date and no reminder.
 #[test]
-fn bestbuy_has_no_competitor_window() {
+fn bestbuy_competitor_window_is_a_note() {
     let all = windows(policy("best-buy"), &bought(date(2026, 12, 1)));
-    assert_eq!(all.len(), 1, "{all:#?}");
+    assert_eq!(all.len(), 2, "{all:#?}");
+    assert_eq!(all[0].kind, Adjustment::OwnPriceDrop);
+    let w = &all[1];
+    assert_eq!(w.kind, Adjustment::CompetitorPriceDrop);
+    assert_eq!(w.closes, None);
+    assert!(w.reminder("p1").is_none());
+    assert_eq!(w.notes.len(), 1, "{:?}", w.notes);
+    for part in ["only at the time of sale", "during the return period"] {
+        assert!(w.notes[0].contains(part), "{part}: {:?}", w.notes);
+    }
 }
 
 #[test]
