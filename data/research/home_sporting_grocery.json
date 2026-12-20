@@ -1,0 +1,1577 @@
+[
+  {
+    "id": "home-depot",
+    "name": "The Home Depot",
+    "categories": [
+      "home improvement"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": false,
+    "onlineCompetitors": [
+      {
+        "name": "Lowe's",
+        "domain": "lowes.com",
+        "conditions": "sold and fulfilled by the retailer, not a marketplace seller; must ship to the shopper's location"
+      },
+      {
+        "name": "Menards",
+        "domain": "menards.com",
+        "conditions": "must ship to the shopper's location (the page does not mark Menards as first-party only)"
+      },
+      {
+        "name": "Amazon",
+        "domain": "amazon.com",
+        "conditions": "sold and fulfilled by the retailer, not a marketplace seller; must ship to the shopper's location; in store a screenshot or link is accepted"
+      },
+      {
+        "name": "Walmart",
+        "domain": "walmart.com",
+        "conditions": "sold and fulfilled by the retailer, not a marketplace seller; must ship to the shopper's location"
+      },
+      {
+        "name": "Best Buy",
+        "domain": "bestbuy.com",
+        "conditions": "sold and fulfilled by the retailer, not a marketplace seller; must ship to the shopper's location"
+      },
+      {
+        "name": "Target",
+        "domain": "target.com",
+        "conditions": "sold and fulfilled by the retailer, not a marketplace seller; must ship to the shopper's location"
+      }
+    ],
+    "localCompetitorAds": true,
+    "excluded": [
+      "auction, marketplace or membership-based sites (e.g., eBay, Wayfair, Costco, Sam's Club)",
+      "third-party marketplace sellers on the named sites",
+      "special order and custom items",
+      "clearance and closeout items",
+      "Black Friday, flash sales and special holiday discounts",
+      "bulk purchase and contractor or professional pricing",
+      "shipping and service costs",
+      "coupons or promo codes combined with a price match"
+    ],
+    "requirements": [
+      "same brand, model and size",
+      "in stock at Home Depot and at the competitor's store or website",
+      "competitor operates or delivers in the shopper's area",
+      "proof: ad, printout or website link (for Amazon, a screenshot or link)"
+    ],
+    "ownPriceDropWindowDays": 30,
+    "competitorPriceDropWindowDays": 30,
+    "limits": "Coupons or promotional codes can't be combined with a price match.",
+    "holiday2026": "No 2026 holiday guarantee found. The policy excludes Black Friday and holiday promotions, and Krazy Coupon Lady (updated 2026-11-07) reports Home Depot won't price match during its 2026 Black Friday sale (Nov 5-30, 2026) and gives no rain checks.",
+    "inStore": true,
+    "online": true,
+    "howToRequest": "In store: show the ad, printout or link to the cashier at checkout or the Customer Service desk. Online orders: Live Chat or 1-800-430-3376. Within 30 days after purchase: request a price adjustment.",
+    "policyUrl": "https://www.homedepot.com/c/price-match-and-price-check",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "We price match with a variety of local retailers and select online competitors.",
+    "notes": "Matches only; no beat by a percentage. Read from the Wayback capture of 2026-12-10 (live site blocked automated readers). Does not match its own online price where online and store prices differ on purpose. The 30-day adjustment covers drops on homedepot.com or a matched competitor's site; clearance, special orders and promotional-event purchases are excluded."
+  },
+  {
+    "id": "lowes",
+    "name": "Lowe's",
+    "categories": [
+      "home improvement"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [
+      {
+        "name": "Amazon",
+        "domain": "amazon.com",
+        "conditions": "items sold by Amazon.com only, not third-party sellers; must ship to the shopper's location; compared including shipping or delivery cost; online prices validated by chat or 1-877-465-6937"
+      }
+    ],
+    "localCompetitorAds": true,
+    "excluded": [
+      "third-party marketplace sellers (including Lowe's Marketplace products)",
+      "auction sites and closeout or discount sites",
+      "membership-based retail wholesalers",
+      "discounts for select groups such as military or loyalty members",
+      "competitors' volume or wholesale pricing",
+      "discontinued, used, refurbished, open-box, clearance, seasonal, closeout or damaged merchandise",
+      "rebates, free offers, Buy 1 Get 1, Buy More Save More, sales-tax promotions and tax-free events",
+      "one-time, seasonal and holiday promotions (including Spring Black Friday and Black Friday), special events and bundle offers",
+      "professional services, labor and installation",
+      "custom and special-order configured products",
+      "advertising pricing errors or misprints",
+      "credit terms and finance offers",
+      "sales tax",
+      "prices at another Lowe's store or in another ZIP code"
+    ],
+    "requirements": [
+      "identical item",
+      "current lower price",
+      "in stock",
+      "competitor ships to the shopper's location; shipping or delivery cost added to its price",
+      "proof: website, ad, printout or photo shown to an associate"
+    ],
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": "Can't be combined with any other Lowe's offer, promotion, discount or coupon; reasonable quantities only; only the purchaser may submit a request.",
+    "holiday2026": null,
+    "inStore": true,
+    "online": true,
+    "howToRequest": "In store: show the website, ad, printout or photo to an associate. Online retailers' prices and online orders: chat or call 1-877-465-6937.",
+    "policyUrl": "https://www.lowes.com/l/about/lowest-price-guarantee",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "If you find a current lower price on an identical in-stock item from another local retailer, we’ll match the price.",
+    "notes": "Matches only; no beat. Names no competitor except Amazon.com. No after-purchase window stated. Read live on 2026-12-20; the page is undated."
+  },
+  {
+    "id": "menards",
+    "name": "Menards",
+    "categories": [
+      "home improvement"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": [
+      "(own sale-price adjustment) end-of-season discounts, closeout items and special promotions (11% Rebate, Bag Sale, Dutch Auction)",
+      "(11% sale adjustment) gift cards, event tickets, items bought with coupons, returns, propane, delivery and rentals, among others"
+    ],
+    "requirements": [
+      "(own sale-price adjustment) bought within 14 days before the sale started",
+      "item featured in the current sale flyer; request during the sale",
+      "original cash register or Return Receipt Kiosk receipt"
+    ],
+    "ownPriceDropWindowDays": 14,
+    "competitorPriceDropWindowDays": null,
+    "limits": "Adjustments are paid as a Menards Merchandise Credit Check, which can't be used on MENARDS.COM.",
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": "Sale-price adjustment: bring the original receipt to a Menards store during the sale. 11% sale: pick up the 11% Price Adjustment Rebate Form in store (available up to 3 weeks after the sale) and mail it with the original receipt.",
+    "policyUrl": "https://www.menards.com/main/help-center/pricing-payments/c-19285.htm",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "The merchandise was purchased within 14 days prior to the start of the sale when the merchandise was discounted.",
+    "notes": "No statement on matching competitors found in the pricing FAQ (Wayback capture 2026-10-19). The window is backward-looking: the purchase must fall within the 14 days before the sale starts."
+  },
+  {
+    "id": "ace-hardware",
+    "name": "Ace Hardware",
+    "categories": [
+      "home improvement"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": "Ask the individual store.",
+    "policyUrl": null,
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Ace Hardware has over 5,000 stores around the world with the majority of those stores independently owned and operated by local entrepreneurs.",
+    "notes": "No chain-wide price-match policy found. The quote is from Ace's About Us page (https://www.acehardware.com/about-us, Wayback 2026-09-10), not a policy. At least one store page (Mark's Ace Hardware, Tucson, store 15665; Wayback 2026-05-15) says the store price matches. The payments, product-information and returns help pages have no price-match wording."
+  },
+  {
+    "id": "harbor-freight",
+    "name": "Harbor Freight",
+    "categories": [
+      "home improvement",
+      "tools"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": "Coupons: one percent-off, dollar-off or promotional-item coupon per customer per day; can't be combined with other offers or coupons.",
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": "Coupon adjustment on a prior purchase (up to 30 days old): digital coupon adjustments must be made in store.",
+    "policyUrl": "https://www.harborfreight.com/customer-support/payments/coupons",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Coupons are not valid on prior purchases after 30 days from the original purchase date.",
+    "notes": "No price-match article in the Customer Support center (read 2026-12-20); harborfreight.com/faq is not found; the Wayback capture of the home page from 2026-12-18 has no price-match or beat wording. An older beat-the-competition guarantee seen only in a search-result snippet is unverified and probably discontinued."
+  },
+  {
+    "id": "tractor-supply",
+    "name": "Tractor Supply",
+    "categories": [
+      "home improvement",
+      "farm and ranch"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [],
+    "localCompetitorAds": null,
+    "excluded": [
+      "third-party or marketplace sellers (e.g., eBay, Amazon Marketplace)",
+      "used, refurbished or pre-owned versions",
+      "close-outs or liquidations",
+      "subscribe-and-save pricing",
+      "bundle offers, instant rebates, mail-in offers, shipping offers and financing offers",
+      "competitors' advertising errors",
+      "special orders",
+      "clearance items",
+      "purchases made more than 30 days prior",
+      "TSC Services, Power Plus, Delivery, Trailer Rental, Pet Wash"
+    ],
+    "requirements": [
+      "identical item",
+      "qualifying competitor",
+      "price valid at the time of the price match",
+      "item in stock"
+    ],
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": 30,
+    "limits": "No rainchecks.",
+    "holiday2026": null,
+    "inStore": true,
+    "online": null,
+    "howToRequest": "See a Tractor Supply team member, or contact the Customer Solutions Center at (877) 718-6750.",
+    "policyUrl": "https://www.tractorsupply.com/tsc/cms/price-match",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "If you find an identical item for less from a qualifying competitor, we’ll match the price.",
+    "notes": "Qualifying competitors are not named. The 30-day window is inferred from the exclusion of purchases made more than 30 days prior. Store and online prices may differ. Read from the Wayback capture of 2026-07-20."
+  },
+  {
+    "id": "dicks-sporting-goods",
+    "name": "Dick's Sporting Goods",
+    "categories": [
+      "sporting goods",
+      "outdoor"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [
+      {
+        "name": "Amazon",
+        "domain": "amazon.com",
+        "conditions": "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
+      },
+      {
+        "name": "Zappos",
+        "domain": "zappos.com",
+        "conditions": "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
+      },
+      {
+        "name": "Macy's",
+        "domain": "macys.com",
+        "conditions": "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
+      },
+      {
+        "name": "Nordstrom",
+        "domain": "nordstrom.com",
+        "conditions": "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
+      },
+      {
+        "name": "Walmart",
+        "domain": "walmart.com",
+        "conditions": "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
+      },
+      {
+        "name": "Kohl's",
+        "domain": "kohls.com",
+        "conditions": "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
+      },
+      {
+        "name": "Target",
+        "domain": "target.com",
+        "conditions": "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
+      },
+      {
+        "name": "Cabela's",
+        "domain": "cabelas.com",
+        "conditions": "outdoor store; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Backcountry",
+        "domain": "backcountry.com",
+        "conditions": "outdoor store; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Public Lands",
+        "domain": "publiclands.com",
+        "conditions": "outdoor store; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Sportsman's Warehouse",
+        "domain": "sportsmans.com",
+        "conditions": "outdoor store; no third-party or marketplace sellers; the page spells it Sportman's Warehouse"
+      },
+      {
+        "name": "Bass Pro Shops",
+        "domain": "basspro.com",
+        "conditions": "outdoor store; no third-party or marketplace sellers"
+      },
+      {
+        "name": "REI",
+        "domain": "rei.com",
+        "conditions": "outdoor store; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Fanatics",
+        "domain": "fanatics.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Foot Locker",
+        "domain": "footlocker.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Just Bats",
+        "domain": "justbats.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Soccer.com",
+        "domain": "soccer.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Academy",
+        "domain": "academy.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Hibbett",
+        "domain": "hibbett.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Big 5",
+        "domain": "big5sportinggoods.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "PGA Superstore",
+        "domain": "pgatoursuperstore.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "East Bay",
+        "domain": null,
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Dunham's",
+        "domain": "dunhamssports.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Champs",
+        "domain": "champssports.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Finish Line",
+        "domain": "finishline.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Scheels",
+        "domain": "scheels.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Worldwide Golf Shops",
+        "domain": "worldwidegolfshops.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Carl's Golfland",
+        "domain": "carlsgolfland.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "The Golf Warehouse (TGW)",
+        "domain": "tgw.com",
+        "conditions": "sporting goods or footwear; no third-party or marketplace sellers"
+      },
+      {
+        "name": "Nike",
+        "domain": "nike.com",
+        "conditions": "brand direct to consumer"
+      },
+      {
+        "name": "Under Armour",
+        "domain": "underarmour.com",
+        "conditions": "brand direct to consumer"
+      },
+      {
+        "name": "adidas",
+        "domain": "adidas.com",
+        "conditions": "brand direct to consumer"
+      },
+      {
+        "name": "Patagonia",
+        "domain": "patagonia.com",
+        "conditions": "brand direct to consumer"
+      },
+      {
+        "name": "The North Face",
+        "domain": "thenorthface.com",
+        "conditions": "brand direct to consumer"
+      },
+      {
+        "name": "Brands on DICK'S Shop All Brands page",
+        "domain": null,
+        "conditions": "brand direct to consumer; see https://www.dickssportinggoods.com/s/shop-all-brands"
+      }
+    ],
+    "localCompetitorAds": false,
+    "excluded": [
+      "local retailers not on the qualifying list",
+      "warehouse clubs (e.g., Sam's Club, Costco)",
+      "outlets",
+      "online marketplaces and third-party sellers on eligible retailers' sites",
+      "DICK'S Warehouse Sale",
+      "clearance, items more than 80% off the retailer's regular price, going-out-of-business sales",
+      "BOGO promotions",
+      "backorders, pre-sale and out-of-stock items",
+      "rebates and gifts with purchase, including free gift cards",
+      "typographical errors",
+      "member-only, loyalty and individualized pricing; reward certificates; credit or financing offers; retailer credit-card-only prices",
+      "employee discounts on top of a price match",
+      "custom or personalized products",
+      "in-store services and warranties",
+      "shipping, delivery and assembly fees",
+      "trade-in offers",
+      "refurbished, pre-owned, used, demo or floor-model products",
+      "trading and Pokemon cards",
+      "signed memorabilia"
+    ],
+    "requirements": [
+      "identical: same brand, model number, color, size, weight and quantity",
+      "immediately available at a qualifying retailer's store or website",
+      "proof: the original print ad or the live URL; screenshots and photos are not accepted",
+      "matched on the pre-tax price"
+    ],
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": 14,
+    "limits": "DICK'S may deny purchase and limit quantities for price matching; dollar-off, percent-off and loyalty-point promos can't be applied to past purchases.",
+    "holiday2026": null,
+    "inStore": true,
+    "online": true,
+    "howToRequest": "In store: show the qualifying retailer's ad or website to an associate, who completes the match at the register (bring the receipt for a past purchase). Online: chat with a link to the retailer's site or digital ad, or phone customer service; not by email.",
+    "policyUrl": "https://www.dickssportinggoods.com/s/policy/price-match-policy",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "The product is immediately available at a qualifying retailer's store or website.",
+    "notes": "Named retailers only. List from the policy page (Wayback 2026-06-16); the Best Price Guarantee FAQ (https://www.dickssportinggoods.com/s/faq/best-price-guarantee-faqs, Wayback 2026-05-14) adds Moosejaw and Edwin Watts and omits Scheels, Worldwide Golf Shops, Carl's Golfland and TGW. The FAQ sets the 14-day window and the exclusions. Covers purchases at DICK'S, Public Lands, Going Going Gone and Golf Galaxy. Domains are added from general knowledge."
+  },
+  {
+    "id": "academy-sports-outdoors",
+    "name": "Academy Sports + Outdoors",
+    "categories": [
+      "sporting goods",
+      "outdoor"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": true,
+    "onlineCompetitors": [
+      {
+        "name": "Amazon",
+        "domain": "amazon.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Bass Pro Shops",
+        "domain": "basspro.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Cabela's",
+        "domain": "cabelas.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Carter's Country",
+        "domain": null,
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Champs Sporting Goods",
+        "domain": "champssports.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Dick's Sporting Goods",
+        "domain": "dickssportinggoods.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Dunham's Sports",
+        "domain": "dunhamssports.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party; not on the disclaimers page list"
+      },
+      {
+        "name": "Eastbay",
+        "domain": null,
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Fanatics",
+        "domain": "fanatics.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Hibbett Sports",
+        "domain": "hibbett.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Kansas Sampler",
+        "domain": null,
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Rally House",
+        "domain": "rallyhouse.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "REI",
+        "domain": "rei.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Scheels All Sports",
+        "domain": "scheels.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Sportsman's Warehouse",
+        "domain": "sportsmans.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party; not on the disclaimers page list"
+      },
+      {
+        "name": "Target",
+        "domain": "target.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      },
+      {
+        "name": "Walmart",
+        "domain": "walmart.com",
+        "conditions": "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
+      }
+    ],
+    "localCompetitorAds": true,
+    "excluded": [
+      "items sold by a third party",
+      "misprinted ad prices",
+      "clearance",
+      "closeout and going-out-of-business prices",
+      "Buy One Get One Free",
+      "timed events",
+      "other special promotions",
+      "rebates",
+      "coupons",
+      "prices that require a club membership",
+      "limited quantity offers"
+    ],
+    "requirements": [
+      "identical item: same brand and model number",
+      "advertised product in stock at Academy at the time of purchase",
+      "advertised price current and valid, not promoted by a third party",
+      "proof: the entire printed ad, or a digital version on a mobile device in store; email or mail for Academy.com and app orders"
+    ],
+    "ownPriceDropWindowDays": 14,
+    "competitorPriceDropWindowDays": null,
+    "limits": "One per customer, per day, per item; no rain checks; price matching is pre-tax; can't be combined with Academy coupons.",
+    "holiday2026": null,
+    "inStore": true,
+    "online": true,
+    "howToRequest": "In store: show the ad to an associate, who verifies it and beats the price by 5%. Academy.com and app orders: Customer Service validates the competitor's ad or website. Earlier purchases: within 14 days of the receipt date.",
+    "policyUrl": "https://www.academy.com/price-match-guarantee",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Academy doesn't just match competitor prices: we beat them by 5% so you can always know you're getting the best deal.",
+    "notes": "Beats the competitor's price by 5%. Any local retailer's printed ad qualifies; online, only the named retailers. Stores match Academy.com and online orders match store prices. Read from the Wayback capture of 2026-09-29 (live site served a bot check); the disclaimers page (Wayback 2026-11-19) lists Gander Outdoors. Whether the 14-day adjustment covers competitors' prices is not stated. Domains are added from general knowledge."
+  },
+  {
+    "id": "bass-pro-shops-cabelas",
+    "name": "Bass Pro Shops / Cabela's",
+    "categories": [
+      "sporting goods",
+      "outdoor"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": true,
+    "onlineCompetitors": [
+      {
+        "name": "Academy",
+        "domain": "academy.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Amazon",
+        "domain": "amazon.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text; excludes items sold by a third party"
+      },
+      {
+        "name": "Backcountry",
+        "domain": "backcountry.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Brownells",
+        "domain": "brownells.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Cheaper Than Dirt",
+        "domain": "cheaperthandirt.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Dick's Sporting Goods",
+        "domain": "dickssportinggoods.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Field & Stream",
+        "domain": null,
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "L.L. Bean",
+        "domain": "llbean.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Mack's Prairie Wings",
+        "domain": "mackspw.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Midway USA",
+        "domain": "midwayusa.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Optics Planet",
+        "domain": "opticsplanet.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "REI",
+        "domain": "rei.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Scheels",
+        "domain": "scheels.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Sportsman's Warehouse",
+        "domain": "sportsmans.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Tackle Warehouse",
+        "domain": "tacklewarehouse.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      },
+      {
+        "name": "Walmart",
+        "domain": "walmart.com",
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text; excludes items sold by a third party"
+      },
+      {
+        "name": "Manufacturer selling direct to consumers online",
+        "domain": null,
+        "conditions": "match at time of purchase (CLUB members 5% more off); 2024 text"
+      }
+    ],
+    "localCompetitorAds": true,
+    "excluded": [
+      "flash sales or hot buys",
+      "rebates, mail-in offers, free item or gift card with purchase, and other bundled offers",
+      "special financing",
+      "clearance, wholesale or liquidation sales",
+      "loyalty program offers",
+      "site-wide promotions on the qualifying website (e.g., 20% off anything)",
+      "misprints",
+      "unauthorized sellers, membership clubs and wholesale distributors",
+      "services",
+      "third-party sellers on Amazon and Walmart"
+    ],
+    "requirements": [
+      "identical product",
+      "competitor within 100 miles of the Bass Pro Shops or Cabela's store, or a qualifying website",
+      "in stock at Bass Pro Shops/Cabela's, available for sale and shipment that day",
+      "requested at the time of purchase"
+    ],
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": 0,
+    "limits": "Up to 2 per customer, per day at the lower price; no rain checks.",
+    "holiday2026": null,
+    "inStore": true,
+    "online": true,
+    "howToRequest": "In store: show the qualifying ad or website to an Outfitter. By phone: 1-800-227-7776.",
+    "policyUrl": "https://www.basspro.com/b/pricematch",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "However, if you find an identical product currently being sold at a lower price by another retailer within 100 miles of your local Bass Pro Shops or Cabela's store, or on a qualifying website, we will match that price at the time of purchase.",
+    "notes": "Possibly stale: the quote and rules are from the Wayback capture of 2024-11-10 of the former address https://www.basspro.com/shop/en/pricematch, which now redirects to policyUrl; the 2025-07-22 capture of policyUrl still describes the guarantee. CLUB members get a further 5% off matches of other retailers' prices when paying with a CLUB card, CLUB Points or gift cards. Stores match basspro.com prices and online orders match store prices. Domains are added from general knowledge."
+  },
+  {
+    "id": "rei",
+    "name": "REI",
+    "categories": [
+      "outdoor",
+      "sporting goods"
+    ],
+    "matchesCompetitors": false,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [],
+    "localCompetitorAds": false,
+    "excluded": [
+      "competitors' prices",
+      "(own price adjustment) REI Outlet items"
+    ],
+    "requirements": [
+      "(own price adjustment) same product, color and size",
+      "request within 14 days of the original purchase date"
+    ],
+    "ownPriceDropWindowDays": 14,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": "Price adjustment: request form at rei.com/help/price-adjustment.",
+    "policyUrl": "https://www.rei.com/help/price-adjustment",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "We do not price match with competitors.",
+    "notes": "Adjusts only its own lower price within 14 days. Read from the Wayback capture of 2026-10-19."
+  },
+  {
+    "id": "petsmart",
+    "name": "PetSmart",
+    "categories": [
+      "pet"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": true,
+    "onlineCompetitors": [],
+    "localCompetitorAds": true,
+    "excluded": [
+      "marketplaces (e.g., eBay, Amazon Marketplace, Walmart Marketplace, Temu)",
+      "auction or reseller sites",
+      "price aggregators",
+      "closeout or discount outlets",
+      "clearance, liquidation or other special-event prices",
+      "free-with-purchase and buy-one-get-one-free offers",
+      "rebates",
+      "pets and services"
+    ],
+    "requirements": [
+      "identical item",
+      "in stock",
+      "competitor is a direct seller in pet specialty, grocery, pharmacy or big-box retail (store or official website)",
+      "price active and valid at the time of match",
+      "proof: receipt, advertisement or other confirmation"
+    ],
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": true,
+    "online": null,
+    "howToRequest": "In store: see a store associate with proof of the lower price.",
+    "policyUrl": "https://www.petsmart.com/help/returns-and-refunds-H0008b.html",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "If you find an identical, in-stock item at a lower price from a competitor, we’ll match it!",
+    "notes": "Competitors are defined by category, not named: direct sellers in pet specialty, grocery, pharmacy and big-box retail, in their stores or on their official websites. Stores also match PetSmart.com prices. Read live on 2026-12-20; undated."
+  },
+  {
+    "id": "petco",
+    "name": "Petco",
+    "categories": [
+      "pet"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": "https://www.petco.com/content/petco/PetcoStore/en_US/pet-services/help/petco-price-match-guarantee.html",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "On petco.com we'll match the online advertised price for these key competitors: chewy.com, petsmart.com, walmart.com, target.com, amazon.com, and jet.com.",
+    "notes": "Current policy unknown: petco.com blocked automated readers on 2026-12-20. The quote is from the Wayback capture of 2024-04-18 (possibly stale), which offered matching on petco.com orders only, by phone at 877-738-6742. Petco's policies page (Wayback 2026-11-26) has no price-match wording and says online and store prices may differ."
+  },
+  {
+    "id": "chewy",
+    "name": "Chewy",
+    "categories": [
+      "pet"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": null,
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": null,
+    "notes": "No price-match statement found; the Promotions section of Chewy's help center (read 2026-12-20) has no price-match article. Online-only. Its prices can count as a pet-specialty direct seller's at PetSmart."
+  },
+  {
+    "id": "kroger",
+    "name": "Kroger",
+    "categories": [
+      "grocery"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": null,
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": null,
+    "notes": "No statement on matching competitors' prices or ads found. kroger.com returned Access Denied on 2026-12-20, and its coupons FAQ (Wayback 2025-07-30) has no price-match wording. The Fred Meyer banner has its own policy (separate entry), covering Home, Apparel and Home Electronics only."
+  },
+  {
+    "id": "fred-meyer",
+    "name": "Fred Meyer (Kroger)",
+    "categories": [
+      "grocery",
+      "general merchandise"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [
+      {
+        "name": "Amazon",
+        "domain": "amazon.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "AutoZone",
+        "domain": "autozone.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Bass Pro Shops",
+        "domain": "basspro.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Bed Bath & Beyond",
+        "domain": "bedbathandbeyond.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Best Buy",
+        "domain": "bestbuy.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Barnes & Noble",
+        "domain": "barnesandnoble.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Dick's Sporting Goods",
+        "domain": "dickssportinggoods.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers; the page prints Dicksportinggoods.com"
+      },
+      {
+        "name": "Cabela's",
+        "domain": "cabelas.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers; the page prints Cabelas .com"
+      },
+      {
+        "name": "GameStop",
+        "domain": "gamestop.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "The Home Depot",
+        "domain": "homedepot.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "JCPenney",
+        "domain": "jcpenney.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers; the page prints JCpenny.com"
+      },
+      {
+        "name": "JOANN",
+        "domain": "joann.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Kmart",
+        "domain": "kmart.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Kohl's",
+        "domain": "kohls.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Lowe's",
+        "domain": "lowes.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Macy's",
+        "domain": "macys.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Michaels",
+        "domain": "michaels.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Newegg",
+        "domain": "newegg.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Office Depot",
+        "domain": "officedepot.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Sears",
+        "domain": "sears.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Staples",
+        "domain": "staples.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Target",
+        "domain": "target.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Walgreens",
+        "domain": "walgreens.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Walmart",
+        "domain": "walmart.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      },
+      {
+        "name": "Wayfair",
+        "domain": "wayfair.com",
+        "conditions": "Home, Apparel or Home Electronics items only; must ship to an address within 20 miles of the Fred Meyer store; no third-party sellers"
+      }
+    ],
+    "localCompetitorAds": true,
+    "excluded": [
+      "Food, Pet, Laundry Care, Cleaning, Paper Products, Natural Choices, Candy, Adult Beverage, Tobacco, Health & Beauty Care, Pharmacy, Books & Magazines and Greeting Card departments",
+      "Fred Meyer Jewelers, Fuel Centers and Seasonal Merchandise",
+      "third-party sellers on websites (e.g., Amazon, eBay, Google)",
+      "BOGO ads without a specific price",
+      "percent-off or dollars-off ads with no actual price",
+      "special-hours sale events (e.g., door busters)",
+      "loyalty offers or log-in-only website prices",
+      "voice-only deals",
+      "item bundles and free gift with purchase",
+      "must-buy minimum-purchase offers",
+      "promotional codes and instant rebates",
+      "limited quantity, out of stock, open-box, clearance, discontinued, refurbished or used items",
+      "outlet center membership or warehouse stores",
+      "rainchecks",
+      "pricing errors",
+      "items advertised from Thanksgiving week through the following week"
+    ],
+    "requirements": [
+      "identical available product in the Home, Apparel or Home Electronics departments",
+      "local competitor store within 20 miles, or an online competitor shipping within 20 miles",
+      "lower price still in effect at purchase",
+      "proof: current print ad, or the online price on the shopper's phone"
+    ],
+    "ownPriceDropWindowDays": 30,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": true,
+    "online": null,
+    "howToRequest": "Show proof to a Home, Apparel or Home Electronics associate, a cashier or the Customer Service Desk. Own price drop within 30 days: bring the original receipt.",
+    "policyUrl": "https://www.fredmeyer.com/pr/price-match-guarantee",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Starting August 19th, if our price or offer isn’t already the best one you see advertised, Fred Meyer is happy to match the price you find in a retail competitor's ad or online for an identical available product in our Home, Apparel or Home Electronics departments.",
+    "notes": "Read from the Wayback capture of 2025-09-15 (footer 2025); the start year is not stated and the program's status in December 2026 is unconfirmed. Food and pharmacy are excluded. Domains are corrected where the page misspells them."
+  },
+  {
+    "id": "publix",
+    "name": "Publix",
+    "categories": [
+      "grocery"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": "https://www.publix.com/savings/coupon-policy",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Manufacturer coupons, Publix coupons, Internet coupons, and coupons from nearby competitors (a list of which are posted at each Publix store).",
+    "notes": "No price-match or ad-match statement found. Accepts paper coupons from nearby competitors on a list posted in each store, including competitors' BOGO and buy-one-get-two-free coupons for identical items (competitor-coupons FAQ, metadata dated 2024-11-11). No coupons on phones; at most a manufacturer coupon plus one Publix or competitor coupon per item; no competitor pharmacy coupons for prescriptions."
+  },
+  {
+    "id": "h-e-b",
+    "name": "H-E-B",
+    "categories": [
+      "grocery"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": false,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": "https://www.heb.com/terms",
+    "policyUpdated": "2024-08-08",
+    "checked": "2026-12-20",
+    "quote": "Prices at physical H-E-B stores or on other sites or services may vary from the prices listed on the Service, and these stores will have no obligation to honor or match such prices if an order has not been placed on the Service or if a promotion does not apply.",
+    "notes": "No statement on matching competitors found; heb.com blocked automated readers (Incapsula) on 2026-12-20. Terms read from the Wayback capture of 2026-12-04; effective date 2024-08-08, possibly stale."
+  },
+  {
+    "id": "albertsons-safeway",
+    "name": "Albertsons / Safeway",
+    "categories": [
+      "grocery"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": "https://www.safeway.com/foru/coupon-policy.html",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "We will accept only coupons issued by Us or the manufacturer of the relevant product.",
+    "notes": "No price-match statement found. The coupon policy covers all Albertsons Companies banner grocery stores; manufacturer coupons showing another grocer's logo are refused unless for the exact item sold at the store; rainchecks expire after 30 days. Safeway's for U FAQ says checkout honors the lowest price when a sale beats a shopper's personal price."
+  },
+  {
+    "id": "meijer",
+    "name": "Meijer",
+    "categories": [
+      "grocery",
+      "general merchandise"
+    ],
+    "matchesCompetitors": false,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [],
+    "localCompetitorAds": false,
+    "excluded": [
+      "competitors' prices, promotions and ad offers",
+      "(own price adjustment) special event days, limited quantities, mail-in rebate offers, supplemental ads, Black Friday ads and gift card promotions",
+      "(own price adjustment) alcohol",
+      "Marketplace products on meijer.com"
+    ],
+    "requirements": [
+      "(own price adjustment) item goes on sale in the Meijer weekly ad within 10 days of purchase",
+      "receipt"
+    ],
+    "ownPriceDropWindowDays": 10,
+    "competitorPriceDropWindowDays": null,
+    "limits": "Meijer may limit quantities and timeframes for price adjustments.",
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": "Own price adjustment: bring the receipt to the Service Desk; the difference is refunded to the original form of payment.",
+    "policyUrl": "https://help.meijer.com/csp?id=kb_article_view&sysparm_article=KB0016274",
+    "policyUpdated": "2026-12-15",
+    "checked": "2026-12-20",
+    "quote": "In order to maintain our prices, Meijer does not match prices, promotions or other offers in ads from competitors.",
+    "notes": "Refunds the difference when Meijer's own weekly ad lowers the price within 10 days. Marketplace products on meijer.com are not eligible for price matching (shopping terms, last updated October 2026)."
+  },
+  {
+    "id": "aldi",
+    "name": "Aldi",
+    "categories": [
+      "grocery"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": null,
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": null,
+    "notes": "No ALDI US price-match statement found (the help.aldi.us FAQ index did not render; aldi.us/help is the Instacart help center). The refunds page says only that the Twice as Nice Guarantee may apply to in-store purchases."
+  },
+  {
+    "id": "food-lion",
+    "name": "Food Lion",
+    "categories": [
+      "grocery"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": null,
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": null,
+    "notes": "Not determined: foodlion.com showed a blank page in the browser and refused curl on 2026-12-20, and the Wayback capture of its policies-and-guarantees page (2025-08-04) holds no text."
+  },
+  {
+    "id": "walgreens",
+    "name": "Walgreens",
+    "categories": [
+      "pharmacy"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": true,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": [
+      "online sale or promotional offers",
+      "internet search engine pricing",
+      "typographical errors",
+      "previous days' pricing",
+      "contact lenses, photo, pharmacy and health services"
+    ],
+    "requirements": [
+      "Walgreens.com regular price only",
+      "identical in brand name, description, size, weight, color, quantity and model number",
+      "a Walgreens team member validates the price; screenshots and printouts are not accepted"
+    ],
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": "One price-match transaction per customer per day; stores may limit price adjustments per transaction; no rain checks if out of stock.",
+    "holiday2026": null,
+    "inStore": true,
+    "online": null,
+    "howToRequest": "In store, on request; a team member checks the Walgreens.com regular price.",
+    "policyUrl": "https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Upon request, Walgreens stores will price match to Walgreens.com regular price.",
+    "notes": "No statement on matching competitors. Read live on 2026-12-20; undated."
+  },
+  {
+    "id": "cvs",
+    "name": "CVS",
+    "categories": [
+      "pharmacy"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": "https://www.cvs.com/retail/help/help-subtopic-store-customer-service",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "CVS/pharmacy does accept competitor coupon and transfer offers; however, matching or providing incentive for an automatic refill program is strictly prohibited.",
+    "notes": "No price-match statement found. The quote answers a question about pharmacy coupons: it covers competitors' pharmacy coupons and prescription-transfer offers, not front-store prices. Read from the Wayback capture of 2026-11-01."
+  },
+  {
+    "id": "ulta-beauty",
+    "name": "Ulta Beauty",
+    "categories": [
+      "beauty"
+    ],
+    "matchesCompetitors": false,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [],
+    "localCompetitorAds": false,
+    "excluded": [
+      "other retailers' prices",
+      "prior purchases"
+    ],
+    "requirements": null,
+    "ownPriceDropWindowDays": 0,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": "https://www.ulta.com/guestservices/faq?a=Does-Ulta-price-match---id--JlMmnLE9TfWY7Qx72XrCHw",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "At this time Ulta does not price match prior purchases or other retailers.",
+    "notes": "No competitor match and no adjustment on past purchases. Read live on 2026-12-20; undated."
+  },
+  {
+    "id": "michaels",
+    "name": "Michaels",
+    "categories": [
+      "craft"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": true,
+    "onlineCompetitors": [
+      {
+        "name": "At Home",
+        "domain": "athome.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "Hobby Lobby",
+        "domain": "hobbylobby.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "The Home Depot",
+        "domain": "homedepot.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "Kohl's",
+        "domain": "kohls.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "Lowe's",
+        "domain": "lowes.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "Office Depot",
+        "domain": "officedepot.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "Popshelf",
+        "domain": "popshelf.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "Staples",
+        "domain": "staples.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "Target",
+        "domain": "target.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      },
+      {
+        "name": "Walmart",
+        "domain": "walmart.com",
+        "conditions": "Michaels.com orders only, within 7 days of purchase; identical item in stock at the competitor; no third-party sellers"
+      }
+    ],
+    "localCompetitorAds": false,
+    "excluded": [
+      "competitors' prices for in-store purchases",
+      "volume or wholesale pricing, including membership-based wholesalers",
+      "technology products (including sewing machines)",
+      "clearance, closeout, liquidation, special buys, doorbusters, reward club, damaged, used, open package, refurbished or pre-owned items",
+      "storewide or unspecific offers and log-in-only website prices",
+      "pricing or typographical errors",
+      "limited time or quantity offers and daily deals",
+      "coupon, gift card, rebate and mail-in offers",
+      "free offers, gift-with-purchase and bundle offers",
+      "third-party sellers, including on Michaels.com",
+      "reverse-bid or auction pricing",
+      "classes and parties",
+      "competitors that are out of stock"
+    ],
+    "requirements": [
+      "identical item: brand name, size, weight, color, quantity and model number",
+      "in store: item in stock and available on Michaels.com when the match is requested",
+      "in store: tell the Team Member the price at checkout"
+    ],
+    "ownPriceDropWindowDays": 7,
+    "competitorPriceDropWindowDays": 7,
+    "limits": "One per customer, per item, per day; no rainchecks for out-of-stock items; other coupons can't be stacked on a matched price; some matches need manager approval.",
+    "holiday2026": null,
+    "inStore": true,
+    "online": true,
+    "howToRequest": "In store: tell the Team Member the Michaels.com price at checkout. Michaels.com orders: call Customer Service at 1-800-642-4235 within 7 days; stores can't adjust online orders.",
+    "policyUrl": "https://www.michaels.com/coupon-policy-and-price-guarantee",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "We're sorry, for in store purchases we do not match competitors' online or in store prices.",
+    "notes": "Stores match only Michaels.com prices. Competitor prices, and later Michaels.com or Michaels ad prices, are matched only on Michaels.com orders, within 7 days; the window fields apply to those orders. Read live on 2026-12-20; undated."
+  },
+  {
+    "id": "hobby-lobby",
+    "name": "Hobby Lobby",
+    "categories": [
+      "craft"
+    ],
+    "matchesCompetitors": false,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [],
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": false,
+    "howToRequest": null,
+    "policyUrl": "https://www.hobbylobby.com/customer-service/privacy-terms",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "The Site does not have a price match guarantee.",
+    "notes": "The statement is in the website Terms of Use, which cover hobbylobby.com and Hobby Lobby's apps and online services; no separate statement for stores was found. The Terms are undated."
+  },
+  {
+    "id": "toys-r-us",
+    "name": "Toys“R”Us",
+    "categories": [
+      "toy/baby"
+    ],
+    "matchesCompetitors": false,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [],
+    "localCompetitorAds": false,
+    "excluded": [
+      "competitors' prices",
+      "(own price adjustment) orders placed with a promotion code"
+    ],
+    "requirements": [
+      "(own price adjustment) item further reduced on ToysRUs.com within 10 days of purchase",
+      "original purchase made without a promotion code",
+      "request submitted directly by the customer, not through apps or third parties"
+    ],
+    "ownPriceDropWindowDays": 10,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": false,
+    "howToRequest": "Price adjustment: the customer requests it directly, through the link in the help center's price-adjustment article; requests through apps or third parties are refused. The difference is refunded to the original form of payment.",
+    "policyUrl": "https://www.toysrus.com/pages/help-center",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Price adjustments are valid for ToysRUs.com prices only and cannot be adjusted to price match competitors.",
+    "notes": "US stores are inside every Macy's; ToysRUs.com and macys.com prices are set separately, and in-store pricing rules are presumably Macy's. The American Dream flagship is independently operated. Help-center articles show only Updated a year ago. The app must not file adjustment requests for shoppers."
+  },
+  {
+    "id": "buybuy-baby",
+    "name": "buybuy BABY",
+    "categories": [
+      "toy/baby"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": false,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": "https://help.bedbathandbeyond.com/help/s/article/Price-Changes",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "We do not price match with competitor retailers at this time.",
+    "notes": "Pages conflict: the buybuy BABY FAQ (https://help.buybuybaby.com/bbbabyhelp/s/article/buybuy-BABY-FAQs-baby, dated 2025-09-17) says it offers a price match guarantee under its price match policy, while the undated Bed Bath & Beyond help article that serves the shared Beyond Inc. site says it does not price match competitors. Online-only since the brand transition to Beyond Inc. on 3/17/25; no stores."
+  },
+  {
+    "id": "autozone",
+    "name": "AutoZone",
+    "categories": [
+      "auto parts"
+    ],
+    "matchesCompetitors": null,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": null,
+    "localCompetitorAds": null,
+    "excluded": null,
+    "requirements": null,
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": null,
+    "online": null,
+    "howToRequest": null,
+    "policyUrl": null,
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": null,
+    "notes": "No statement found: the FAQ page (Wayback 2026-05-02) has no price-match wording, autozone.com refused curl, a web search found only SEC filings and a terms page, and the Wayback index has no captures at /lp/price-match or /lp/pricematch."
+  },
+  {
+    "id": "oreilly-auto-parts",
+    "name": "O'Reilly Auto Parts",
+    "categories": [
+      "auto parts"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [],
+    "localCompetitorAds": true,
+    "excluded": [
+      "online-only retailers",
+      "clearance, refurbished, closeout and special order items"
+    ],
+    "requirements": [
+      "nearby brick-and-mortar competitor",
+      "identical item",
+      "in stock",
+      "current proof of price"
+    ],
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": null,
+    "holiday2026": null,
+    "inStore": true,
+    "online": null,
+    "howToRequest": "At an O'Reilly store, with current proof of the competitor's price.",
+    "policyUrl": "https://www.oreillyauto.com/coupons-promotions-faq",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Our retail locations offer a low price guarantee, meaning we will price match qualifying prices from nearby brick-and-mortar competitors on identical, in-stock items with current proof of price.",
+    "notes": "Prices may differ between O'Reilly stores and oreillyauto.com. Nearby is not defined. Read from the Wayback capture of 2026-08-17."
+  },
+  {
+    "id": "advance-auto-parts",
+    "name": "Advance Auto Parts",
+    "categories": [
+      "auto parts"
+    ],
+    "matchesCompetitors": true,
+    "matchesOwnOnline": null,
+    "onlineCompetitors": [],
+    "localCompetitorAds": true,
+    "excluded": [
+      "clearance, flash sales, catalog, discontinued, damaged, used, refurbished, open-package or liquidation items",
+      "mail-in offers and instant rebates",
+      "internet auction sites (e.g., eBay) and non-professional independent websites",
+      "third-party resellers on Amazon",
+      "sellers that sell primarily or only online (e.g., Rock Auto, Amazon, Walmart Marketplace)",
+      "paid membership club or loyalty prices",
+      "Buy one, get one ads without the retail price",
+      "wholesale or tax-exempt prices",
+      "items with a free gift card offer",
+      "engines, transmissions and commercial heavy-use products",
+      "commodity items facing global supply constraints (e.g., motor oil)",
+      "another Advance Auto Parts store's price"
+    ],
+    "requirements": [
+      "valid, published price from a direct competitor",
+      "same item",
+      "approved by an Advance Auto Parts team member"
+    ],
+    "ownPriceDropWindowDays": null,
+    "competitorPriceDropWindowDays": null,
+    "limits": "At Advance's discretion and all determinations are final; no other discounts, coupons, promotion codes or Advance Rewards once a match is approved.",
+    "holiday2026": null,
+    "inStore": true,
+    "online": null,
+    "howToRequest": "In store, through an Advance Auto Parts team member.",
+    "policyUrl": "https://shop.advanceautoparts.com/o/pricingpolicy",
+    "policyUpdated": null,
+    "checked": "2026-12-20",
+    "quote": "Advance Auto Parts will price match most of its direct competitors on valid, published prices offered for the same items, subject to the exclusions below.",
+    "notes": "Direct competitors are not named; online-only sellers such as Rock Auto and Amazon are excluded. Read from the Wayback capture of 2026-07-22."
+  }
+]
