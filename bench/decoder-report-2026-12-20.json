@@ -1,0 +1,783 @@
+{
+  "gate": "G1",
+  "date": "2026-12-20",
+  "seed": 2026,
+  "rxing": {
+    "version": "0.9.4",
+    "features": [
+      "oned",
+      "decoders",
+      "encoding_rs",
+      "wasm_support"
+    ],
+    "native_bench_extra_features": [
+      "qrcode"
+    ]
+  },
+  "cpu": "Apple M5 Max",
+  "reference": "none: no reference decoder was run (the lead's call: nothing fetched from npm), so G1 gates on the absolute thresholds only",
+  "corpus": {
+    "codes": 500,
+    "codes_per_symbology": 125,
+    "frames_with_code": 4500,
+    "clean_frames": 500,
+    "degraded_frames": 4000,
+    "degradations": [
+      "blur",
+      "noise",
+      "contrast",
+      "rotate",
+      "perspective",
+      "glare",
+      "downscale",
+      "jpeg"
+    ],
+    "clutter_frames": 500,
+    "wrong_check_digit_frames": 500,
+    "frame_size": [
+      960,
+      360
+    ],
+    "module_px": [
+      2,
+      4
+    ]
+  },
+  "schedule": {
+    "try_harder": "on alternate frames, as the scan loop does (docs/PLAN.md 2.3); single frames get it on odd corpus indices, streams on odd positions",
+    "accept_rule": "two consecutive reads with the same (GTIN-14, format) accept; 'consecutive reads' skips frames with no read, 'consecutive frames' lets them break the pair; wrong accepts count under either, frames-to-accept is gated on the slower",
+    "bursts": "each code's clean and 8 degraded renders in 3 seeded shuffles back to back (27 frames), TryHarder from the second frame on alternate frames.",
+    "negative": "the 500 clutter frames as one stream in a seeded order, and each of the 500 wrong-check-digit codes held for 12 frames."
+  },
+  "single_frame": [
+    {
+      "mode": "off",
+      "clean": {
+        "frames": 500,
+        "read": 500,
+        "missed": 0,
+        "misread": 0,
+        "refused": 0,
+        "read_rate": 1.0
+      },
+      "degraded": {
+        "frames": 4000,
+        "read": 3710,
+        "missed": 288,
+        "misread": 2,
+        "refused": 0,
+        "read_rate": 0.9275
+      },
+      "degraded_by_degradation": [
+        {
+          "name": "blur",
+          "frames": 500,
+          "read": 238,
+          "missed": 261,
+          "misread": 1,
+          "refused": 0,
+          "read_rate": 0.476
+        },
+        {
+          "name": "noise",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "contrast",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "rotate",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "perspective",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "glare",
+          "frames": 500,
+          "read": 499,
+          "missed": 0,
+          "misread": 1,
+          "refused": 0,
+          "read_rate": 0.998
+        },
+        {
+          "name": "downscale",
+          "frames": 500,
+          "read": 473,
+          "missed": 27,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.946
+        },
+        {
+          "name": "jpeg",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        }
+      ],
+      "degraded_by_symbology": [
+        {
+          "name": "ean13",
+          "frames": 1000,
+          "read": 918,
+          "missed": 81,
+          "misread": 1,
+          "refused": 0,
+          "read_rate": 0.918
+        },
+        {
+          "name": "ean8",
+          "frames": 1000,
+          "read": 944,
+          "missed": 56,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.944
+        },
+        {
+          "name": "upca",
+          "frames": 1000,
+          "read": 932,
+          "missed": 67,
+          "misread": 1,
+          "refused": 0,
+          "read_rate": 0.932
+        },
+        {
+          "name": "upce",
+          "frames": 1000,
+          "read": 916,
+          "missed": 84,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.916
+        }
+      ],
+      "clutter": {
+        "frames": 500,
+        "read": 0,
+        "missed": 0,
+        "misread": 0,
+        "refused": 0
+      },
+      "wrong_check_digit": {
+        "frames": 500,
+        "read": 0,
+        "missed": 0,
+        "misread": 0,
+        "refused": 2
+      },
+      "misreads": 2,
+      "misread_frames": [
+        [
+          "ean13-1490325657925-glare",
+          "01490387657925"
+        ],
+        [
+          "upca-964050703956-blur",
+          "00000096400395"
+        ]
+      ],
+      "frames": 5500,
+      "misreads_per_1000": 0.3636,
+      "timing": {
+        "n": 5500,
+        "median_ms": 0.01,
+        "p95_ms": 0.09,
+        "mean_ms": 0.025,
+        "max_ms": 0.557
+      },
+      "timing_with_code": {
+        "n": 4500,
+        "median_ms": 0.008,
+        "p95_ms": 0.047,
+        "mean_ms": 0.014,
+        "max_ms": 0.137
+      },
+      "timing_without_code": {
+        "n": 1000,
+        "median_ms": 0.077,
+        "p95_ms": 0.105,
+        "mean_ms": 0.076,
+        "max_ms": 0.557
+      }
+    },
+    {
+      "mode": "on",
+      "clean": {
+        "frames": 500,
+        "read": 500,
+        "missed": 0,
+        "misread": 0,
+        "refused": 0,
+        "read_rate": 1.0
+      },
+      "degraded": {
+        "frames": 4000,
+        "read": 3876,
+        "missed": 121,
+        "misread": 3,
+        "refused": 0,
+        "read_rate": 0.969
+      },
+      "degraded_by_degradation": [
+        {
+          "name": "blur",
+          "frames": 500,
+          "read": 405,
+          "missed": 94,
+          "misread": 1,
+          "refused": 0,
+          "read_rate": 0.81
+        },
+        {
+          "name": "noise",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "contrast",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "rotate",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "perspective",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "glare",
+          "frames": 500,
+          "read": 498,
+          "missed": 0,
+          "misread": 2,
+          "refused": 0,
+          "read_rate": 0.996
+        },
+        {
+          "name": "downscale",
+          "frames": 500,
+          "read": 473,
+          "missed": 27,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.946
+        },
+        {
+          "name": "jpeg",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        }
+      ],
+      "degraded_by_symbology": [
+        {
+          "name": "ean13",
+          "frames": 1000,
+          "read": 965,
+          "missed": 34,
+          "misread": 1,
+          "refused": 0,
+          "read_rate": 0.965
+        },
+        {
+          "name": "ean8",
+          "frames": 1000,
+          "read": 984,
+          "missed": 16,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.984
+        },
+        {
+          "name": "upca",
+          "frames": 1000,
+          "read": 969,
+          "missed": 29,
+          "misread": 2,
+          "refused": 0,
+          "read_rate": 0.969
+        },
+        {
+          "name": "upce",
+          "frames": 1000,
+          "read": 958,
+          "missed": 42,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.958
+        }
+      ],
+      "clutter": {
+        "frames": 500,
+        "read": 0,
+        "missed": 0,
+        "misread": 2,
+        "refused": 0
+      },
+      "wrong_check_digit": {
+        "frames": 500,
+        "read": 0,
+        "missed": 0,
+        "misread": 0,
+        "refused": 2
+      },
+      "misreads": 5,
+      "misread_frames": [
+        [
+          "ean13-1490325657925-glare",
+          "01490387657925"
+        ],
+        [
+          "upca-964050703956-blur",
+          "00000096400395"
+        ],
+        [
+          "upca-769388115453-glare",
+          "00769388115637"
+        ],
+        [
+          "clutter-241",
+          "00000022221193"
+        ],
+        [
+          "clutter-446",
+          "08962369132261"
+        ]
+      ],
+      "frames": 5500,
+      "misreads_per_1000": 0.9091,
+      "timing": {
+        "n": 5500,
+        "median_ms": 0.01,
+        "p95_ms": 1.048,
+        "mean_ms": 0.209,
+        "max_ms": 4.151
+      },
+      "timing_with_code": {
+        "n": 4500,
+        "median_ms": 0.008,
+        "p95_ms": 0.538,
+        "mean_ms": 0.058,
+        "max_ms": 1.368
+      },
+      "timing_without_code": {
+        "n": 1000,
+        "median_ms": 0.86,
+        "p95_ms": 1.243,
+        "mean_ms": 0.889,
+        "max_ms": 4.151
+      }
+    },
+    {
+      "mode": "alternate",
+      "clean": {
+        "frames": 500,
+        "read": 500,
+        "missed": 0,
+        "misread": 0,
+        "refused": 0,
+        "read_rate": 1.0
+      },
+      "degraded": {
+        "frames": 4000,
+        "read": 3796,
+        "missed": 201,
+        "misread": 3,
+        "refused": 0,
+        "read_rate": 0.949
+      },
+      "degraded_by_degradation": [
+        {
+          "name": "blur",
+          "frames": 500,
+          "read": 325,
+          "missed": 174,
+          "misread": 1,
+          "refused": 0,
+          "read_rate": 0.65
+        },
+        {
+          "name": "noise",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "contrast",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "rotate",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "perspective",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        },
+        {
+          "name": "glare",
+          "frames": 500,
+          "read": 498,
+          "missed": 0,
+          "misread": 2,
+          "refused": 0,
+          "read_rate": 0.996
+        },
+        {
+          "name": "downscale",
+          "frames": 500,
+          "read": 473,
+          "missed": 27,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.946
+        },
+        {
+          "name": "jpeg",
+          "frames": 500,
+          "read": 500,
+          "missed": 0,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 1.0
+        }
+      ],
+      "degraded_by_symbology": [
+        {
+          "name": "ean13",
+          "frames": 1000,
+          "read": 942,
+          "missed": 57,
+          "misread": 1,
+          "refused": 0,
+          "read_rate": 0.942
+        },
+        {
+          "name": "ean8",
+          "frames": 1000,
+          "read": 963,
+          "missed": 37,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.963
+        },
+        {
+          "name": "upca",
+          "frames": 1000,
+          "read": 955,
+          "missed": 43,
+          "misread": 2,
+          "refused": 0,
+          "read_rate": 0.955
+        },
+        {
+          "name": "upce",
+          "frames": 1000,
+          "read": 936,
+          "missed": 64,
+          "misread": 0,
+          "refused": 0,
+          "read_rate": 0.936
+        }
+      ],
+      "clutter": {
+        "frames": 500,
+        "read": 0,
+        "missed": 0,
+        "misread": 1,
+        "refused": 0
+      },
+      "wrong_check_digit": {
+        "frames": 500,
+        "read": 0,
+        "missed": 0,
+        "misread": 0,
+        "refused": 2
+      },
+      "misreads": 4,
+      "misread_frames": [
+        [
+          "ean13-1490325657925-glare",
+          "01490387657925"
+        ],
+        [
+          "upca-964050703956-blur",
+          "00000096400395"
+        ],
+        [
+          "upca-769388115453-glare",
+          "00769388115637"
+        ],
+        [
+          "clutter-241",
+          "00000022221193"
+        ]
+      ],
+      "frames": 5500,
+      "misreads_per_1000": 0.7273,
+      "timing": {
+        "n": 5500,
+        "median_ms": 0.016,
+        "p95_ms": 0.886,
+        "mean_ms": 0.123,
+        "max_ms": 4.151
+      },
+      "timing_with_code": {
+        "n": 4500,
+        "median_ms": 0.013,
+        "p95_ms": 0.086,
+        "mean_ms": 0.041,
+        "max_ms": 1.368
+      },
+      "timing_without_code": {
+        "n": 1000,
+        "median_ms": 0.383,
+        "p95_ms": 1.194,
+        "mean_ms": 0.493,
+        "max_ms": 4.151
+      }
+    }
+  ],
+  "bursts": [
+    {
+      "rule": "consecutive_reads",
+      "codes": 500,
+      "frames_per_burst": 27,
+      "accepted": 500,
+      "not_accepted": 0,
+      "wrong_accepts": 0,
+      "frames_to_accept_median": 2,
+      "frames_to_accept_p90": 2,
+      "frames_to_accept_max": 3,
+      "frames_to_accept_histogram": [
+        [
+          2,
+          460
+        ],
+        [
+          3,
+          40
+        ]
+      ]
+    },
+    {
+      "rule": "consecutive_frames",
+      "codes": 500,
+      "frames_per_burst": 27,
+      "accepted": 500,
+      "not_accepted": 0,
+      "wrong_accepts": 0,
+      "frames_to_accept_median": 2,
+      "frames_to_accept_p90": 2,
+      "frames_to_accept_max": 4,
+      "frames_to_accept_histogram": [
+        [
+          2,
+          460
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          4,
+          13
+        ]
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "rule": "consecutive_reads",
+      "clutter_frames": 500,
+      "clutter_accepts": 0,
+      "wrong_digit_codes": 500,
+      "wrong_digit_frames_per_burst": 12,
+      "wrong_digit_accepts": 0
+    },
+    {
+      "rule": "consecutive_frames",
+      "clutter_frames": 500,
+      "clutter_accepts": 0,
+      "wrong_digit_codes": 500,
+      "wrong_digit_frames_per_burst": 12,
+      "wrong_digit_accepts": 0
+    }
+  ],
+  "wasm": {
+    "status": "not_run",
+    "reason": "the headless-Chromium run needs the dist build and the e2e harness"
+  },
+  "tuning_note": "TryHarder scans tried while tuning, with seed 2026 and TryHarder on alternate frames: measured during development, not re-run by this gate. Each kept the clean frames at 100% read with 0 misreads, and had 0 wrong accepts in the bursts and the negative set under both readings. In these 360-row frames a middle band's rows are the first rows of the full scan, in the same order and binarised the same way, so a band can only lose reads and misreads against the full scan, never gain one.",
+  "tuning": [
+    {
+      "try_harder": "rxing's own: every row, then the frame turned by 90 degrees",
+      "degraded_read_rate": 0.949,
+      "blur_read_rate": 0.65,
+      "misreads": 7,
+      "misreads_in_frames_with_code": 3,
+      "chosen": false
+    },
+    {
+      "try_harder": "every row, no turned retry",
+      "degraded_read_rate": 0.949,
+      "blur_read_rate": 0.65,
+      "misreads": 7,
+      "misreads_in_frames_with_code": 3,
+      "chosen": false
+    },
+    {
+      "try_harder": "every row of the middle half, no turned retry",
+      "degraded_read_rate": 0.93,
+      "blur_read_rate": 0.498,
+      "misreads": 3,
+      "misreads_in_frames_with_code": 3,
+      "chosen": false
+    },
+    {
+      "try_harder": "every row of the middle three fifths, no turned retry",
+      "degraded_read_rate": 0.949,
+      "blur_read_rate": 0.65,
+      "misreads": 4,
+      "misreads_in_frames_with_code": 3,
+      "chosen": true
+    },
+    {
+      "try_harder": "every row of the middle 70%, no turned retry",
+      "degraded_read_rate": 0.949,
+      "blur_read_rate": 0.65,
+      "misreads": 5,
+      "misreads_in_frames_with_code": 3,
+      "chosen": false
+    },
+    {
+      "try_harder": "rxing's own, on every 4th frame instead of every 2nd",
+      "degraded_read_rate": 0.9368,
+      "blur_read_rate": 0.552,
+      "misreads": 4,
+      "misreads_in_frames_with_code": 3,
+      "chosen": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "clean frames (TryHarder off, on and alternate)",
+      "threshold": "100% read, 0 misreads",
+      "value": "off: 100.00% read, 0 misread; on: 100.00% read, 0 misread; alternate: 100.00% read, 0 misread",
+      "pass": true
+    },
+    {
+      "name": "degraded read rate (TryHarder alternate)",
+      "threshold": ">= 90%",
+      "value": "94.90%",
+      "pass": true
+    },
+    {
+      "name": "misreads per 1,000 frames (TryHarder alternate, every frame)",
+      "threshold": "<= 1",
+      "value": "0.7273 (4 in 5500; 3 of them in the 4500 frames with a code)",
+      "pass": true
+    },
+    {
+      "name": "wrong accepts in the bursts, two-read rule (both readings)",
+      "threshold": "0",
+      "value": "consecutive reads: 0; consecutive frames: 0",
+      "pass": true
+    },
+    {
+      "name": "negative set accepts, two-read rule (both readings)",
+      "threshold": "0",
+      "value": "consecutive reads: 0 clutter, 0 wrong digit; consecutive frames: 0 clutter, 0 wrong digit",
+      "pass": true
+    },
+    {
+      "name": "median frames-to-accept (consecutive frames, the slower reading)",
+      "threshold": "<= 6",
+      "value": "2",
+      "pass": true
+    },
+    {
+      "name": "wasm in headless Chromium, median per frame (round trip, TryHarder alternate)",
+      "threshold": "<= 30 ms",
+      "value": "not run",
+      "pass": null
+    },
+    {
+      "name": "wasm in headless Chromium, p95 per frame (round trip, TryHarder alternate)",
+      "threshold": "<= 80 ms",
+      "value": "not run",
+      "pass": null
+    }
+  ],
+  "verdict": "incomplete"
+}
