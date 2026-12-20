@@ -5,7 +5,8 @@
 //! to skip the headless-Chromium part. That part needs the site built first
 //! (`cargo xtask dist`; `PMS_DIST` picks another build, as for pms-e2e) and
 //! the headless shell (`PMS_CHROME`, as for pms-e2e). Exit status 0 when the
-//! gate passes, 1 when it fails or is incomplete, 2 on a usage or run error.
+//! gate passes (with `--native-only`: when no native check fails), 1 when it
+//! fails or is incomplete, 2 on a usage or run error.
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -85,7 +86,7 @@ fn main() -> ExitCode {
         let total = pms_bench::wasm::sample().len();
         let progress = |done: usize| eprintln!("pms-bench: wasm: {done} of {total} frames");
         match pms_bench::wasm::run(a.seed, &pms_e2e::dist_dir(), progress) {
-            Ok(run) => Wasm::Run(run),
+            Ok(run) => Wasm::Run(Box::new(run)),
             Err(e) => {
                 eprintln!("pms-bench: the wasm run failed: {e}");
                 Wasm::NotRun {
@@ -118,7 +119,8 @@ fn main() -> ExitCode {
         );
     }
     println!("G1 verdict: {}", report.verdict);
-    if report.verdict == "pass" {
+    let failed = report.checks.iter().any(|c| c.pass == Some(false));
+    if report.verdict == "pass" || (a.native_only && !failed) {
         ExitCode::SUCCESS
     } else {
         ExitCode::from(1)

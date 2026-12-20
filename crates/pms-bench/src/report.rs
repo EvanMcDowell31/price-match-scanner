@@ -33,7 +33,7 @@ pub struct Rxing {
 #[serde(tag = "status", rename_all = "snake_case")]
 pub enum Wasm {
     NotRun { reason: String },
-    Run(WasmRun),
+    Run(Box<WasmRun>),
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -56,7 +56,11 @@ pub struct WasmRun {
     /// Replies equal to the native result for the same frame and mode.
     pub same_as_native: usize,
     pub differ_from_native: Vec<String>,
-    /// Error replies, and errors the page logged.
+    /// After "ready": "ping" came back as "ping", and another string got
+    /// this error reply with id NaN (`None`: it didn't).
+    pub ping: bool,
+    pub other_string_reply: Option<String>,
+    /// Error replies, protocol misses, and errors the page logged.
     pub errors: Vec<String>,
 }
 
@@ -433,7 +437,8 @@ pub fn markdown(r: &Report) -> String {
                  just before `postMessage` of the bitmap to the reply, timed in the page with \
                  `performance.now()`, which steps by 0.1 ms in a page that isn't cross-origin \
                  isolated; worker: the reply's `ms`. Replies equal to the native \
-                 decoder's: {} of {}; errors: {}.\n\n| TryHarder | Round-trip median | p95 | \
+                 decoder's: {} of {}; errors: {}. Protocol: \"ready\" came; \"ping\" {}; \
+                 another string {}.\n\n| TryHarder | Round-trip median | p95 | \
                  max | Worker median | p95 |\n|---|---|---|---|---|---|\n",
                 w.browser,
                 w.decoder_wasm,
@@ -443,7 +448,16 @@ pub fn markdown(r: &Report) -> String {
                 w.requests,
                 w.same_as_native,
                 w.requests,
-                w.errors.len()
+                w.errors.len(),
+                if w.ping {
+                    "came back as \"ping\""
+                } else {
+                    "**did not come back**"
+                },
+                w.other_string_reply.as_ref().map_or_else(
+                    || "**did not get an error reply**".to_owned(),
+                    |e| format!("got the error reply \"{e}\" with id NaN")
+                ),
             ));
             for t in &w.round_trip {
                 let wk = w.worker.iter().find(|x| x.name == t.name);

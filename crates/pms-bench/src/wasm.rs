@@ -33,6 +33,7 @@ const PAGE_HTML: &str = "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"ut
 <title>pms-bench</title>\n<p>Decoder gate G1: the worker in headless Chromium.</p>\n</html>\n";
 
 /// Starts the worker and waits for its "ready", then defines
+/// `pmsBench.protocol()`, which sends "ping" and another string, and
 /// `pmsBench.batch(frames)`: for each frame, fetch its grey bytes, make an
 /// `ImageData`, and for each TryHarder value in `order` make an
 /// `ImageBitmap`, post it (transferred) and wait for the reply. The round
@@ -51,8 +52,9 @@ const SETUP: &str = r#"(async () => {
     worker.onmessage = (event) => {
       const now = performance.now();
       if (event.data === "ready") { resolve(); return; }
-      const waiting = pending.get(event.data.id);
-      if (waiting) { pending.delete(event.data.id); waiting.resolve({ now, reply: event.data }); }
+      const key = typeof event.data === "string" ? event.data : event.data.id;
+      const waiting = pending.get(key);
+      if (waiting) { pending.delete(key); waiting.resolve({ now, reply: event.data }); }
     };
   });
   let nextId = 1;
@@ -86,7 +88,24 @@ const SETUP: &str = r#"(async () => {
       error: typeof reply.error === "string" ? reply.error : null,
     };
   }
+  function answer(key, message) {
+    if (failed) throw failed;
+    const got = new Promise((resolve, reject) => pending.set(key, { resolve, reject }));
+    worker.postMessage(message);
+    const late = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error(`no reply to ${JSON.stringify(message)}`)), 5000));
+    return Promise.race([got, late]);
+  }
   window.pmsBench = {
+    async protocol() {
+      const ping = (await answer("ping", "ping")).reply;
+      // Another string is a malformed request: an error reply with id NaN.
+      const other = (await answer(NaN, "hello")).reply;
+      return {
+        ping: ping === "ping",
+        otherString: Number.isNaN(other.id) && typeof other.error === "string" ? other.error : null,
+      };
+    },
     async batch(frames) {
       const out = [];
       for (const frame of frames) {
@@ -124,6 +143,15 @@ struct PageResult {
     text: Option<String>,
     symbology: Option<String>,
     error: Option<String>,
+}
+
+/// What the worker answered to "ping" and to another string.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ProtocolCheck {
+    ping: bool,
+    /// The error reply's text, when it came with id NaN.
+    other_string: Option<String>,
 }
 
 /// A temp folder, deleted on drop.
@@ -197,8 +225,12 @@ pub fn run(seed: u64, dist: &Path, progress: impl FnMut(usize)) -> Result<WasmRu
         .enable_all()
         .build()
         .map_err(|e| e.to_string())?;
-    let (browser, results, problems) =
-        runtime.block_on(in_browser(&dir.0, &frames, &warmup, progress))?;
+    let Driven {
+        browser,
+        protocol,
+        results,
+        problems,
+    } = runtime.block_on(in_browser(&dir.0, &frames, &warmup, progress))?;
 
     let mut run = WasmRun {
         browser,
@@ -216,8 +248,18 @@ pub fn run(seed: u64, dist: &Path, progress: impl FnMut(usize)) -> Result<WasmRu
         worker: Vec::new(),
         same_as_native: 0,
         differ_from_native: Vec::new(),
+        ping: protocol.ping,
+        other_string_reply: protocol.other_string.clone(),
         errors: problems.iter().map(|p| tidy(p)).collect(),
     };
+    if !protocol.ping {
+        run.errors
+            .push("the worker didn't answer \"ping\" with \"ping\"".to_owned());
+    }
+    if protocol.other_string.is_none() {
+        run.errors
+            .push("a string other than \"ping\" didn't get an error reply with id NaN".to_owned());
+    }
     for mode in Mode::ALL {
         let used: Vec<&PageResult> = results
             .iter()
@@ -295,13 +337,22 @@ fn copy_site(dist: &Path, to: &Path) -> Result<(String, u64), String> {
     decoder.ok_or_else(|| tidy(&format!("no pms_decoder_bg.*.wasm in {}", dist.display())))
 }
 
-/// The browser's part: start, warm up, run every batch, close.
+/// What the browser's part brings back.
+struct Driven {
+    browser: String,
+    protocol: ProtocolCheck,
+    results: Vec<PageResult>,
+    problems: Vec<String>,
+}
+
+/// The browser's part: start, check the protocol, warm up, run every batch,
+/// close.
 async fn in_browser(
     dir: &Path,
     frames: &[PageFrame],
     warmup: &[PageFrame],
     progress: impl FnMut(usize),
-) -> Result<(String, Vec<PageResult>, Vec<String>), String> {
+) -> Result<Driven, String> {
     let server = StaticServer::start(dir, MOUNT)
         .await
         .map_err(|e| e.to_string())?;
@@ -322,7 +373,7 @@ async fn drive(
     frames: &[PageFrame],
     warmup: &[PageFrame],
     mut progress: impl FnMut(usize),
-) -> Result<(String, Vec<PageResult>, Vec<String>), String> {
+) -> Result<Driven, String> {
     let browser = session
         .browser()
         .version()
@@ -334,6 +385,10 @@ async fn drive(
         .await
         .map_err(|e| e.to_string())?;
     tab.eval::<bool>(SETUP).await.map_err(|e| e.to_string())?;
+    let protocol: ProtocolCheck = tab
+        .eval("window.pmsBench.protocol()")
+        .await
+        .map_err(|e| e.to_string())?;
     tab.eval::<Vec<PageResult>>(&batch(warmup)?)
         .await
         .map_err(|e| e.to_string())?;
@@ -348,7 +403,12 @@ async fn drive(
     let problems = tab.problems().await.map_err(|e| e.to_string())?;
     let mut listed = problems.csp_violations;
     listed.extend(problems.console_errors);
-    Ok((browser, results, listed))
+    Ok(Driven {
+        browser,
+        protocol,
+        results,
+        problems: listed,
+    })
 }
 
 /// The page call for `frames`.
