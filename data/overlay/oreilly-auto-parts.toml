@@ -1,2 +1,4 @@
-# stub: typed rules pending
 id = "oreilly-auto-parts"
+scope = { rule = "unnamed", pins = ["nearby brick-and-mortar competitors"] }
+exclude_deals = { kinds = ["clearance", "refurbished", "special_order"], pins = ["clearance, refurbished, closeout and special order items"] }
+local_ads = { channels = ["in_store"], pins = ["At an O'Reilly store, with current proof of the competitor's price"] }
