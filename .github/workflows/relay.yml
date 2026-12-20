@@ -1,0 +1,36 @@
+name: Relay
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "crates/pms-relay/**"
+      - "crates/pms-core/**"
+      - "crates/pms-sources/**"
+      - "Cargo.lock"
+      - ".github/workflows/relay.yml"
+  pull_request:
+    paths:
+      - "crates/pms-relay/**"
+      - "crates/pms-core/**"
+      - "crates/pms-sources/**"
+      - "Cargo.lock"
+      - ".github/workflows/relay.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  relay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Install the toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal -c clippy,rustfmt -t wasm32-unknown-unknown
+      - name: Test the relay
+        run: cargo test -p pms-relay --locked
+      - name: Build the image (never pushed)
+        run: docker build -f crates/pms-relay/Dockerfile -t pms-relay:ci .
+      - name: Run the image
+        run: docker run --rm pms-relay:ci --help

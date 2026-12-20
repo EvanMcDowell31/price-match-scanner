@@ -1,0 +1,14 @@
+# Build context for crates/pms-relay/Dockerfile is the repo root. Cargo needs
+# every workspace member's manifest, so crates/ and xtask/ stay; the rest the
+# relay never reads is dropped. (pms-policy embeds data/policies.compiled.json
+# with include_str!, so data/ stays except the research inputs.)
+target
+dist*
+.git
+.github
+bench
+fixtures
+data/research
+web
+docs
+.DS_Store
