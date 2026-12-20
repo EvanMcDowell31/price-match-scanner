@@ -2,3 +2,4 @@
 /dist
 /bench/baseline
 .DS_Store
+/dist-e2e

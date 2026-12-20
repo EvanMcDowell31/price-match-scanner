@@ -1,9 +1,9 @@
-# syntax=docker/dockerfile:1
-#
 # The relay's image. Build from the repo root (the relay depends on pms-core
 # and pms-sources):
 #   docker build -f crates/pms-relay/Dockerfile -t pms-relay .
-# Needs BuildKit (the default in current Docker) for the cache mounts.
+# Needs BuildKit (the default in current Docker) for the cache mounts. Its
+# built-in Dockerfile frontend is used: a `# syntax=` line would pull an
+# unpinned frontend image at build time.
 
 # rust:1.100.1-slim-trixie (Debian 13), multi-arch index digest read 2026-12-20.
 FROM rust:1.100.1-slim-trixie@sha256:bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819 AS build
