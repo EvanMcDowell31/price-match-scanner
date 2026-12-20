@@ -8,17 +8,21 @@ use pms_policy::overlay;
 fn every_overlay_file_parses_and_names_its_id() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/overlay");
     let mut files = 0;
+    let mut stubs = Vec::new();
     for entry in std::fs::read_dir(dir).unwrap() {
         let path = entry.unwrap().path();
         let name = path.file_name().unwrap().to_string_lossy().into_owned();
         let text = std::fs::read_to_string(&path).unwrap();
         let parsed = overlay::parse(&text).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert_eq!(format!("{}.toml", parsed.id), name);
+        if text.contains("# stub: typed rules pending") {
+            stubs.push(name);
+        }
         files += 1;
     }
-    // Stubs are filled in four parallel branches (T15); a test that none is
-    // left comes once all four are merged.
     assert_eq!(files, 51);
+    // Every overlay has had its typed rules written (T15).
+    assert!(stubs.is_empty(), "overlays still stubs: {stubs:?}");
 }
 
 #[test]

@@ -162,12 +162,10 @@ fn a_tampered_pin_fails() {
 #[test]
 fn a_rule_without_pins_fails() {
     let mut s = sources();
-    let overlay = s.overlay_mut("menards").unwrap();
-    replace_once(
-        &mut overlay.text,
-        "pins = [\"within 14 days prior to the start of the sale\"]",
-        "pins = []",
-    );
+    // A whole overlay of its own, so the test doesn't hang on the wording of
+    // Menards' real file.
+    s.overlay_mut("menards").unwrap().text =
+        "id = \"menards\"\nwindow = { kind = \"sale_starts_within\", pins = [] }\n".to_owned();
     assert_mentions(&failures(&s), &["menards: window: the rule has no pins"]);
 }
 

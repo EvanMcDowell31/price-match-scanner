@@ -1,7 +1,7 @@
 {
   "policies": [
     {
-      "beat_bp": 0,
+      "beat_bp": 500,
       "blackouts": [],
       "categories": [
         "sporting goods",
@@ -19,12 +19,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Amazon"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "amazon"
@@ -39,13 +39,13 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Bass Pro Shops",
             "Cabela's"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "bass-pro-shops-cabelas"
@@ -60,12 +60,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Carter's Country"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "carters-country"
@@ -80,12 +80,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Champs Sporting Goods"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "champs-sports"
@@ -100,12 +100,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Dick's Sporting Goods"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "dicks-sporting-goods"
@@ -120,12 +120,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party; not on the disclaimers page list"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Dunham's Sports"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "dunhams-sports"
@@ -140,12 +140,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Eastbay"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "eastbay"
@@ -160,12 +160,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Fanatics"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "fanatics"
@@ -180,12 +180,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Hibbett Sports"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "hibbett"
@@ -200,12 +200,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Kansas Sampler"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "kansas-sampler"
@@ -220,12 +220,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Rally House"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "rally-house"
@@ -240,12 +240,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "REI"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "rei"
@@ -260,12 +260,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Scheels All Sports"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "scheels"
@@ -280,12 +280,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party; not on the disclaimers page list"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Sportsman's Warehouse"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "sportsmans-warehouse"
@@ -300,12 +300,12 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Target"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "target"
@@ -320,19 +320,24 @@
           "conditions": [
             "beat by 5%; identical item in stock at Academy; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Walmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "no_marketplace",
           "stock": "unstated",
           "target": {
             "named": "walmart"
           }
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "coupon",
+        "rebate",
+        "limited_time_event"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "items sold by a third party",
@@ -351,14 +356,20 @@
       "holiday_note": null,
       "how_to_request": "In store: show the ad to an associate, who verifies it and beats the price by 5%. Academy.com and app orders: Customer Service validates the competitor's ad or website. Earlier purchases: within 14 days of the receipt date.",
       "id": "academy-sports-outdoors",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "One per customer, per day, per item; no rain checks; price matching is pre-tax; can't be combined with Academy coupons.",
       "local_ad_channels": [
-        "in_store",
-        "online"
+        "in_store"
       ],
-      "local_ad_proof": null,
+      "local_ad_proof": {
+        "digital_ad": "unstated",
+        "live_page": "unstated",
+        "photo": "unstated",
+        "printed_ad": "accepted",
+        "printout": "unstated",
+        "screenshot": "unstated"
+      },
       "local_ads": "yes",
       "matches_competitors": "yes",
       "matches_own_online": "yes",
@@ -386,16 +397,16 @@
       "policy_url_off_site": false,
       "proof": {
         "in_store": {
-          "digital_ad": "unstated",
-          "live_page": "unstated",
+          "digital_ad": "accepted",
+          "live_page": "accepted",
           "photo": "unstated",
-          "printed_ad": "unstated",
+          "printed_ad": "accepted",
           "printout": "unstated",
           "screenshot": "unstated"
         },
         "online": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
+          "live_page": "accepted",
           "photo": "unstated",
           "printed_ad": "unstated",
           "printout": "unstated",
@@ -481,7 +492,7 @@
         }
       },
       "quote": "Ace Hardware has over 5,000 stores around the world with the majority of those stores independently owned and operated by local entrepreneurs.",
-      "quote_source": null,
+      "quote_source": "https://www.acehardware.com/about-us",
       "requirements": [],
       "shipping": "unstated",
       "status": "confirmed"
@@ -494,9 +505,35 @@
       ],
       "checked": "2026-12-20",
       "competitor_window_days": null,
-      "competitors": [],
-      "exclude_deals": [],
-      "exclude_retailers": [],
+      "competitors": [
+        {
+          "categories": [],
+          "channels": [
+            "in_store",
+            "online"
+          ],
+          "conditions": [],
+          "membership_price": "unstated",
+          "names": [],
+          "proof_override": null,
+          "seller": "unstated",
+          "stock": "unstated",
+          "target": "unnamed"
+        }
+      ],
+      "exclude_deals": [
+        "clearance",
+        "open_box",
+        "refurbished",
+        "used",
+        "rebate",
+        "limited_time_event",
+        "member_price"
+      ],
+      "exclude_retailers": [
+        "ebay",
+        "amazon"
+      ],
       "excluded": [
         "clearance, flash sales, catalog, discontinued, damaged, used, refurbished, open-package or liquidation items",
         "mail-in offers and instant rebates",
@@ -519,8 +556,7 @@
       "in_store": "yes",
       "limits": "At Advance's discretion and all determinations are final; no other discounts, coupons, promotion codes or Advance Rewards once a match is approved.",
       "local_ad_channels": [
-        "in_store",
-        "online"
+        "in_store"
       ],
       "local_ad_proof": null,
       "local_ads": "yes",
@@ -800,14 +836,20 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [],
+      "blackouts": [
+        {
+          "kind": "black_friday"
+        }
+      ],
       "categories": [
         "electronics"
       ],
       "checked": "2026-12-20",
       "competitor_window_days": null,
       "competitors": [],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "limited_time_event"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "limited-time price reductions",
@@ -845,7 +887,7 @@
         "credit": "unstated",
         "days": 14,
         "kind": "after_purchase",
-        "starts_from": "purchase"
+        "starts_from": "receipt"
       },
       "policy_updated": null,
       "policy_url": "https://www.apple.com/legal/sales-support/sales-policies/retail_us.html",
@@ -971,7 +1013,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Academy"
           ],
@@ -991,12 +1033,12 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Amazon"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "first_party_only",
           "stock": "unstated",
           "target": {
             "named": "amazon"
@@ -1011,7 +1053,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Backcountry"
           ],
@@ -1031,7 +1073,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Brownells"
           ],
@@ -1051,7 +1093,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Cheaper Than Dirt"
           ],
@@ -1071,7 +1113,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Dick's Sporting Goods"
           ],
@@ -1091,7 +1133,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Field & Stream"
           ],
@@ -1111,7 +1153,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "L.L. Bean"
           ],
@@ -1131,7 +1173,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Mack's Prairie Wings"
           ],
@@ -1151,7 +1193,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Midway USA"
           ],
@@ -1171,7 +1213,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Optics Planet"
           ],
@@ -1191,7 +1233,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "REI"
           ],
@@ -1211,7 +1253,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Scheels"
           ],
@@ -1231,7 +1273,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Sportsman's Warehouse"
           ],
@@ -1251,7 +1293,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Tackle Warehouse"
           ],
@@ -1271,12 +1313,12 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text; excludes items sold by a third party"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Walmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
+          "seller": "first_party_only",
           "stock": "unstated",
           "target": {
             "named": "walmart"
@@ -1291,7 +1333,7 @@
           "conditions": [
             "match at time of purchase (CLUB members 5% more off); 2024 text"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Manufacturer selling direct to consumers online"
           ],
@@ -1301,7 +1343,12 @@
           "target": "manufacturer_direct"
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "bundle",
+        "rebate",
+        "limited_time_event"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "flash sales or hot buys",
@@ -1330,7 +1377,13 @@
       "local_ads": "yes",
       "matches_competitors": "yes",
       "matches_own_online": "yes",
-      "member_tiers": [],
+      "member_tiers": [
+        {
+          "beat_bp": 500,
+          "name": "Bass Pro Shops CLUB member",
+          "own_window_days": null
+        }
+      ],
       "name": "Bass Pro Shops / Cabela's",
       "online": "yes",
       "own_site": {
@@ -1355,9 +1408,9 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
+          "live_page": "accepted",
           "photo": "unstated",
-          "printed_ad": "unstated",
+          "printed_ad": "accepted",
           "printout": "unstated",
           "screenshot": "unstated"
         },
@@ -1371,7 +1424,7 @@
         }
       },
       "quote": "However, if you find an identical product currently being sold at a lower price by another retailer within 100 miles of your local Bass Pro Shops or Cabela's store, or on a qualifying website, we will match that price at the time of purchase.",
-      "quote_source": null,
+      "quote_source": "https://www.basspro.com/shop/en/pricematch",
       "requirements": [
         "identical product",
         "competitor within 100 miles of the Bass Pro Shops or Cabela's store, or a qualifying website",
@@ -1899,7 +1952,7 @@
           ],
           "proof_override": null,
           "seller": "unstated",
-          "stock": "unstated",
+          "stock": "required",
           "target": "case_by_case"
         }
       ],
@@ -1935,10 +1988,10 @@
         "stock": "unstated"
       },
       "own_window": {
-        "credit": "unstated",
+        "credit": "refund",
         "days": 30,
         "kind": "after_purchase",
-        "starts_from": "purchase"
+        "starts_from": "delivery"
       },
       "policy_updated": null,
       "policy_url": "https://www.bhphotovideo.com/find/HelpCenter/priceMatch.jsp",
@@ -1980,7 +2033,9 @@
       "competitor_window_days": 0,
       "competitors": [
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -1993,14 +2048,16 @@
             "Amazon"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "amazon"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -2013,14 +2070,16 @@
             "Best Buy"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "best-buy"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -2033,14 +2092,16 @@
             "BrandsMart USA"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "brandsmart-usa"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -2053,14 +2114,16 @@
             "Costco"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "costco"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -2073,14 +2136,16 @@
             "Microcenter"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "micro-center"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -2093,14 +2158,16 @@
             "P.C. Richard"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "pc-richard"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -2113,14 +2180,16 @@
             "Sam's Club"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "sams-club"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -2133,14 +2202,16 @@
             "Target"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "target"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "tv"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -2153,14 +2224,19 @@
             "Walmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "walmart"
           }
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "open_box",
+        "refurbished",
+        "limited_time_event"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "all products except TVs",
@@ -2176,12 +2252,11 @@
       "holiday_note": null,
       "how_to_request": "In club: member services desk with a current ad or the competitor's website. BJs.com: Member Care by phone (1-800-BJS-CLUB) or chat; email is not accepted.",
       "id": "bjs",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": null,
       "local_ad_channels": [
-        "in_store",
-        "online"
+        "in_store"
       ],
       "local_ad_proof": null,
       "local_ads": "yes",
@@ -2212,9 +2287,9 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
+          "live_page": "accepted",
           "photo": "unstated",
-          "printed_ad": "unstated",
+          "printed_ad": "accepted",
           "printout": "unstated",
           "screenshot": "unstated"
         },
@@ -2234,7 +2309,7 @@
         "current ad or competitor website showing the lower price",
         "request on the day of purchase"
       ],
-      "shipping": "unstated",
+      "shipping": "excluded",
       "status": "confirmed"
     },
     {
@@ -2558,13 +2633,13 @@
           "conditions": [
             "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Amazon"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "amazon"
           }
@@ -2578,13 +2653,13 @@
           "conditions": [
             "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Zappos"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "zappos"
           }
@@ -2598,13 +2673,13 @@
           "conditions": [
             "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Macy's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "macys"
           }
@@ -2618,13 +2693,13 @@
           "conditions": [
             "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Nordstrom"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "nordstrom"
           }
@@ -2638,13 +2713,13 @@
           "conditions": [
             "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Walmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "walmart"
           }
@@ -2658,13 +2733,13 @@
           "conditions": [
             "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Kohl's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "kohls"
           }
@@ -2678,13 +2753,13 @@
           "conditions": [
             "ecommerce or department store; excludes third-party resellers and marketplaces on the site"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Target"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "target"
           }
@@ -2698,14 +2773,14 @@
           "conditions": [
             "outdoor store; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Cabela's",
             "Bass Pro Shops"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "bass-pro-shops-cabelas"
           }
@@ -2719,13 +2794,13 @@
           "conditions": [
             "outdoor store; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Backcountry"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "backcountry"
           }
@@ -2739,13 +2814,13 @@
           "conditions": [
             "outdoor store; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Public Lands"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "public-lands"
           }
@@ -2759,13 +2834,13 @@
           "conditions": [
             "outdoor store; no third-party or marketplace sellers; the page spells it Sportman's Warehouse"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Sportsman's Warehouse"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "sportsmans-warehouse"
           }
@@ -2779,13 +2854,13 @@
           "conditions": [
             "outdoor store; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "REI"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "rei"
           }
@@ -2799,13 +2874,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Fanatics"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "fanatics"
           }
@@ -2819,13 +2894,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Foot Locker"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "foot-locker"
           }
@@ -2839,13 +2914,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Just Bats"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "just-bats"
           }
@@ -2859,13 +2934,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Soccer.com"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "soccer-com"
           }
@@ -2879,13 +2954,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Academy"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "academy-sports-outdoors"
           }
@@ -2899,13 +2974,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Hibbett"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "hibbett"
           }
@@ -2919,13 +2994,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Big 5"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "big-5"
           }
@@ -2939,13 +3014,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "PGA Superstore"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "pga-superstore"
           }
@@ -2959,13 +3034,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "East Bay"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "eastbay"
           }
@@ -2979,13 +3054,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Dunham's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "dunhams-sports"
           }
@@ -2999,13 +3074,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Champs"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "champs-sports"
           }
@@ -3019,13 +3094,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Finish Line"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "finish-line"
           }
@@ -3039,13 +3114,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Scheels"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "scheels"
           }
@@ -3059,13 +3134,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Worldwide Golf Shops"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "worldwide-golf-shops"
           }
@@ -3079,13 +3154,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Carl's Golfland"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "carls-golfland"
           }
@@ -3099,13 +3174,13 @@
           "conditions": [
             "sporting goods or footwear; no third-party or marketplace sellers"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "The Golf Warehouse (TGW)"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "the-golf-warehouse"
           }
@@ -3119,13 +3194,13 @@
           "conditions": [
             "brand direct to consumer"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Nike"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "nike"
           }
@@ -3139,13 +3214,13 @@
           "conditions": [
             "brand direct to consumer"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Under Armour"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "under-armour"
           }
@@ -3159,13 +3234,13 @@
           "conditions": [
             "brand direct to consumer"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "adidas"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "adidas"
           }
@@ -3179,13 +3254,13 @@
           "conditions": [
             "brand direct to consumer"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Patagonia"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "patagonia"
           }
@@ -3199,13 +3274,13 @@
           "conditions": [
             "brand direct to consumer"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "The North Face"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "the-north-face"
           }
@@ -3219,17 +3294,22 @@
           "conditions": [
             "brand direct to consumer; see https://www.dickssportinggoods.com/s/shop-all-brands"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Brands on DICK'S Shop All Brands page"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": "manufacturer_direct"
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "refurbished",
+        "used",
+        "rebate"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "local retailers not on the qualifying list",
@@ -3256,7 +3336,7 @@
       "holiday_note": null,
       "how_to_request": "In store: show the qualifying retailer's ad or website to an associate, who completes the match at the register (bring the receipt for a past purchase). Online: chat with a link to the retailer's site or digital ad, or phone customer service; not by email.",
       "id": "dicks-sporting-goods",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "DICK'S may deny purchase and limit quantities for price matching; dollar-off, percent-off and loyalty-point promos can't be applied to past purchases.",
       "local_ad_channels": [
@@ -3292,19 +3372,19 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
-          "photo": "unstated",
-          "printed_ad": "unstated",
+          "live_page": "accepted",
+          "photo": "refused",
+          "printed_ad": "accepted",
           "printout": "unstated",
-          "screenshot": "unstated"
+          "screenshot": "refused"
         },
         "online": {
-          "digital_ad": "unstated",
-          "live_page": "unstated",
-          "photo": "unstated",
-          "printed_ad": "unstated",
+          "digital_ad": "accepted",
+          "live_page": "accepted",
+          "photo": "refused",
+          "printed_ad": "accepted",
           "printout": "unstated",
-          "screenshot": "unstated"
+          "screenshot": "refused"
         }
       },
       "quote": "The product is immediately available at a qualifying retailer's store or website.",
@@ -3315,7 +3395,7 @@
         "proof: the original print ad or the live URL; screenshots and photos are not accepted",
         "matched on the pre-tax price"
       ],
-      "shipping": "unstated",
+      "shipping": "excluded",
       "status": "confirmed"
     },
     {
@@ -3402,7 +3482,11 @@
       "competitor_window_days": null,
       "competitors": [
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3415,14 +3499,18 @@
             "Amazon"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "amazon"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3435,14 +3523,18 @@
             "AutoZone"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "autozone"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3457,14 +3549,18 @@
             "Cabela's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "bass-pro-shops-cabelas"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3477,14 +3573,18 @@
             "Bed Bath & Beyond"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "bed-bath-and-beyond"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3497,14 +3597,18 @@
             "Best Buy"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "best-buy"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3517,14 +3621,18 @@
             "Barnes & Noble"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "barnes-and-noble"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3537,14 +3645,18 @@
             "Dick's Sporting Goods"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "dicks-sporting-goods"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3557,14 +3669,18 @@
             "GameStop"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "gamestop"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3577,14 +3693,18 @@
             "The Home Depot"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "home-depot"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3597,14 +3717,18 @@
             "JCPenney"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "jcpenney"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3617,14 +3741,18 @@
             "JOANN"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "joann"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3637,14 +3765,18 @@
             "Kmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "kmart"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3657,14 +3789,18 @@
             "Kohl's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "kohls"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3677,14 +3813,18 @@
             "Lowe's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "lowes"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3697,14 +3837,18 @@
             "Macy's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "macys"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3717,14 +3861,18 @@
             "Michaels"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "michaels"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3737,14 +3885,18 @@
             "Newegg"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "newegg"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3757,14 +3909,18 @@
             "Office Depot"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "office-depot"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3777,14 +3933,18 @@
             "Sears"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "sears"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3797,14 +3957,18 @@
             "Staples"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "staples"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3817,14 +3981,18 @@
             "Target"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "target"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3837,14 +4005,18 @@
             "Walgreens"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "walgreens"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3857,14 +4029,18 @@
             "Walmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "walmart"
           }
         },
         {
-          "categories": [],
+          "categories": [
+            "home",
+            "apparel",
+            "home electronics"
+          ],
           "channels": [
             "in_store",
             "online"
@@ -3877,14 +4053,24 @@
             "Wayfair"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "wayfair"
           }
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "open_box",
+        "refurbished",
+        "used",
+        "coupon",
+        "bundle",
+        "rebate",
+        "limited_time_event",
+        "member_price"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "Food, Pet, Laundry Care, Cleaning, Paper Products, Natural Choices, Candy, Adult Beverage, Tobacco, Health & Beauty Care, Pharmacy, Books & Magazines and Greeting Card departments",
@@ -3912,8 +4098,7 @@
       "in_store": "yes",
       "limits": null,
       "local_ad_channels": [
-        "in_store",
-        "online"
+        "in_store"
       ],
       "local_ad_proof": null,
       "local_ads": "yes",
@@ -3944,9 +4129,9 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
+          "live_page": "accepted",
           "photo": "unstated",
-          "printed_ad": "unstated",
+          "printed_ad": "accepted",
           "printout": "unstated",
           "screenshot": "unstated"
         },
@@ -4266,7 +4451,13 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [],
+      "blackouts": [
+        {
+          "from": "2026-11-05",
+          "kind": "dates",
+          "to": "2026-11-30"
+        }
+      ],
       "categories": [
         "home improvement"
       ],
@@ -4287,8 +4478,8 @@
             "Lowe's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "lowes"
           }
@@ -4307,8 +4498,8 @@
             "Menards"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "menards"
           }
@@ -4326,9 +4517,16 @@
           "names": [
             "Amazon"
           ],
-          "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "proof_override": {
+            "digital_ad": "unstated",
+            "live_page": "accepted",
+            "photo": "unstated",
+            "printed_ad": "unstated",
+            "printout": "unstated",
+            "screenshot": "accepted"
+          },
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "amazon"
           }
@@ -4347,8 +4545,8 @@
             "Walmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "walmart"
           }
@@ -4367,8 +4565,8 @@
             "Best Buy"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "best-buy"
           }
@@ -4387,15 +4585,25 @@
             "Target"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "target"
           }
         }
       ],
-      "exclude_deals": [],
-      "exclude_retailers": [],
+      "exclude_deals": [
+        "clearance",
+        "coupon",
+        "limited_time_event",
+        "special_order"
+      ],
+      "exclude_retailers": [
+        "ebay",
+        "wayfair",
+        "costco",
+        "sams-club"
+      ],
       "excluded": [
         "auction, marketplace or membership-based sites (e.g., eBay, Wayfair, Costco, Sam's Club)",
         "third-party marketplace sellers on the named sites",
@@ -4410,7 +4618,7 @@
       "holiday_note": "No 2026 holiday guarantee found. The policy excludes Black Friday and holiday promotions, and Krazy Coupon Lady (updated 2026-11-07) reports Home Depot won't price match during its 2026 Black Friday sale (Nov 5-30, 2026) and gives no rain checks.",
       "how_to_request": "In store: show the ad, printout or link to the cashier at checkout or the Customer Service desk. Online orders: Live Chat or 1-800-430-3376. Within 30 days after purchase: request a price adjustment.",
       "id": "home-depot",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "Coupons or promotional codes can't be combined with a price match.",
       "local_ad_channels": [
@@ -4446,10 +4654,10 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
+          "live_page": "accepted",
           "photo": "unstated",
-          "printed_ad": "unstated",
-          "printout": "unstated",
+          "printed_ad": "accepted",
+          "printout": "accepted",
           "screenshot": "unstated"
         },
         "online": {
@@ -4469,7 +4677,7 @@
         "competitor operates or delivers in the shopper's area",
         "proof: ad, printout or website link (for Amazon, a screenshot or link)"
       ],
-      "shipping": "unstated",
+      "shipping": "excluded",
       "status": "confirmed"
     },
     {
@@ -4503,7 +4711,13 @@
       "local_ads": "unknown",
       "matches_competitors": "unknown",
       "matches_own_online": "unknown",
-      "member_tiers": [],
+      "member_tiers": [
+        {
+          "beat_bp": null,
+          "name": "IKEA Family",
+          "own_window_days": 90
+        }
+      ],
       "name": "IKEA",
       "online": "yes",
       "own_site": {
@@ -4571,13 +4785,13 @@
           "conditions": [
             "not marketplaces, third-party sellers such as deal websites, or auctions; advertised prices only; competitor must be in stock"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Any retailer (advertised in-store and online prices)"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": "any"
         },
         {
@@ -4589,19 +4803,27 @@
           "conditions": [
             "items sold by Amazon.com, not by a third party on Amazon.com"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Amazon"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "amazon"
           }
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "open_box",
+        "used",
+        "coupon",
+        "bundle",
+        "rebate",
+        "member_price"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "marketplaces, third-party sellers such as deal websites, auctions",
@@ -4625,7 +4847,7 @@
       "holiday_note": null,
       "how_to_request": "In store: show the ad to a JCPenney associate. Online: call Customer Care with an online ad. After purchase: bring the qualifying ad and the JCPenney receipt within 14 days.",
       "id": "jcpenney",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "JCPenney may limit quantities of price matches per identical item per customer",
       "local_ad_channels": [
@@ -4644,7 +4866,10 @@
           "in_store",
           "online"
         ],
-        "exclude_deals": [],
+        "exclude_deals": [
+          "clearance",
+          "coupon"
+        ],
         "proof_override": null,
         "seller": "unstated",
         "stock": "unstated"
@@ -4660,16 +4885,16 @@
       "policy_url_off_site": false,
       "proof": {
         "in_store": {
-          "digital_ad": "unstated",
-          "live_page": "unstated",
+          "digital_ad": "accepted",
+          "live_page": "accepted",
           "photo": "unstated",
-          "printed_ad": "unstated",
+          "printed_ad": "accepted",
           "printout": "unstated",
           "screenshot": "unstated"
         },
         "online": {
-          "digital_ad": "unstated",
-          "live_page": "unstated",
+          "digital_ad": "accepted",
+          "live_page": "accepted",
           "photo": "unstated",
           "printed_ad": "unstated",
           "printout": "unstated",
@@ -4699,7 +4924,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -4732,10 +4956,16 @@
       "in_store": "yes",
       "limits": "Kohl's may limit quantities",
       "local_ad_channels": [
-        "in_store",
-        "online"
+        "in_store"
       ],
-      "local_ad_proof": null,
+      "local_ad_proof": {
+        "digital_ad": "unstated",
+        "live_page": "unstated",
+        "photo": "unstated",
+        "printed_ad": "required",
+        "printout": "unstated",
+        "screenshot": "unstated"
+      },
       "local_ads": "yes",
       "matches_competitors": "yes",
       "matches_own_online": "yes",
@@ -4772,7 +5002,7 @@
         },
         "online": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
+          "live_page": "accepted",
           "photo": "unstated",
           "printed_ad": "unstated",
           "printout": "unstated",
@@ -4881,19 +5111,29 @@
           "conditions": [
             "items sold by Amazon.com only, not third-party sellers; must ship to the shopper's location; compared including shipping or delivery cost; online prices validated by chat or 1-877-465-6937"
           ],
-          "membership_price": "unstated",
+          "membership_price": "excluded",
           "names": [
             "Amazon"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "amazon"
           }
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "open_box",
+        "refurbished",
+        "used",
+        "coupon",
+        "bundle",
+        "rebate",
+        "limited_time_event",
+        "special_order"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "third-party marketplace sellers (including Lowe's Marketplace products)",
@@ -4951,10 +5191,10 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
-          "photo": "unstated",
-          "printed_ad": "unstated",
-          "printout": "unstated",
+          "live_page": "accepted",
+          "photo": "accepted",
+          "printed_ad": "accepted",
+          "printout": "accepted",
           "screenshot": "unstated"
         },
         "online": {
@@ -4975,7 +5215,7 @@
         "competitor ships to the shopper's location; shipping or delivery cost added to its price",
         "proof: website, ad, printout or photo shown to an associate"
       ],
-      "shipping": "unstated",
+      "shipping": "included",
       "status": "confirmed"
     },
     {
@@ -5024,9 +5264,11 @@
           "in_store",
           "online"
         ],
-        "exclude_deals": [],
+        "exclude_deals": [
+          "clearance"
+        ],
         "proof_override": null,
-        "seller": "unstated",
+        "seller": "no_marketplace",
         "stock": "unstated"
       },
       "own_window": {
@@ -5108,13 +5350,13 @@
         ],
         "exclude_deals": [],
         "proof_override": null,
-        "seller": "unstated",
+        "seller": "no_marketplace",
         "stock": "unstated"
       },
       "own_window": {
-        "credit": "unstated",
+        "credit": "refund",
         "days": 10,
-        "kind": "after_purchase",
+        "kind": "sale_starts_within",
         "starts_from": "purchase"
       },
       "policy_updated": "2026-12-15",
@@ -5191,7 +5433,7 @@
         "stock": "unstated"
       },
       "own_window": {
-        "credit": "unstated",
+        "credit": "store_credit",
         "days": 14,
         "kind": "sale_starts_within",
         "starts_from": "purchase"
@@ -5239,7 +5481,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5250,8 +5491,8 @@
             "At Home"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "at-home"
           }
@@ -5259,7 +5500,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5270,8 +5510,8 @@
             "Hobby Lobby"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "hobby-lobby"
           }
@@ -5279,7 +5519,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5290,8 +5529,8 @@
             "The Home Depot"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "home-depot"
           }
@@ -5299,7 +5538,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5310,8 +5548,8 @@
             "Kohl's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "kohls"
           }
@@ -5319,7 +5557,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5330,8 +5567,8 @@
             "Lowe's"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "lowes"
           }
@@ -5339,7 +5576,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5350,8 +5586,8 @@
             "Office Depot"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "office-depot"
           }
@@ -5359,7 +5595,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5370,8 +5605,8 @@
             "Popshelf"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "popshelf"
           }
@@ -5379,7 +5614,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5390,8 +5624,8 @@
             "Staples"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "staples"
           }
@@ -5399,7 +5633,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5410,8 +5643,8 @@
             "Target"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "target"
           }
@@ -5419,7 +5652,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -5430,14 +5662,24 @@
             "Walmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "first_party_only",
+          "stock": "required",
           "target": {
             "named": "walmart"
           }
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "open_box",
+        "refurbished",
+        "used",
+        "coupon",
+        "bundle",
+        "rebate",
+        "limited_time_event",
+        "member_price"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "competitors' prices for in-store purchases",
@@ -5458,7 +5700,7 @@
       "holiday_note": null,
       "how_to_request": "In store: tell the Team Member the Michaels.com price at checkout. Michaels.com orders: call Customer Service at 1-800-642-4235 within 7 days; stores can't adjust online orders.",
       "id": "michaels",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "One per customer, per item, per day; no rainchecks for out-of-stock items; other coupons can't be stacked on a matched price; some matches need manager approval.",
       "local_ad_channels": [
@@ -5479,8 +5721,8 @@
         ],
         "exclude_deals": [],
         "proof_override": null,
-        "seller": "unstated",
-        "stock": "unstated"
+        "seller": "no_marketplace",
+        "stock": "required"
       },
       "own_window": {
         "credit": "unstated",
@@ -5521,7 +5763,14 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [],
+      "blackouts": [
+        {
+          "kind": "black_friday"
+        },
+        {
+          "kind": "cyber_monday"
+        }
+      ],
       "categories": [
         "electronics"
       ],
@@ -5531,8 +5780,7 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
-            "online"
+            "in_store"
           ],
           "conditions": [
             "same model number and/or UPC; in stock; online listings sold and shipped by the competitor (not third parties), shipping within 7 days, from the competitor's U.S. online store; competitors with stores must have stock at the store closest to the shopper's Micro Center"
@@ -5542,12 +5790,21 @@
             "Most major retailers and manufacturer websites (none named)"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": "any"
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "open_box",
+        "refurbished",
+        "used",
+        "coupon",
+        "bundle",
+        "rebate",
+        "limited_time_event"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "special sales such as Black Friday and Cyber Monday",
@@ -5562,7 +5819,7 @@
       "holiday_note": null,
       "how_to_request": "Competitor match: bring the competitor's page, printed or on your phone, to your local Micro Center. Price protection: in store with the same Visa, Mastercard or Discover card; by chat for American Express or Micro Center Insider card purchases (one remote refund) and for online orders; CPU, motherboard and RAM bundles in store only.",
       "id": "micro-center",
-      "identity": "unstated",
+      "identity": "model_or_upc",
       "in_store": "yes",
       "limits": null,
       "local_ad_channels": [
@@ -5598,10 +5855,10 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
+          "live_page": "accepted",
           "photo": "unstated",
           "printed_ad": "unstated",
-          "printout": "unstated",
+          "printout": "accepted",
           "screenshot": "unstated"
         },
         "online": {
@@ -5627,7 +5884,14 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [],
+      "blackouts": [
+        {
+          "kind": "black_friday"
+        },
+        {
+          "kind": "cyber_monday"
+        }
+      ],
       "categories": [
         "electronics",
         "online"
@@ -5635,7 +5899,15 @@
       "checked": "2026-12-20",
       "competitor_window_days": null,
       "competitors": [],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "open_box",
+        "refurbished",
+        "coupon",
+        "bundle",
+        "rebate",
+        "limited_time_event"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "external competitor sites (Amazon, Best Buy, Walmart, Target, etc.)",
@@ -5656,7 +5928,7 @@
       "holiday_note": null,
       "how_to_request": "Contact Newegg Customer Service; credit comes as a Newegg Customer Care card valid for 365 days.",
       "id": "newegg",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "no",
       "limits": null,
       "local_ad_channels": [
@@ -5672,16 +5944,23 @@
       "online": "yes",
       "own_site": {
         "channels": [
-          "in_store",
           "online"
         ],
-        "exclude_deals": [],
+        "exclude_deals": [
+          "clearance",
+          "open_box",
+          "refurbished",
+          "coupon",
+          "bundle",
+          "rebate",
+          "limited_time_event"
+        ],
         "proof_override": null,
-        "seller": "unstated",
-        "stock": "unstated"
+        "seller": "first_party_only",
+        "stock": "required"
       },
       "own_window": {
-        "credit": "unstated",
+        "credit": "store_credit",
         "days": 7,
         "kind": "after_purchase",
         "starts_from": "purchase"
@@ -5760,7 +6039,7 @@
         ],
         "exclude_deals": [],
         "proof_override": null,
-        "seller": "unstated",
+        "seller": "no_marketplace",
         "stock": "unstated"
       },
       "own_window": {
@@ -5802,7 +6081,14 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [],
+      "blackouts": [
+        {
+          "kind": "black_friday"
+        },
+        {
+          "kind": "cyber_monday"
+        }
+      ],
       "categories": [
         "office supply"
       ],
@@ -5823,12 +6109,17 @@
             "Competitors (not named on the policy page)"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": "unnamed"
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "rebate",
+        "limited_time_event",
+        "special_order"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "Marketplace items sold or shipped by third parties",
@@ -5846,7 +6137,7 @@
       "holiday_note": null,
       "how_to_request": "In store: show the proof; Office Depot may contact the competitor. Online: Customer Care at 1-800-463-3768 or chat.",
       "id": "office-depot",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "One competitor price match per identical item per guest",
       "local_ad_channels": [
@@ -5882,9 +6173,9 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
-          "photo": "unstated",
-          "printed_ad": "unstated",
+          "live_page": "accepted",
+          "photo": "accepted",
+          "printed_ad": "accepted",
           "printout": "unstated",
           "screenshot": "unstated"
         },
@@ -5917,8 +6208,27 @@
       ],
       "checked": "2026-12-20",
       "competitor_window_days": null,
-      "competitors": [],
-      "exclude_deals": [],
+      "competitors": [
+        {
+          "categories": [],
+          "channels": [
+            "in_store",
+            "online"
+          ],
+          "conditions": [],
+          "membership_price": "unstated",
+          "names": [],
+          "proof_override": null,
+          "seller": "unstated",
+          "stock": "unstated",
+          "target": "unnamed"
+        }
+      ],
+      "exclude_deals": [
+        "clearance",
+        "refurbished",
+        "special_order"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "online-only retailers",
@@ -5932,8 +6242,7 @@
       "in_store": "yes",
       "limits": null,
       "local_ad_channels": [
-        "in_store",
-        "online"
+        "in_store"
       ],
       "local_ad_proof": null,
       "local_ads": "yes",
@@ -6061,7 +6370,7 @@
       "quote_source": null,
       "requirements": [],
       "shipping": "unstated",
-      "status": "confirmed"
+      "status": "unconfirmed"
     },
     {
       "beat_bp": 0,
@@ -6071,9 +6380,30 @@
       ],
       "checked": "2026-12-20",
       "competitor_window_days": null,
-      "competitors": [],
-      "exclude_deals": [],
-      "exclude_retailers": [],
+      "competitors": [
+        {
+          "categories": [],
+          "channels": [
+            "in_store",
+            "online"
+          ],
+          "conditions": [],
+          "membership_price": "unstated",
+          "names": [],
+          "proof_override": null,
+          "seller": "no_marketplace",
+          "stock": "required",
+          "target": "unnamed"
+        }
+      ],
+      "exclude_deals": [
+        "clearance",
+        "rebate",
+        "limited_time_event"
+      ],
+      "exclude_retailers": [
+        "ebay"
+      ],
       "excluded": [
         "marketplaces (e.g., eBay, Amazon Marketplace, Walmart Marketplace, Temu)",
         "auction or reseller sites",
@@ -6126,7 +6456,7 @@
           "digital_ad": "unstated",
           "live_page": "unstated",
           "photo": "unstated",
-          "printed_ad": "unstated",
+          "printed_ad": "accepted",
           "printout": "unstated",
           "screenshot": "unstated"
         },
@@ -6382,7 +6712,14 @@
     },
     {
       "beat_bp": 0,
-      "blackouts": [],
+      "blackouts": [
+        {
+          "kind": "black_friday"
+        },
+        {
+          "kind": "cyber_monday"
+        }
+      ],
       "categories": [
         "office supply"
       ],
@@ -6403,8 +6740,8 @@
             "Office Depot/OfficeMax"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "office-depot"
           }
@@ -6423,8 +6760,8 @@
             "Target"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "target"
           }
@@ -6443,8 +6780,8 @@
             "Walmart"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "walmart"
           }
@@ -6463,8 +6800,8 @@
             "Best Buy"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "best-buy"
           }
@@ -6483,8 +6820,8 @@
             "Amazon.com"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "amazon"
           }
@@ -6492,8 +6829,7 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
-            "online"
+            "in_store"
           ],
           "conditions": [
             "Staples stores only"
@@ -6504,7 +6840,7 @@
           ],
           "proof_override": null,
           "seller": "unstated",
-          "stock": "unstated",
+          "stock": "required",
           "target": {
             "named": "fedex-office"
           }
@@ -6512,8 +6848,7 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
-            "online"
+            "in_store"
           ],
           "conditions": [
             "Staples stores only"
@@ -6524,7 +6859,7 @@
           ],
           "proof_override": null,
           "seller": "unstated",
-          "stock": "unstated",
+          "stock": "required",
           "target": {
             "named": "the-ups-store"
           }
@@ -6532,7 +6867,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -6543,8 +6877,8 @@
             "Grainger"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "grainger"
           }
@@ -6552,7 +6886,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -6563,8 +6896,8 @@
             "Quill"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "quill"
           }
@@ -6572,7 +6905,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -6583,8 +6915,8 @@
             "WB Mason"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "wb-mason"
           }
@@ -6592,7 +6924,6 @@
         {
           "categories": [],
           "channels": [
-            "in_store",
             "online"
           ],
           "conditions": [
@@ -6603,14 +6934,18 @@
             "Uline"
           ],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": {
             "named": "uline"
           }
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "rebate",
+        "limited_time_event"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "marketplace products sold or shipped by third parties",
@@ -6629,7 +6964,7 @@
       "holiday_note": null,
       "how_to_request": "In store: bring In-Store Valid Proof to a Staples store. Staples.com: call Customer Services at 1-800-333-3330. Staples.com custom print orders: email PrintMarketingServices@Staples.com.",
       "id": "staples",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "One qualifying competitor price match per eligible product per customer per day; pre-tax price",
       "local_ad_channels": [
@@ -6665,11 +7000,11 @@
       "proof": {
         "in_store": {
           "digital_ad": "unstated",
-          "live_page": "unstated",
-          "photo": "unstated",
-          "printed_ad": "unstated",
+          "live_page": "accepted",
+          "photo": "accepted",
+          "printed_ad": "accepted",
           "printout": "unstated",
-          "screenshot": "unstated"
+          "screenshot": "accepted"
         },
         "online": {
           "digital_ad": "unstated",
@@ -6677,7 +7012,7 @@
           "photo": "unstated",
           "printed_ad": "unstated",
           "printout": "unstated",
-          "screenshot": "unstated"
+          "screenshot": "refused"
         }
       },
       "quote": "Staples In-Store Price Match Guarantee — Staples stores will gladly match the price on an eligible product sold in store or online at an In-Store Qualifying Competitor (defined below) or online at Staples.com®.",
@@ -6726,7 +7061,7 @@
       "holiday_note": null,
       "how_to_request": "In store: at checkout or Guest Services, with live proof on your phone and the receipt. Target.com or app orders: chat, or Guest Services at 1-800-591-3869. Target Plus items: by phone.",
       "id": "target",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "Target may deny purchase and limit quantities per guest",
       "local_ad_channels": [
@@ -6745,8 +7080,23 @@
           "in_store",
           "online"
         ],
-        "exclude_deals": [],
-        "proof_override": null,
+        "exclude_deals": [
+          "clearance",
+          "open_box",
+          "refurbished",
+          "used",
+          "coupon",
+          "bundle",
+          "rebate"
+        ],
+        "proof_override": {
+          "digital_ad": "accepted",
+          "live_page": "accepted",
+          "photo": "refused",
+          "printed_ad": "unstated",
+          "printout": "unstated",
+          "screenshot": "refused"
+        },
         "seller": "unstated",
         "stock": "unstated"
       },
@@ -6833,7 +7183,7 @@
         "stock": "unstated"
       },
       "own_window": {
-        "credit": "unstated",
+        "credit": "refund",
         "days": 10,
         "kind": "after_purchase",
         "starts_from": "purchase"
@@ -6889,12 +7239,19 @@
           "membership_price": "unstated",
           "names": [],
           "proof_override": null,
-          "seller": "unstated",
-          "stock": "unstated",
+          "seller": "no_marketplace",
+          "stock": "required",
           "target": "unnamed"
         }
       ],
-      "exclude_deals": [],
+      "exclude_deals": [
+        "clearance",
+        "refurbished",
+        "used",
+        "bundle",
+        "rebate",
+        "special_order"
+      ],
       "exclude_retailers": [],
       "excluded": [
         "third-party or marketplace sellers (e.g., eBay, Amazon Marketplace)",
@@ -7072,7 +7429,7 @@
       "holiday_note": null,
       "how_to_request": "In store, on request; a team member checks the Walgreens.com regular price.",
       "id": "walgreens",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "One price-match transaction per customer per day; stores may limit price adjustments per transaction; no rain checks if out of stock.",
       "local_ad_channels": [
@@ -7088,11 +7445,19 @@
       "online": "unknown",
       "own_site": {
         "channels": [
-          "in_store",
-          "online"
+          "in_store"
         ],
-        "exclude_deals": [],
-        "proof_override": null,
+        "exclude_deals": [
+          "limited_time_event"
+        ],
+        "proof_override": {
+          "digital_ad": "unstated",
+          "live_page": "accepted",
+          "photo": "unstated",
+          "printed_ad": "unstated",
+          "printout": "refused",
+          "screenshot": "refused"
+        },
         "seller": "unstated",
         "stock": "unstated"
       },
@@ -7157,7 +7522,7 @@
       "holiday_note": null,
       "how_to_request": "In a Walmart U.S. store, tell the associate the Walmart.com price at checkout; the Store Manager on duty decides.",
       "id": "walmart",
-      "identity": "unstated",
+      "identity": "model_required",
       "in_store": "yes",
       "limits": "Walmart may limit quantities to one per customer, per item, per day; in New Mexico quantities are limited only for purchases for resale",
       "local_ad_channels": [
@@ -7176,10 +7541,16 @@
           "in_store",
           "online"
         ],
-        "exclude_deals": [],
+        "exclude_deals": [
+          "clearance",
+          "bundle",
+          "rebate",
+          "limited_time_event",
+          "rollback"
+        ],
         "proof_override": null,
-        "seller": "unstated",
-        "stock": "unstated"
+        "seller": "no_marketplace",
+        "stock": "required"
       },
       "own_window": {
         "credit": "unstated",

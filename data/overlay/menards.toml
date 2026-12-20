@@ -1,2 +1,2 @@
 id = "menards"
-window = { kind = "sale_starts_within", pins = ["within 14 days prior to the start of the sale"] }
+window = { kind = "sale_starts_within", credit = "store_credit", pins = ["within 14 days prior to the start of the sale", "Menards Merchandise Credit Check"] }
