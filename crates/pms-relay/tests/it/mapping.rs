@@ -75,7 +75,7 @@ async fn found_through_the_real_transport_then_cached() {
             "/prod/trial/lookup?upc=009800895007".to_owned(),
             format!("/product?key={SENTINEL}&domain=1&code=012345678905"),
             format!(
-                "/v1/products(upc%20in(012345678905,0012345678905))?format=json&show=sku,name,upc,modelNumber,manufacturer,regularPrice,salePrice,onSale,priceUpdateDate,onlineAvailability,inStoreAvailability,url&apiKey={SENTINEL}"
+                "/v1/products(upc%20in(012345678905,0012345678905))?format=json&show=sku,name,upc,modelNumber,manufacturer,regularPrice,salePrice,onSale,priceUpdateDate,onlineAvailability,inStoreAvailability,url,categoryPath.name&apiKey={SENTINEL}"
             ),
         ]
     );

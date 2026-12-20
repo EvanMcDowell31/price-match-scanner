@@ -7,7 +7,7 @@
   "queryTime": "0.005",
   "totalTime": "0.035",
   "partial": false,
-  "canonicalUrl": "/v1/products(upc in(012345678905,0012345678905))?show=sku,name,upc,modelNumber,manufacturer,regularPrice,salePrice,onSale,priceUpdateDate,onlineAvailability,inStoreAvailability,url&format=json&apiKey=YourAPIKey",
+  "canonicalUrl": "/v1/products(upc in(012345678905,0012345678905))?show=sku,name,upc,modelNumber,manufacturer,regularPrice,salePrice,onSale,priceUpdateDate,onlineAvailability,inStoreAvailability,url,categoryPath.name&format=json&apiKey=YourAPIKey",
   "products": [
     {
       "sku": 1234567,
@@ -21,7 +21,12 @@
       "priceUpdateDate": "2026-12-19T09:30:00",
       "onlineAvailability": true,
       "inStoreAvailability": false,
-      "url": "https://www.bestbuy.com/site/example/1234567.p?skuId=1234567"
+      "url": "https://www.bestbuy.com/site/example/1234567.p?skuId=1234567",
+      "categoryPath": [
+        { "name": "Best Buy" },
+        { "name": "Audio" },
+        { "name": "Headphones" }
+      ]
     }
   ]
 }

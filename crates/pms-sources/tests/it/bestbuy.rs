@@ -4,7 +4,7 @@ use pms_sources::bestbuy::{ORIGIN, parse, request};
 
 use crate::support::*;
 
-const SHOW: &str = "sku,name,upc,modelNumber,manufacturer,regularPrice,salePrice,onSale,priceUpdateDate,onlineAvailability,inStoreAvailability,url";
+const SHOW: &str = "sku,name,upc,modelNumber,manufacturer,regularPrice,salePrice,onSale,priceUpdateDate,onlineAvailability,inStoreAvailability,url,categoryPath.name";
 
 #[test]
 fn url_asks_for_the_12_and_13_digit_upcs() {
@@ -45,6 +45,12 @@ fn sample_gives_the_model_number_and_best_buys_own_sale_price() {
     assert!(
         p.field_sources
             .contains(&(ProductField::Model, SourceId::BestBuy))
+    );
+    // The path without its "Best Buy" root, in the form the category reader takes.
+    assert_eq!(p.category.as_deref(), Some("Audio > Headphones"));
+    assert!(
+        p.field_sources
+            .contains(&(ProductField::Category, SourceId::BestBuy))
     );
     assert_eq!(reply.offers.len(), 1);
     let o = &reply.offers[0];
@@ -100,6 +106,33 @@ fn stock_and_dates_are_read_leniently() {
     assert_eq!(reply.offers[1].observed_at, now());
     assert_eq!(reply.offers[1].price, Cents(1235));
     assert_eq!(reply.notes.len(), 1);
+    let p = reply.product.unwrap();
+    assert_eq!(p.category, None, "no categoryPath, no category");
+}
+
+#[test]
+fn a_category_path_of_only_the_root_or_blanks_gives_no_category() {
+    for path in [
+        r#"[{"name":"Best Buy"}]"#,
+        r#"[{"name":"  "},{"name":null},{}]"#,
+        r#"[]"#,
+    ] {
+        let body = format!(r#"{{"products":[{{"name":"A","categoryPath":{path}}}]}}"#);
+        let reply = parse(&nutella(), now(), 200, &no_headers(), &body).unwrap();
+        assert_eq!(reply.product.unwrap().category, None, "{path}");
+    }
+    // Ids come along when a reply carries them, and blank steps drop out.
+    let body = r#"{"products":[{"name":"A","categoryPath":[
+      {"id":"cat00000","name":"Best Buy"},
+      {"id":"abcat0100000","name":"TV & Home Theater"},
+      {"name":" "},
+      {"id":"abcat0101000","name":" TVs "}
+    ]}]}"#;
+    let reply = parse(&nutella(), now(), 200, &no_headers(), body).unwrap();
+    assert_eq!(
+        reply.product.unwrap().category.as_deref(),
+        Some("TV & Home Theater > TVs")
+    );
 }
 
 #[test]

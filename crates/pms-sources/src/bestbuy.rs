@@ -1,5 +1,5 @@
-//! Best Buy Products API: Best Buy's own price and its model number, by UPC
-//! (docs/PLAN.md 5). CORS blocks browsers, so the relay calls it with the key
+//! Best Buy Products API: Best Buy's own price, its model number and its
+//! category path, by UPC (docs/PLAN.md 5). CORS blocks browsers, so the relay calls it with the key
 //! in the URL. Best Buy's terms cap how long its data may be kept at 72 hours;
 //! the cache above this crate enforces that.
 
@@ -20,7 +20,7 @@ use crate::{HttpRequest, RawOffer, SourceError, SourceReply, attribution};
 pub const ORIGIN: &str = "https://api.bestbuy.com";
 
 /// The attributes asked for.
-const SHOW: &str = "sku,name,upc,modelNumber,manufacturer,regularPrice,salePrice,onSale,priceUpdateDate,onlineAvailability,inStoreAvailability,url";
+const SHOW: &str = "sku,name,upc,modelNumber,manufacturer,regularPrice,salePrice,onSale,priceUpdateDate,onlineAvailability,inStoreAvailability,url,categoryPath.name";
 
 /// `GET /v1/products(upc in(<12>,<13>))?format=json&show=…&apiKey=…`. Best
 /// Buy files a UPC under its 12-digit form; both spellings are asked for when
@@ -56,6 +56,27 @@ struct Item {
     #[serde(rename = "onlineAvailability")]
     online_availability: Option<bool>,
     url: Option<String>,
+    #[serde(rename = "categoryPath")]
+    category_path: Option<Vec<CategoryNode>>,
+}
+
+/// One step of `categoryPath`, which runs from the most general category to
+/// the most specific. Only the name is asked for.
+#[derive(Deserialize)]
+struct CategoryNode {
+    name: Option<String>,
+}
+
+/// The category path as one line for the category reader in pms-policy, such
+/// as "TV & Home Theater > TVs". The root, `cat00000` "Best Buy", names no
+/// kind of goods and is left out.
+fn category_line(path: Option<&[CategoryNode]>) -> Option<String> {
+    let names: Vec<String> = path?
+        .iter()
+        .filter_map(|node| clean(node.name.as_deref()))
+        .filter(|name| !name.eq_ignore_ascii_case("best buy"))
+        .collect();
+    (!names.is_empty()).then(|| names.join(" > "))
 }
 
 /// Parses a products reply: the first product is the identity, and each
@@ -121,6 +142,12 @@ pub fn parse(
         &mut product,
         ProductField::Model,
         usable_model(first.model_number.as_deref(), gtin),
+        source,
+    );
+    set_field(
+        &mut product,
+        ProductField::Category,
+        category_line(first.category_path.as_deref()),
         source,
     );
     let mut notes = Vec::new();
