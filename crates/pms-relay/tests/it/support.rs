@@ -2,6 +2,7 @@
 //! fake upstream on a socket, and requests through the router.
 
 use std::collections::HashMap;
+use std::io::Write;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -9,8 +10,10 @@ use std::sync::{Arc, Mutex};
 use axum::Router;
 use axum::body::Body;
 use axum::extract::Request;
-use axum::http::{HeaderMap, Response, StatusCode};
+use axum::http::{HeaderMap, HeaderName, Response, StatusCode};
 use axum::response::IntoResponse;
+use flate2::Compression;
+use flate2::write::GzEncoder;
 use jiff::Timestamp;
 use pms_core::{Gtin14, check_digit};
 use pms_relay::auth::{Minted, mint_from};
@@ -227,8 +230,33 @@ impl Transport for Scripted {
 
 pub enum Behaviour {
     Reply(RawReply),
+    /// A reply whose body is bytes, such as a compressed one.
+    Bytes {
+        status: u16,
+        headers: Vec<(String, String)>,
+        body: Vec<u8>,
+    },
     /// Never answers.
     Stall,
+}
+
+/// `data` as one gzip member.
+pub fn gzip(data: &[u8]) -> Vec<u8> {
+    let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+    enc.write_all(data).unwrap();
+    enc.finish().unwrap()
+}
+
+/// `r` with its body gzipped and `Content-Encoding: gzip`, whatever the
+/// request asked for.
+pub fn gzipped(r: RawReply) -> Behaviour {
+    let mut headers = r.headers;
+    headers.push(("Content-Encoding".to_owned(), "gzip".to_owned()));
+    Behaviour::Bytes {
+        status: r.status,
+        body: gzip(r.body.as_bytes()),
+        headers,
+    }
 }
 
 /// A small axum server on `127.0.0.1:0`.
@@ -236,6 +264,7 @@ pub struct FakeUpstream {
     pub base: String,
     hits: Arc<AtomicUsize>,
     seen: Arc<Mutex<Vec<String>>>,
+    asked: Arc<Mutex<Vec<String>>>,
 }
 
 impl FakeUpstream {
@@ -247,6 +276,32 @@ impl FakeUpstream {
     pub fn seen(&self) -> Vec<String> {
         self.seen.lock().unwrap().clone()
     }
+
+    /// Each request's `Accept-Encoding` (`none` when absent), in order.
+    pub fn accept_encodings(&self) -> Vec<String> {
+        self.asked.lock().unwrap().clone()
+    }
+}
+
+/// `resp` with the given headers that the relay reads. Recorded headers that
+/// described the original transfer (length, chunking) are left out.
+fn with_headers(mut resp: Response<Body>, headers: Vec<(String, String)>) -> Response<Body> {
+    for (k, v) in headers {
+        let lower = k.to_ascii_lowercase();
+        if lower.starts_with("x-ratelimit")
+            || [
+                "retry-after",
+                "content-type",
+                "content-encoding",
+                "location",
+            ]
+            .contains(&lower.as_str())
+        {
+            resp.headers_mut()
+                .insert::<HeaderName>(lower.parse().unwrap(), v.parse().unwrap());
+        }
+    }
+    resp
 }
 
 /// Starts a fake whose answer to each request is `behave(path_and_query)`.
@@ -257,10 +312,11 @@ pub async fn fake_upstream(
     let base = format!("http://{}", listener.local_addr().unwrap());
     let hits = Arc::new(AtomicUsize::new(0));
     let seen = Arc::new(Mutex::new(Vec::new()));
+    let asked = Arc::new(Mutex::new(Vec::new()));
     let behave = Arc::new(behave);
-    let (h, s) = (hits.clone(), seen.clone());
+    let (h, s, a) = (hits.clone(), seen.clone(), asked.clone());
     let app = Router::new().fallback(move |req: Request| {
-        let (behave, hits, seen) = (behave.clone(), h.clone(), s.clone());
+        let (behave, hits, seen, asked) = (behave.clone(), h.clone(), s.clone(), a.clone());
         async move {
             let pq = req
                 .uri()
@@ -269,25 +325,24 @@ pub async fn fake_upstream(
                 .unwrap_or_default();
             hits.fetch_add(1, Ordering::SeqCst);
             seen.lock().unwrap().push(pq.clone());
+            let encoding = req
+                .headers()
+                .get("accept-encoding")
+                .map_or("none", |v| v.to_str().unwrap());
+            asked.lock().unwrap().push(encoding.to_owned());
             match behave(&pq) {
-                Behaviour::Reply(r) => {
-                    let mut resp =
-                        (StatusCode::from_u16(r.status).unwrap(), r.body).into_response();
-                    for (k, v) in r.headers {
-                        let lower = k.to_ascii_lowercase();
-                        if lower.starts_with("x-ratelimit")
-                            || lower == "retry-after"
-                            || lower == "content-type"
-                            || lower == "location"
-                        {
-                            resp.headers_mut().insert::<axum::http::HeaderName>(
-                                lower.parse().unwrap(),
-                                v.parse().unwrap(),
-                            );
-                        }
-                    }
-                    resp
-                }
+                Behaviour::Reply(r) => with_headers(
+                    (StatusCode::from_u16(r.status).unwrap(), r.body).into_response(),
+                    r.headers,
+                ),
+                Behaviour::Bytes {
+                    status,
+                    headers,
+                    body,
+                } => with_headers(
+                    (StatusCode::from_u16(status).unwrap(), body).into_response(),
+                    headers,
+                ),
                 Behaviour::Stall => std::future::pending::<Response<Body>>().await,
             }
         }
@@ -295,7 +350,27 @@ pub async fn fake_upstream(
     tokio::spawn(async move {
         let _ = axum::serve(listener, app).await;
     });
-    FakeUpstream { base, hits, seen }
+    FakeUpstream {
+        base,
+        hits,
+        seen,
+        asked,
+    }
+}
+
+/// A fake that answers every request with `status`, `headers` and the
+/// bytes `body`.
+pub async fn fake_bytes(status: u16, headers: &[(&str, &str)], body: Vec<u8>) -> FakeUpstream {
+    let headers: Vec<(String, String)> = headers
+        .iter()
+        .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+        .collect();
+    fake_upstream(move |_| Behaviour::Bytes {
+        status,
+        headers: headers.clone(),
+        body: body.clone(),
+    })
+    .await
 }
 
 /// A fake that answers every request with `status`, `headers` and `body`.

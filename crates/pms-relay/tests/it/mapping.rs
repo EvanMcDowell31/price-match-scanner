@@ -1,11 +1,7 @@
 //! docs/PLAN.md 6.2, row by row, through the real transport (reqwest) to fake
 //! upstreams on 127.0.0.1 serving the fixtures and injecting failures.
 
-use std::sync::{Arc, Mutex};
-
-use axum::Router;
-use axum::http::HeaderMap;
-use pms_sources::CacheStatus;
+use pms_sources::{CacheStatus, RelayReply};
 use tokio::time::{Duration, Instant};
 
 use crate::support::*;
@@ -252,39 +248,78 @@ async fn a_body_over_4_mib_is_a_bad_response() {
         .assert_error(502, "upstream_bad_response", None);
 }
 
-/// reqwest here has no decompression, so the relay asks for plain bodies,
-/// and a compressed reply (from a server that ignores the request) is a bad
-/// response rather than binary handed to a parser.
+// ---------------------------------------------------------------- content coding
+
+/// A reply with the times that differ between two fetches set aside.
+fn timeless(mut reply: RelayReply) -> RelayReply {
+    reply.fetched_at = jiff::Timestamp::UNIX_EPOCH;
+    for offer in &mut reply.offers {
+        offer.observed_at = jiff::Timestamp::UNIX_EPOCH;
+    }
+    reply
+}
+
+/// The fixtures gzipped whatever was asked, as Keepa may answer: each reads
+/// exactly like the plain fixture, and every request asked for gzip.
 #[tokio::test]
-async fn asks_for_plain_bodies_and_refuses_compressed_ones() {
-    let asked = Arc::new(Mutex::new(Vec::new()));
-    let log = asked.clone();
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let base = format!("http://{}", listener.local_addr().unwrap());
-    let fake = Router::new().fallback(move |headers: HeaderMap| {
-        let log = log.clone();
-        async move {
-            let encoding = headers
-                .get("accept-encoding")
-                .and_then(|v| v.to_str().ok())
-                .unwrap_or("none")
-                .to_owned();
-            log.lock().unwrap().push(encoding);
-            // The start of a gzip member.
-            let gzip = vec![0x1f_u8, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0x03];
-            (
-                [
-                    ("content-encoding", "gzip"),
-                    ("content-type", "application/json"),
-                ],
-                gzip,
-            )
-        }
-    });
-    tokio::spawn(async move {
-        let _ = axum::serve(listener, fake).await;
-    });
-    let app = http_app(&base);
+async fn gzip_replies_read_like_plain_ones() {
+    let zipped = fake_upstream(|pq| gzipped(fixture_reply(pq))).await;
+    let plain = fake_upstream(|pq| Behaviour::Reply(fixture_reply(pq))).await;
+    let (app, plain_app) = (http_app(&zipped.base), http_app(&plain.base));
+    for route in ALL {
+        let gtin = gtin_for(route);
+        let got = lookup(&app, route, &gtin).await;
+        assert_eq!(got.status, 200, "{route}: {}", got.body);
+        let reply = got.relay();
+        assert!(reply.found, "{route}");
+        let want = lookup(&plain_app, route, &gtin).await.relay();
+        assert_eq!(timeless(reply), timeless(want), "{route}");
+    }
+    assert_eq!(zipped.accept_encodings(), vec!["gzip"; ALL.len()]);
+}
+
+/// The 4 MiB cap holds after inflating: a small gzip body that inflates past
+/// it is refused.
+#[tokio::test]
+async fn a_gzip_body_inflating_past_4_mib_is_a_bad_response() {
+    let big = format!(r#"{{"products":[],"pad":"{}"}}"#, "x".repeat(5 << 20));
+    let body = gzip(big.as_bytes());
+    assert!(body.len() < 64 << 10, "{} bytes compressed", body.len());
+    let fake = fake_bytes(200, &[("Content-Encoding", "gzip")], body).await;
+    lookup(&http_app(&fake.base), KEEPA, &example())
+        .await
+        .assert_error(502, "upstream_bad_response", None);
+}
+
+#[tokio::test]
+async fn a_corrupt_gzip_body_is_a_bad_response() {
+    let plain = fixture("docs/keepa-product.json");
+    let good = gzip(plain.as_bytes());
+    let mut bad_crc = good.clone();
+    let crc = bad_crc.len() - 8;
+    bad_crc[crc] ^= 0xff;
+    for (what, body) in [
+        ("bad CRC", bad_crc),
+        ("cut short", good[..good.len() / 2].to_vec()),
+        ("not gzip at all", plain.into_bytes()),
+    ] {
+        let fake = fake_bytes(200, &[("Content-Encoding", "gzip")], body).await;
+        let got = lookup(&http_app(&fake.base), KEEPA, &example()).await;
+        assert_eq!(got.status, 502, "{what}: {}", got.body);
+        assert_eq!(got.error().code, "upstream_bad_response", "{what}");
+    }
+}
+
+/// Only gzip is read; any other coding is refused, never handed to a parser.
+#[tokio::test]
+async fn brotli_is_still_refused() {
+    let fake = fake_bytes(
+        200,
+        &[("Content-Encoding", "br")],
+        vec![0x1b, 0x0e, 0x00, 0xf8, 0x25, 0x00, 0xa2, 0x03],
+    )
+    .await;
+    let app = http_app(&fake.base);
     for route in ALL {
         lookup(&app, route, &gtin_for(route)).await.assert_error(
             502,
@@ -292,7 +327,25 @@ async fn asks_for_plain_bodies_and_refuses_compressed_ones() {
             None,
         );
     }
-    assert_eq!(*asked.lock().unwrap(), vec!["identity"; ALL.len()]);
+}
+
+/// An empty body labelled gzip has nothing to inflate, so its status still
+/// picks the 6.2 row.
+#[tokio::test]
+async fn an_empty_gzip_body_keeps_its_status_row() {
+    let fake = fake_bytes(503, &[("Content-Encoding", "gzip")], Vec::new()).await;
+    lookup(&http_app(&fake.base), KEEPA, &example())
+        .await
+        .assert_error(503, "upstream_unavailable", None);
+    let fake = fake_bytes(
+        429,
+        &[("Content-Encoding", "gzip"), ("Retry-After", "17")],
+        Vec::new(),
+    )
+    .await;
+    lookup(&http_app(&fake.base), BESTBUY, &example())
+        .await
+        .assert_error(503, "upstream_rate_limited", Some("17"));
 }
 
 #[tokio::test]
