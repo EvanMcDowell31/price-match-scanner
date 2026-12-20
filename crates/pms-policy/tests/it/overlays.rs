@@ -8,7 +8,6 @@ use pms_policy::overlay;
 fn every_overlay_file_parses_and_names_its_id() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/overlay");
     let mut files = 0;
-    let mut stubs = 0;
     for entry in std::fs::read_dir(dir).unwrap() {
         let path = entry.unwrap().path();
         let name = path.file_name().unwrap().to_string_lossy().into_owned();
@@ -16,12 +15,10 @@ fn every_overlay_file_parses_and_names_its_id() {
         let parsed = overlay::parse(&text).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert_eq!(format!("{}.toml", parsed.id), name);
         files += 1;
-        if text.starts_with("# stub: typed rules pending\n") {
-            stubs += 1;
-        }
     }
+    // Stubs are filled in four parallel branches (T15); a test that none is
+    // left comes once all four are merged.
     assert_eq!(files, 51);
-    assert_eq!(stubs, 50, "every overlay but Best Buy's is a stub");
 }
 
 #[test]
