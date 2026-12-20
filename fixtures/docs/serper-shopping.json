@@ -1,0 +1,61 @@
+{
+  "searchParameters": {
+    "q": "nike air max",
+    "gl": "us",
+    "type": "shopping"
+  },
+  "shopping": [
+    {
+      "title": "Nike Air Max 97 GS 'White Metallic Silver'",
+      "source": "Nike",
+      "link": "https://www.nike.com/t/air-max-97-big-kids-shoes-fQk07c/921522-104?nikemt=true&srsltid=EXAMPLE",
+      "price": "$104.97",
+      "delivery": "$8.00 shipping",
+      "imageUrl": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:EXAMPLE",
+      "rating": 4.5,
+      "ratingCount": 1,
+      "offers": "10+",
+      "productId": "4195027484078128635",
+      "position": 1
+    },
+    {
+      "title": "Nike Men's Air Max SC Shoes, Size 12.5, White/Black/White",
+      "source": "DICK'S Sporting Goods",
+      "link": "https://www.dickssportinggoods.com/p/nike-mens-air-max-sc-shoes-22nikmrmxscpltgrymns/22nikmrmxscpltgrymns?sku=21581294&srsltid=EXAMPLE",
+      "price": "$89.99",
+      "delivery": "Free shipping",
+      "imageUrl": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:EXAMPLE",
+      "rating": 4.5,
+      "ratingCount": 3,
+      "offers": "4",
+      "productId": "8642677784755557454",
+      "position": 2
+    },
+    {
+      "title": "Nike Air Max 1 Medium Olive White/Black, 8",
+      "source": "Finish Line",
+      "link": "https://www.finishline.com/store/browse/productDetail.jsp?productId=prod2776646&brand_name=NIKE&styleId=FD9082&colorId=102",
+      "price": "$1,105.00",
+      "delivery": "Free shipping",
+      "imageUrl": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:EXAMPLE",
+      "rating": 4.5,
+      "ratingCount": 791,
+      "offers": "10+",
+      "productId": "7790597859974711893",
+      "position": 3
+    },
+    {
+      "title": "Nike Air Max 90 PS - White",
+      "source": "Amazon.com - Seller",
+      "link": "https://www.amazon.com/Air-Max-LTR-Little-Kid/dp/B085GJTN15?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=AURITBVDBH2KR",
+      "price": "$80.00",
+      "delivery": "Free shipping",
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:EXAMPLE",
+      "rating": 4.5,
+      "ratingCount": 1,
+      "offers": "10+",
+      "productId": "16238385009977437579",
+      "position": 4
+    }
+  ]
+}

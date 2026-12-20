@@ -7,6 +7,17 @@ use crate::SourceError;
 
 pub(crate) type Headers = [(String, String)];
 
+/// Percent-encodes a query value: letters, digits and `-._~` stay.
+pub(crate) fn enc(value: &str) -> String {
+    use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, utf8_percent_encode};
+    const SET: &AsciiSet = &NON_ALPHANUMERIC
+        .remove(b'-')
+        .remove(b'.')
+        .remove(b'_')
+        .remove(b'~');
+    utf8_percent_encode(value, SET).to_string()
+}
+
 /// First header called `name`, ignoring case.
 pub(crate) fn header<'a>(headers: &'a Headers, name: &str) -> Option<&'a str> {
     headers

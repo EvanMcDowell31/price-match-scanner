@@ -5,5 +5,7 @@
 
 mod off;
 mod open_prices;
+mod searchapi;
+mod serper;
 mod support;
 mod upcitemdb;

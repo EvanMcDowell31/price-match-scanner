@@ -1,0 +1,5 @@
+URL: https://serper.dev/
+Date read: 2026-12-20 (saved with the research notes)
+What it is: the first four items of the `shopping` array that Serper's home page shows as the response of its Google SERP API (the page's "Search" tab; the `/shopping` endpoint's own response page is not in the research notes).
+Edited: `imageUrl` values and `srsltid` tracking values are cut to EXAMPLE. The Finish Line price is changed from "$105.00" to "$1,105.00" to test thousands separators. `searchParameters` is added, a minimal guess at the envelope. The page does not show the surrounding fields (such as a credits count).
+Not real: nothing was fetched with a key. To be replaced by a recorded response once a key exists.

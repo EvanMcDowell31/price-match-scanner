@@ -1,0 +1,5 @@
+URL: https://www.searchapi.io/docs/google-shopping
+Date read: 2026-12-20 (saved with the research notes)
+What it is: the "Shopping Results" examples on SearchApi's Google Shopping documentation page. The first result is the documented PlayStation 5 example, the second the documented iPhone 15 Pro Max example (with its installment object), the third the Micro Center keyboard from the page's categorized results. The page shows each as an excerpt; this file joins them into one response.
+Edited: `product_token` values are cut to "TRIMMED"; `search_metadata` is a minimal object (the page's own metadata example is for another engine); the `search_parameters` are the iPhone example's. The third result has no `delivery` field, as on the page.
+Not real: nothing was fetched with a key. To be replaced by a recorded response once a key exists.

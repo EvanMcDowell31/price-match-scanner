@@ -1,0 +1,69 @@
+{
+  "search_metadata": {
+    "id": "search_EXAMPLE",
+    "status": "Success",
+    "created_at": "2026-11-30T13:20:02Z"
+  },
+  "search_parameters": {
+    "engine": "google_shopping",
+    "q": "Iphone",
+    "gl": "us",
+    "hl": "en"
+  },
+  "shopping_results": [
+    {
+      "position": 1,
+      "product_id": "8039622388823297908",
+      "title": "Sony Playstation 5 Digital",
+      "product_link": "https://www.google.com/search?q=Sony+PlayStation+5+Slim+Console+Digital+Edition&ibp=oshop&prds=gpcid:7280282012146974389,headlineOfferDocid:9784129915425045884,imageDocid:6744322870047317904,pvo:3,pvt:hg&gl=us&hl=en&udm=28",
+      "seller": "GameStop",
+      "offers": "3+",
+      "extracted_offers": 3,
+      "offers_link": "https://www.google.com/search?q=Sony+PlayStation+5+Slim+Console+Digital+Edition&ibp=oshop&prds=gpcid:7280282012146974389,headlineOfferDocid:9784129915425045884,imageDocid:6744322870047317904,pvo:3,pvt:hg&gl=us&hl=en&udm=28",
+      "price": "$429.99",
+      "extracted_price": 429.99,
+      "rating": 4.4,
+      "reviews": 9400,
+      "delivery": "Free by 7/16",
+      "durability": "Pre-owned",
+      "product_token": "TRIMMED"
+    },
+    {
+      "position": 2,
+      "product_id": "5458859202991111437",
+      "title": "Apple iPhone 15 Pro Max",
+      "product_link": "https://www.google.com/shopping/product/5458859202991111437?gl=us&hl=en",
+      "seller": "T-Mobile",
+      "offers": "10+",
+      "extracted_offers": 10,
+      "offers_link": "https://www.google.com/shopping/product/5458859202991111437/offers?gl=us&hl=en&uule=w+CAIQICIYQ2FsaWZvcm5pYSxVbml0ZWQgU3RhdGVz",
+      "price": "$399.99 now",
+      "extracted_price": 399.99,
+      "installment": {
+        "down_payment": "$399.99 now",
+        "extracted_down_payment": 399.99,
+        "months": "24",
+        "extracted_months": 24,
+        "cost_per_month": "$50/mo",
+        "extracted_cost_per_month": 50
+      },
+      "rating": 4.5,
+      "reviews": 17000,
+      "delivery": "Free delivery",
+      "product_token": "TRIMMED"
+    },
+    {
+      "position": 3,
+      "product_id": "4603642511690907054",
+      "title": "GravaStar Mercury K98 Pro Wireless Mechanical Gaming Keyboard",
+      "product_link": "https://www.google.com/search?q=Mechanical+Keyboard&ibp=oshop&prds=catalogid:4603642511690907054,gpcid:12323468600462210222,headlineOfferDocid:4588585209288934110,imageDocid:1924839028999907255,pvo:25,pvt:hg&gl=us&hl=en&udm=28",
+      "offers": "& more",
+      "price": "$259.95",
+      "extracted_price": 259.95,
+      "rating": 4.5,
+      "reviews": 107,
+      "seller": "Micro Center",
+      "product_token": "TRIMMED"
+    }
+  ]
+}

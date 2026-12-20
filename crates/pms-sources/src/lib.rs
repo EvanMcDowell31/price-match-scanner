@@ -19,6 +19,8 @@ mod common;
 mod decimal;
 pub mod off;
 pub mod open_prices;
+pub mod searchapi;
+pub mod serper;
 mod types;
 pub mod upcitemdb;
 
