@@ -1,0 +1,11 @@
+{
+  "id": "{{BASE}}",
+  "name": "Price Match Scanner",
+  "short_name": "Price Match",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": []
+}

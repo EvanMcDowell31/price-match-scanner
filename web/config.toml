@@ -1,0 +1,23 @@
+# Every origin the app may connect to besides its own, reviewed in one place.
+#
+# `cargo xtask dist` builds the CSP's connect-src from this file: 'self', then
+# api_origins, then relay_origin when it is set (docs/PLAN.md 2.6). The
+# service worker sends the same origins straight to the network (plan 2.5).
+#
+# Only the browser-direct APIs of plan section 5 belong here. Never add a
+# retailer's origin: the app never fetches a retailer's page (plan A3).
+# Each entry is a bare origin: https://, a lowercase host, an optional port.
+
+api_origins = [
+    "https://world.openfoodfacts.org",     # Open Food Facts
+    "https://world.openproductsfacts.org", # Open Products Facts
+    "https://world.openbeautyfacts.org",   # Open Beauty Facts
+    "https://prices.openfoodfacts.org",    # Open Prices
+    "https://api.upcitemdb.com",           # UPCitemdb, paid plan with the user's own key
+    "https://www.searchapi.io",            # SearchApi, with the user's own key
+    "https://google.serper.dev",           # Serper, with the user's own key
+]
+
+# The relay (plan 6) serves Keepa, Best Buy and the UPCitemdb trial, whose
+# keys or CORS rules keep them off the device. Empty until it is deployed (T54).
+relay_origin = ""
