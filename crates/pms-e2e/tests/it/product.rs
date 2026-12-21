@@ -8,7 +8,7 @@ use pms_e2e::{Fixture, Launch, Result, Session, StaticServer, Tab};
 use serde_json::{Value, json};
 
 use crate::shell::wait_for_screen;
-use crate::support::{assert_fits, assert_static_or_fixture, small_phone, text_size};
+use crate::support::{assert_fits, assert_static_or_fixture, pick_store, small_phone, text_size};
 
 /// A valid UPC-A as GTIN-14, and its GTIN-13 (what Open Food Facts is asked).
 const GADGET: &str = "00012345678905";
@@ -404,5 +404,96 @@ async fn a_coupon_says_what_it_is_and_offers_no_edit() -> Result<()> {
     tab.assert_clean().await?;
     let log = session.close().await?;
     crate::shell::assert_only_static_server(&log, &server);
+    Ok(())
+}
+
+/// Open Food Facts knows `GADGET`; Open Prices has Walmart's price and one
+/// from a shop with no policy on file.
+fn knows_gadget_with_prices() -> Launch {
+    let day = (jiff::Timestamp::now() - jiff::SignedDuration::from_hours(24)).to_string()[..10]
+        .to_owned();
+    let prices = json!({ "items": [
+        { "price": 19.49, "currency": "USD", "date": day, "price_per": "UNIT",
+          "location": { "osm_brand": "Walmart" } },
+        { "price": 17.99, "currency": "USD", "date": day, "price_per": "UNIT",
+          "location": { "osm_name": "Corner Shop" } },
+    ]});
+    Launch::new()
+        .fixture(Fixture::bytes(
+            &format!("https://prices.openfoodfacts.org/api/v1/prices?product_code={GADGET_13}&*"),
+            "application/json",
+            prices.to_string(),
+        ))
+        .fixture(Fixture::bytes(
+            &format!("https://world.openfoodfacts.org/api/v2/product/{GADGET_13}.json*"),
+            "application/json",
+            json!({ "status": 1, "product": { "product_name": "Example Gadget" } }).to_string(),
+        ))
+        .open_sources_not_found()
+}
+
+/// Adds a typed price through the form without moving the focus, as a
+/// source answering would change the report under the user.
+async fn add_quietly(tab: &Tab, competitor: &str, price: &str) -> Result<()> {
+    tab.run(&format!(
+        r##"(() => {{
+  const set = (selector, value) => {{
+    const el = document.querySelector(selector);
+    el.value = value;
+    el.dispatchEvent(new Event("input", {{ bubbles: true }}));
+  }};
+  set("#product-competitor-filter", {competitor});
+  set("#product-price", {price});
+  document.querySelector("section[aria-labelledby=product-add-heading] form").requestSubmit();
+}})()"##,
+        competitor = Value::String(competitor.to_owned()),
+        price = Value::String(price.to_owned()),
+    ))
+    .await
+}
+
+/// The lead keeps its place while the report changes under it: focus on
+/// its "Open card" and its open "Why" survive another price arriving that
+/// doesn't change what to ask for.
+#[tokio::test]
+async fn the_lead_keeps_focus_while_the_report_changes() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = knows_gadget_with_prices().start(&server).await?;
+    let tab = open_product(&session, &server, false).await?;
+    pick_store(&tab, "staples", "Staples").await?;
+    add_quietly(&tab, "office depot", "18.99").await?;
+    tab.wait_for_text(".product-lead-text", "Ask for $18.99 at Staples")
+        .await?;
+    tab.run(
+        r#"(() => {
+  globalThis.__card = document.querySelector(".product-lead a.product-button");
+  globalThis.__card.focus();
+  document.querySelector(".product-lead details.verdict-why").open = true;
+})()"#,
+    )
+    .await?;
+
+    // A price Staples won't match: a new row, the same lead.
+    add_quietly(&tab, "lowe", "30.00").await?;
+    tab.wait_for("[...document.querySelectorAll('.product-offer-head')].some((el) => el.textContent.includes('$30.00'))")
+        .await?;
+    let kept: Value = tab
+        .eval(
+            r#"({
+  connected: globalThis.__card.isConnected,
+  focused: document.activeElement === globalThis.__card,
+  why: document.querySelector(".product-lead details.verdict-why")?.open ?? false,
+  lead: document.querySelector(".product-lead-text").textContent,
+})"#,
+        )
+        .await?;
+    assert_eq!(
+        kept,
+        json!({ "connected": true, "focused": true, "why": true, "lead": "Ask for $18.99 at Staples" }),
+        "the lead was rebuilt under the user"
+    );
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_static_or_fixture(&log, &server);
     Ok(())
 }

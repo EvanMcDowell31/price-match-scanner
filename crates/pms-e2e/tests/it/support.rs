@@ -270,3 +270,22 @@ pub(crate) fn assert_static_or_fixture(log: &NetworkLog, server: &StaticServer) 
         "requests that went neither to the static server nor to a fixture: {elsewhere:#?}"
     );
 }
+
+/// Picks the store whose name starts the header picker's list for `filter`.
+pub(crate) async fn pick_store(tab: &Tab, filter: &str, name: &str) -> Result<()> {
+    tab.click(".store-button").await?;
+    tab.wait_for("document.querySelector('dialog.picker').open")
+        .await?;
+    tab.page()
+        .find_element("#store-filter")
+        .await?
+        .click()
+        .await?
+        .type_str(filter)
+        .await?;
+    tab.wait_for_text(".picker-list li:first-child button", name)
+        .await?;
+    tab.click(".picker-list li:first-child button").await?;
+    tab.wait_for_text(".store-button", &format!("I'm at {name}"))
+        .await
+}

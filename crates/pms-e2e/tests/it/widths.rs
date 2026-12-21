@@ -55,7 +55,7 @@ use serde_json::{Value, json};
 
 use crate::purchases::{fill, record_purchase};
 use crate::shell::{assert_only_static_server, wait_for_screen};
-use crate::support::{TempDir, assert_static_or_fixture, fit_problems, text_size};
+use crate::support::{TempDir, assert_static_or_fixture, fit_problems, pick_store, text_size};
 
 /// The vendored axe-core 4.14.1, injected by the test only.
 const AXE: &str = include_str!("../../vendor/axe-core/axe.min.js");
@@ -968,19 +968,6 @@ fn product_fixtures() -> Launch {
 async fn open_product(tab: &Tab, code: &str) -> Result<()> {
     type_hash(tab, &format!("#/p/{code}")).await?;
     wait_for_screen(tab, "Product").await
-}
-
-/// Picks the store whose name starts the picker's list for `filter`.
-async fn pick_store(tab: &Tab, filter: &str, name: &str) -> Result<()> {
-    tab.click(".store-button").await?;
-    tab.wait_for("document.querySelector('dialog.picker').open")
-        .await?;
-    fill(tab, "#store-filter", filter).await?;
-    tab.wait_for_text(".picker-list li:first-child button", name)
-        .await?;
-    tab.click(".picker-list li:first-child button").await?;
-    tab.wait_for_text(".store-button", &format!("I'm at {name}"))
-        .await
 }
 
 /// Waits until the first `selector` says `words`, among others.
