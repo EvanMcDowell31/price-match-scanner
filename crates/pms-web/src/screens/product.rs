@@ -111,6 +111,7 @@ pub fn ProductScreen(gtin: Gtin14) -> impl IntoView {
         CodeKind::Book => view! {
             {identity}
             <NotesSection report />
+            <OffersSection report />
             <CheckLiveSection report />
             <AddPrice gtin=gtin.clone() lookup />
         }

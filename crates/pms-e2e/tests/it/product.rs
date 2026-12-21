@@ -493,6 +493,39 @@ async fn a_book_is_not_looked_up() -> Result<()> {
     Ok(())
 }
 
+/// A price typed for a book shows, with its verdict and its card, as it
+/// does for any item.
+#[tokio::test]
+async fn a_typed_price_for_a_book_shows_with_its_verdict() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = Launch::new().start(&server).await?;
+    let tab = session.open(&server.url("")).await?;
+    wait_for_screen(&tab, "Scan").await?;
+    pick_home_depot(&tab).await?;
+    tab.run("location.hash = '#/p/09780306406157'").await?;
+    wait_for_screen(&tab, "Product").await?;
+    type_into(&tab, "#product-competitor-filter", "amazon").await?;
+    tab.wait_for("document.querySelector('#product-competitor')?.value === 'amazon'")
+        .await?;
+    type_into(&tab, "#product-price", "9.99").await?;
+    tab.click(ADD).await?;
+    tab.wait_for("document.querySelector('.product-saved')")
+        .await?;
+    tab.wait_for("document.querySelectorAll('.product-offer').length === 1")
+        .await?;
+    let row = text_of(&tab, ".product-offer").await?;
+    assert!(row.contains("Amazon") && row.contains("$9.99"), "{row}");
+    tab.wait_for("document.querySelector('.product-offer .verdict-label')")
+        .await?;
+    tab.click(".product-offer a.product-button").await?;
+    wait_for_screen(&tab, "Cashier card").await?;
+
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    crate::shell::assert_only_static_server(&log, &server);
+    Ok(())
+}
+
 /// A coupon gets no lookup and no Edit, so once the screen has settled it
 /// offers neither: it says what the code is.
 #[tokio::test]
