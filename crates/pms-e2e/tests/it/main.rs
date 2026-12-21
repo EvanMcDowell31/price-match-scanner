@@ -7,6 +7,7 @@
 
 mod card;
 mod harness;
+mod lookup;
 mod offline;
 mod product;
 mod purchases;
