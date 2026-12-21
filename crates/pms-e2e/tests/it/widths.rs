@@ -25,6 +25,7 @@
 //!   screen pad by them;
 //! - nothing sticks out sideways and the page doesn't scroll sideways;
 //! - the screen's primary things show without scrolling ([`Spec::primary`]);
+//! - a date (`2026-12-19`) in [`Spec::dates`] sits on one line;
 //! - a verdict is a word and an icon, and every live region is polite.
 //!
 //! axe-core (vendored, `vendor/axe-core/`) then runs on the whole document
@@ -97,6 +98,8 @@ struct Spec {
     primary: &'static [&'static str],
     /// Selectors with a smallest computed font size in px.
     big: &'static [(&'static str, f64)],
+    /// Selectors whose dates (`YYYY-MM-DD`) must each sit on one line.
+    dates: &'static [&'static str],
 }
 
 impl Spec {
@@ -105,6 +108,7 @@ impl Spec {
             name,
             primary: &[],
             big: &[],
+            dates: &[],
         }
     }
 
@@ -117,6 +121,12 @@ impl Spec {
     /// Elements that must be at least this size (px) as computed.
     const fn big(mut self, sizes: &'static [(&'static str, f64)]) -> Self {
         self.big = sizes;
+        self
+    }
+
+    /// Elements whose dates must not break across lines.
+    const fn dates(mut self, selectors: &'static [&'static str]) -> Self {
+        self.dates = selectors;
         self
     }
 }
@@ -350,8 +360,9 @@ async fn set_media(tab: &Tab, dark: bool, reduce: bool) -> Result<()> {
 async fn page_problems(tab: &Tab, spec: &Spec) -> Result<Vec<String>> {
     let primary = serde_json::to_string(spec.primary).unwrap_or_default();
     let big = serde_json::to_string(spec.big).unwrap_or_default();
+    let dates = serde_json::to_string(spec.dates).unwrap_or_default();
     tab.eval(&format!(
-        "({PAGE_CHECKS})({{ primary: {primary}, big: {big} }})"
+        "({PAGE_CHECKS})({{ primary: {primary}, big: {big}, dates: {dates} }})"
     ))
     .await
 }
@@ -487,6 +498,22 @@ const PAGE_CHECKS: &str = r##"(spec) => {
     if (!el) { found.push(`${selector} isn't on the page`); continue; }
     const size = parseFloat(getComputedStyle(el).fontSize);
     if (size < least) found.push(`${selector} has text of ${size} px, under ${least} px`);
+  }
+  // A date reads as one: it never breaks across lines.
+  for (const selector of spec.dates) {
+    const el = document.querySelector(selector);
+    if (!el) { found.push(`${selector} isn't on the page`); continue; }
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (const match of node.data.matchAll(/\d{4}-\d{2}-\d{2}/g)) {
+        const range = document.createRange();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+        if (lines > 1) found.push(`${selector}: the date ${match[0]} breaks over ${lines} lines`);
+      }
+    }
   }
 
   // A verdict is a word and an icon.
@@ -1122,7 +1149,12 @@ async fn the_product_screen_fits_every_phone() -> Result<()> {
         .await?;
         says(&tab, "main", "may be out of date").await?;
         sweep
-            .state(&tab, Spec::new("product-offline").primary(LEAD))
+            .state(
+                &tab,
+                Spec::new("product-offline")
+                    .primary(LEAD)
+                    .dates(&[".banner-offline p"]),
+            )
             .await?;
         tab.page()
             .execute(OverrideNetworkStateParams::new(false, 0.0, -1.0, -1.0))
@@ -1150,12 +1182,15 @@ async fn the_checks_catch_what_they_check_for() -> Result<()> {
     viewport(&tab, 360, 640).await?;
     let spec = Spec::new("broken")
         .primary(&["#missing", ".scan-toggle"])
-        .big(&[(".scan-status", 99.0)]);
+        .big(&[(".scan-status", 99.0)])
+        .dates(&["#narrow"]);
     let clean = page_problems(&tab, &spec).await?;
     assert_eq!(
         clean
             .iter()
-            .filter(|p| !p.contains("#missing") && !p.contains(".scan-status"))
+            .filter(|p| {
+                !p.contains("#missing") && !p.contains(".scan-status") && !p.contains("#narrow")
+            })
             .count(),
         0,
         "the Scan screen has problems before it is broken: {clean:?}"
@@ -1171,7 +1206,9 @@ async fn the_checks_catch_what_they_check_for() -> Result<()> {
     + '<input id="small" type="text" aria-label="small">'
     + '<button id="nameless" type="button"></button>'
     + '<section class="verdict"><p class="verdict-word"><span class="verdict-label">Great price</span></p></section>'
-    + '<p id="live" aria-live="assertive">x</p>');
+    + '<p id="live" aria-live="assertive">x</p>'
+    + '<p id="narrow">Saved 2026-12-19</p>');
+  document.getElementById("narrow").style.width = "4ch";
   const grey = document.getElementById("grey");
   grey.style.color = "#bbbbbb";
   grey.style.background = "#ffffff";
@@ -1193,6 +1230,7 @@ async fn the_checks_catch_what_they_check_for() -> Result<()> {
         "is a live region that isn't polite",
         "#missing isn't shown",
         ".scan-status has text of",
+        "#narrow: the date 2026-12-19 breaks over",
     ] {
         assert!(
             found.contains(expected),

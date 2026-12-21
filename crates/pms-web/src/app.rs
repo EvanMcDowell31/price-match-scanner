@@ -127,6 +127,17 @@ fn screen(route: Route) -> AnyView {
     }
 }
 
+/// The offline banner's words ([`crate::lookup::offline_banner`]), split
+/// before the date they end with, if any, so the date can stay on one line.
+fn banner_parts(saved_from: Option<jiff::civil::Date>) -> (String, Option<String>) {
+    let text = crate::lookup::offline_banner(saved_from);
+    let day = saved_from.map(|day| day.to_string());
+    match day.as_deref().and_then(|day| text.strip_suffix(day)) {
+        Some(words) => (words.to_owned(), day),
+        None => (text, None),
+    }
+}
+
 /// Update ready, offline and the notice, in a polite live region so each
 /// is read out as it appears.
 #[component]
@@ -155,7 +166,13 @@ fn Banners() -> impl IntoView {
                         view! {
                             <div class="banner banner-offline">
                                 <p>
-                                    {move || crate::lookup::offline_banner(state.saved_from.get())}
+                                    {move || {
+                                        let (words, day) = banner_parts(state.saved_from.get());
+                                        view! {
+                                            {words}
+                                            {day.map(|day| view! { <span class="banner-date">{day}</span> })}
+                                        }
+                                    }}
                                 </p>
                             </div>
                         }
@@ -331,6 +348,19 @@ mod tests {
             page_title(&Route::Purchases),
             "Purchases – Price Match Scanner"
         );
+    }
+
+    #[test]
+    fn the_offline_banners_date_is_apart_from_its_words() {
+        let day = jiff::civil::date(2026, 12, 19);
+        assert_eq!(
+            banner_parts(Some(day)),
+            (
+                "Offline — showing saved data from ".to_owned(),
+                Some("2026-12-19".to_owned())
+            )
+        );
+        assert_eq!(banner_parts(None), (OFFLINE.to_owned(), None));
     }
 
     #[test]
