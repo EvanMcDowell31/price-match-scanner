@@ -123,22 +123,15 @@ pub struct CardData {
 /// works after a reload and offline) and evaluated again for `today`.
 ///
 /// The options are the ones the item's lookup last used in this session
-/// (so the card's verdict is the one the product screen showed), else the
-/// saved settings'. `None` when the id is malformed, the offer isn't saved
-/// (any more), or no store is picked.
-pub async fn card_data(offer: &OfferId, today: Date) -> Option<CardData> {
+/// (so the card's verdict is the one the product screen showed), else
+/// `settings`' (pass `AppState::settings` once `settings_ready`). `None`
+/// when the id is malformed, the offer isn't saved (any more), or no store
+/// is picked.
+pub async fn card_data(offer: &OfferId, today: Date, settings: &Settings) -> Option<CardData> {
     let key = ids::parse(offer)?;
     let store = crate::store::app_store();
-    let options = match remembered_options(&key.gtin) {
-        Some(options) => options,
-        None => match store.settings().await {
-            Ok(settings) => LookupOptions::from_settings(&settings),
-            Err(err) => {
-                leptos::logging::warn!("The settings could not be read: {err}");
-                LookupOptions::default()
-            }
-        },
-    };
+    let options =
+        remembered_options(&key.gtin).unwrap_or_else(|| LookupOptions::from_settings(settings));
     let clock = Clock {
         today,
         now: Timestamp::now(),
@@ -170,11 +163,13 @@ impl Lookup {
     /// Starts looking `gtin` up: what the device has saved shows at once,
     /// then each source's answer as it arrives.
     ///
-    /// Which sources are asked is decided from the options as they are now;
-    /// when they change later, the verdicts and the sort follow at once
-    /// (start a new lookup to ask the sources again). Call it inside a
-    /// component: it reads the app's store and state from context, and
-    /// sets the offline banner's date while it lives.
+    /// Which sources are asked is decided from the options when the lookup
+    /// begins: at once, or, while the saved settings are still being read
+    /// (`AppState::settings_ready`), once they are. When the options change
+    /// later, the verdicts and the sort follow at once (start a new lookup
+    /// to ask the sources again). Call it inside a component: it reads the
+    /// app's store and state from context, and sets the offline banner's
+    /// date while it lives.
     pub fn start(gtin: Gtin14, options: Signal<LookupOptions>) -> Lookup {
         let store = crate::store::use_store();
         let app_state = use_context::<AppState>();
@@ -194,20 +189,40 @@ impl Lookup {
             })
         });
 
-        let first = options.get_untracked();
-        remember_options(&gtin, &first);
-        {
+        let begin = {
             let store = store.clone();
             let gtin = gtin.clone();
-            leptos::task::spawn_local(async move {
-                let env = run::Env {
-                    net: &run::Browser,
-                    store: &*store,
-                    table: pms_policy::table(),
-                    now: Timestamp::now(),
-                };
-                run::run(&env, &gtin, &first, &SignalSink(found)).await;
-            });
+            move || {
+                let first = options.get_untracked();
+                remember_options(&gtin, &first);
+                let store = store.clone();
+                let gtin = gtin.clone();
+                leptos::task::spawn_local(async move {
+                    let env = run::Env {
+                        net: &run::Browser,
+                        store: &*store,
+                        table: pms_policy::table(),
+                        now: Timestamp::now(),
+                    };
+                    run::run(&env, &gtin, &first, &SignalSink(found)).await;
+                });
+            }
+        };
+        match app_state {
+            // Settings not read yet: the options are still the defaults.
+            Some(state) if !state.settings_ready.get_untracked() => {
+                Effect::new(move |begun: Option<bool>| {
+                    if begun == Some(true) {
+                        return true;
+                    }
+                    let ready = state.settings_ready.get();
+                    if ready {
+                        begin();
+                    }
+                    ready
+                });
+            }
+            _ => begin(),
         }
 
         // The card evaluates an offer with the options the screen used.

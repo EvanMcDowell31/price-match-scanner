@@ -190,6 +190,20 @@ async fn look_up(tab: &Tab, gtin: &str) -> Result<Value> {
     .await
 }
 
+/// Opens the cashier card for offer `id`: its store line ("At Best Buy")
+/// and its price.
+async fn open_card(tab: &Tab, id: &str) -> Result<(String, String)> {
+    tab.run(&format!(
+        "location.hash = {}",
+        Value::String(format!("#/card/{id}"))
+    ))
+    .await?;
+    wait_for_screen(tab, "Cashier card").await?;
+    tab.wait_for_selector(".card").await?;
+    tab.eval("['.card-store', '.card-price'].map(s => document.querySelector(s).textContent)")
+        .await
+}
+
 fn source<'a>(report: &'a Value, name: &str) -> &'a Value {
     report["sources"]
         .as_array()
@@ -210,6 +224,14 @@ fn has_field(product: &Value, field: &str, from: &str) -> bool {
         .is_some_and(|fields| fields.iter().any(|pair| *pair == json!([field, from])))
 }
 
+/// The request goes to an API origin or the test relay.
+fn to_api(url: &str) -> bool {
+    API_ORIGINS
+        .iter()
+        .chain([&RELAY])
+        .any(|origin| url.starts_with(&format!("{origin}/")))
+}
+
 /// Every request went to the static server, an API origin or the test
 /// relay, and each external one was answered by a fixture.
 fn assert_only_known_hosts(log: &NetworkLog, server: &StaticServer) {
@@ -220,11 +242,10 @@ fn assert_only_known_hosts(log: &NetworkLog, server: &StaticServer) {
             assert_eq!(request.answer, Answer::Server, "{request:#?}");
             continue;
         }
-        let known = API_ORIGINS
-            .iter()
-            .chain([&RELAY])
-            .any(|origin| url.starts_with(&format!("{origin}/")));
-        assert!(known, "a request beyond the known hosts: {request:#?}");
+        assert!(
+            to_api(url),
+            "a request beyond the known hosts: {request:#?}"
+        );
         assert!(
             matches!(request.answer, Answer::Fixture | Answer::Preflight),
             "a request no fixture answered: {request:#?}"
@@ -334,6 +355,21 @@ async fn every_source_answers_in_turn_and_each_offer_gets_its_verdict() -> Resul
     );
     assert_eq!(progress.last().unwrap()["waiting"], 0);
 
+    // After a reload no lookup has run in the page, so the card takes the
+    // store you're at from the saved settings (Target, where the lookup
+    // had Best Buy), once they have been read.
+    let settings = json!({ "home_store": "target" });
+    tab.eval::<Value>(&format!(
+        "globalThis.__pmsTestOnlyStore.put('settings', {}).then(() => null)",
+        Value::String(settings.to_string())
+    ))
+    .await?;
+    tab.goto(&server.url("")).await?;
+    wait_for_screen(&tab, "Scan").await?;
+    let (store, price) = open_card(&tab, amazon["id"].as_str().unwrap()).await?;
+    assert_eq!(store, "At Target");
+    assert!(price.contains("24.99"), "{price}");
+
     assert_only_the_429(&tab).await?;
     let log = session.close().await?;
     assert_only_known_hosts(&log, &server);
@@ -383,7 +419,16 @@ async fn offline_the_saved_lookup_comes_back_stale_with_its_date() -> Result<()>
     go_offline(&tab, true).await?;
     tab.goto(&server.url("")).await?;
     wait_for_screen(&tab, "Scan").await?;
-    let before = session.network().requests().len();
+    // Only requests to an API or the relay count: the page may still be
+    // fetching its own files at this point.
+    let to_apis = || {
+        let requests = session.network().requests();
+        requests
+            .into_iter()
+            .filter(|r| to_api(&r.url))
+            .collect::<Vec<_>>()
+    };
+    let before = to_apis().len();
 
     let report = look_up(&tab, GADGET).await?;
     assert_eq!(report["offline"], true, "{report:#}");
@@ -427,28 +472,19 @@ async fn offline_the_saved_lookup_comes_back_stale_with_its_date() -> Result<()>
     );
     assert_eq!(new["banner"], "Offline — showing saved data");
 
-    // The card opens offline, from the store.
-    let id = offer_from(&report, "search_api")["id"]
-        .as_str()
-        .unwrap()
-        .to_owned();
-    tab.run(&format!(
-        "location.hash = {}",
-        Value::String(format!("#/card/{id}"))
-    ))
-    .await?;
-    wait_for_screen(&tab, "Cashier card").await?;
-    tab.wait_for_selector(".card").await?;
-    let price: String = tab
-        .eval("document.querySelector('.card-price').textContent")
-        .await?;
+    // The card opens offline, from the store, with the store the lookup
+    // used (no settings are saved).
+    let id = offer_from(&report, "search_api")["id"].as_str().unwrap();
+    let (store, price) = open_card(&tab, id).await?;
+    assert_eq!(store, "At Best Buy");
     assert!(price.contains("24.99"), "{price}");
 
+    let after = to_apis();
     assert_eq!(
-        session.network().requests().len(),
+        after.len(),
         before,
-        "a request left the browser while offline: {:#?}",
-        &session.network().requests()[before..]
+        "a request left for an API while offline: {:#?}",
+        &after[before..]
     );
     go_offline(&tab, false).await?;
     assert_only_the_429(&tab).await?;

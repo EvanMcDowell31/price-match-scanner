@@ -21,7 +21,7 @@ use pms_policy::table;
 use crate::lookup::{CardData, card_data};
 use crate::route::{OfferId, Route};
 use crate::screens::purchases::{BoughtButton, BoughtSeed};
-use crate::state::use_app_state;
+use crate::state::{Settings, use_app_state};
 use crate::ui::ScreenHeading;
 use crate::verdict::VerdictChip;
 
@@ -41,22 +41,34 @@ fn utc_offset_mins() -> i32 {
 }
 
 /// The offer for `id`: a seeded one in test-clock builds, else the saved one.
-async fn load(id: OfferId, today: Date) -> Option<CardData> {
+async fn load(id: OfferId, today: Date, settings: Settings) -> Option<CardData> {
     #[cfg(feature = "test-clock")]
     if let Some(data) = fixture::seeded(&id, today) {
         return Some(data);
     }
-    card_data(&id, today).await
+    card_data(&id, today, &settings).await
 }
 
-/// `#/card/<offer-id>`: the card for one offer, once the store has read it.
+/// `#/card/<offer-id>`: the card for one offer, once the saved settings and
+/// the offer have been read.
 #[component]
 pub fn CardScreen(offer: OfferId) -> impl IntoView {
     let state = use_app_state();
     let today = state.today.get_untracked();
-    let data = LocalResource::new(move || load(offer.clone(), today));
+    let data = LocalResource::new(move || {
+        let ready = state.settings_ready.get();
+        let settings = state.settings.get_untracked();
+        let offer = offer.clone();
+        async move {
+            if ready {
+                Some(load(offer, today, settings).await)
+            } else {
+                None
+            }
+        }
+    });
     move || {
-        data.get().map(|data| match data {
+        data.get().flatten().map(|data| match data {
             Some(data) => view! { <CardView data /> }.into_any(),
             None => view! { <MissingOffer /> }.into_any(),
         })
