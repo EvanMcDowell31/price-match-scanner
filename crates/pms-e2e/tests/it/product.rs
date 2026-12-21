@@ -662,9 +662,6 @@ async fn add_quietly(tab: &Tab, competitor: &str, price: &str) -> Result<()> {
     .await
 }
 
-/// The lead keeps its place while the report changes under it: focus on
-/// its "Open card" and its open "Why" survive another price arriving that
-/// doesn't change what to ask for.
 /// A "Check first" lead says that the store decides at the register, on
 /// the screen and in the live region.
 #[tokio::test]
@@ -687,6 +684,9 @@ async fn a_check_first_lead_says_the_store_decides() -> Result<()> {
     Ok(())
 }
 
+/// The lead keeps its place while the report changes under it: focus on
+/// its "Open card" and its open "Why" survive another price arriving that
+/// doesn't change what to ask for.
 #[tokio::test]
 async fn the_lead_keeps_focus_while_the_report_changes() -> Result<()> {
     let server = StaticServer::dist().await?;
