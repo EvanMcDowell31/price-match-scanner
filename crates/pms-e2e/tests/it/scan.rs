@@ -546,7 +546,10 @@ async fn a4_typed_books_coupons_and_store_codes() -> Result<()> {
 
     type_code(&tab, "9780306406157").await?;
     let said = message(&tab).await?;
-    assert!(said.contains("book, not looked up"), "{said}");
+    assert!(
+        said.to_lowercase().contains("book, not looked up"),
+        "{said}"
+    );
 
     let refused = |code: &str| match classify(&normalize(code, None).unwrap()).lookup() {
         Lookup::Refuse(why) => why.to_owned(),

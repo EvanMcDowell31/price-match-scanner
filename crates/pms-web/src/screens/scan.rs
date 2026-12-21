@@ -17,9 +17,9 @@ use crate::route::Route;
 use crate::state::{AppState, use_app_state};
 use crate::ui::ScreenHeading;
 
-/// What an ISBN or ISSN gets: no price lookup (check-live links come
-/// later).
-pub const BOOK: &str = "This is a book or magazine number (ISBN or ISSN): book, not looked up.";
+/// What an ISBN or ISSN gets: no price lookup, in the product screen's
+/// words.
+pub use crate::lookup::BOOK;
 
 /// The question an 8-digit typed number asks.
 pub const EIGHT_QUESTION: &str = "Small-package UPC-E or EAN-8?";
@@ -390,7 +390,9 @@ mod tests {
         for code in ["9780306406157", "9770317847001"] {
             assert_eq!(outcome(&gtin(code)), Outcome::Book, "{code}");
         }
-        assert!(BOOK.contains("book, not looked up"));
+        // A4's words, and the product screen's note word for word.
+        assert!(BOOK.to_lowercase().contains("book, not looked up"));
+        assert_eq!(BOOK, crate::lookup::Note::Book.text());
     }
 
     #[test]

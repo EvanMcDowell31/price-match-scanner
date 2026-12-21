@@ -363,13 +363,12 @@ async fn a_book_is_not_looked_up() -> Result<()> {
     wait_for_screen(&tab, "Scan").await?;
     tab.run("location.hash = '#/p/09780306406157'").await?;
     wait_for_screen(&tab, "Product").await?;
-    tab.wait_for_text(".product-name", "Book, not looked up")
-        .await?;
-    let page = text_of(&tab, "main").await?;
-    assert!(page.contains("Books aren't looked up"), "{page}");
+    // The scan screen's words (plan A4), then what to do.
+    let words = "Book, not looked up: this is a book or magazine number (ISBN or ISSN). \
+                 Check the stores' own sites instead.";
+    tab.wait_for_text(".product-note", words).await?;
     // It says the note it shows, not the lead of a looked-up item.
-    let said = announced(&tab).await?;
-    assert!(said.contains("Books aren't looked up"), "{said}");
+    assert_eq!(announced(&tab).await?, words);
     tab.assert_clean().await?;
     // No fixtures at all: the lookup asked nobody.
     let log = session.close().await?;

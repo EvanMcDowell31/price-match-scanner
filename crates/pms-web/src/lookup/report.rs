@@ -126,6 +126,11 @@ pub struct CheckLive {
     pub links: Vec<SearchLink>,
 }
 
+/// What a book or magazine number gets, on the scan screen and the product
+/// screen alike: "book, not looked up" (plan A4), then what to do.
+pub const BOOK: &str = "Book, not looked up: this is a book or magazine number (ISBN or ISSN). \
+                        Check the stores' own sites instead.";
+
 /// Something the screen must say.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Note {
@@ -143,10 +148,7 @@ impl Note {
     pub fn text(self) -> &'static str {
         match self {
             Note::PickStore => "Pick the store you're at to see which prices it may match.",
-            Note::Book => {
-                "This is a book or magazine number (ISBN or ISSN). Books aren't looked up: \
-                 check the stores' own sites instead."
-            }
+            Note::Book => BOOK,
             Note::Refused(why) => why,
             Note::NeedsNetwork => {
                 "You're offline, and this item hasn't been looked up on this device: \

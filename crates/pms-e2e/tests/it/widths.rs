@@ -1067,10 +1067,9 @@ async fn the_product_screen_fits_every_phone() -> Result<()> {
 
     // A book, a coupon and a code nobody knows.
     open_product(&tab, BOOK).await?;
-    tab.wait_for_text(".product-name", "Book, not looked up")
-        .await?;
+    says(&tab, ".product-note", "Book, not looked up").await?;
     sweep
-        .state(&tab, Spec::new("product-book").primary(&[".product-name"]))
+        .state(&tab, Spec::new("product-book").primary(&[".product-note"]))
         .await?;
     open_product(&tab, COUPON).await?;
     says(&tab, "main", "This is a coupon, not a product.").await?;

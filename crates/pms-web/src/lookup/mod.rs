@@ -32,7 +32,8 @@ use pms_policy::Verdict;
 use serde::{Deserialize, Serialize};
 
 pub use report::{
-    CheckLive, CodeKind, Identity, Note, OfferLine, Report, Saved, SourceStatus, UnknownSeller,
+    BOOK, CheckLive, CodeKind, Identity, Note, OfferLine, Report, Saved, SourceStatus,
+    UnknownSeller,
 };
 pub use words::{SourceState, failure_words};
 

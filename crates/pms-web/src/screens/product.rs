@@ -32,9 +32,6 @@ use crate::verdict::VerdictChip;
 use form::{AddPrice, EditFields, ShelfPrice};
 use words::{Lead, lead, lead_basis, lead_text, proof_label, saved_words, typed_by_user};
 
-/// What a book gets.
-const BOOK_NOT_LOOKED_UP: &str = "Book, not looked up";
-
 /// The name of the store you're at, or what to call it before one is picked.
 fn store_label(state: AppState) -> String {
     state.settings.with(|settings| {
@@ -132,13 +129,8 @@ fn IdentitySection(
     let barcode = barcode_text(&Product::bare(gtin.clone()));
     let facts = move || {
         report.with(|report| match (&report.identity, code) {
-            (_, CodeKind::Book) => view! {
-                <p class="product-name">{BOOK_NOT_LOOKED_UP}</p>
-                <p class="product-barcode">{barcode.clone()}</p>
-            }
-            .into_any(),
             // Never looked up, nor edited: the notes say what the code is.
-            (_, CodeKind::Refused(_)) => {
+            (_, CodeKind::Book | CodeKind::Refused(_)) => {
                 view! { <p class="product-barcode">{barcode.clone()}</p> }.into_any()
             }
             (Some(identity), _) => identity_view(identity).into_any(),
