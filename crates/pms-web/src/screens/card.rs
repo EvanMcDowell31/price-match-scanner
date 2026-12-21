@@ -141,6 +141,9 @@ fn CardView(data: CardData) -> impl IntoView {
         <article class="card">
             <p class="card-store">{at_store}</p>
             {ask.map(|ask| view! { <p class="card-ask">{ask}</p> })}
+            // Before the verdict's longer text, so the model number and the
+            // verdict's word both show without scrolling on a small phone.
+            <section class="card-section card-model-section">{model}</section>
             <VerdictChip verdict=data.verdict />
 
             <section class="card-section" aria-labelledby="card-offer-heading">
@@ -160,7 +163,6 @@ fn CardView(data: CardData) -> impl IntoView {
                 <h2 id="card-item-heading">"The item"</h2>
                 {product_name.map(|name| view! { <p class="card-name">{name}</p> })}
                 {brand.map(|brand| view! { <p>{brand}</p> })}
-                {model}
                 <p class="card-barcode">{barcode}</p>
                 <p>{matched_on}</p>
             </section>
