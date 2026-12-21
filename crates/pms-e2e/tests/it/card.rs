@@ -7,12 +7,12 @@
 //! once, and `fixture_offers_exist_only_in_test_builds` checks that those
 //! offers are really absent there.
 
-use chromiumoxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
 use chromiumoxide::cdp::browser_protocol::page::AddScriptToEvaluateOnNewDocumentParams;
 use chromiumoxide::page::ScreenshotParams;
 use pms_e2e::{Error, Launch, Result, Session, StaticServer, Tab, workspace_root};
 
 use crate::shell::{assert_only_static_server, wait_for_screen};
+use crate::support::{assert_fits, small_phone};
 
 /// A plain offer: tracking on its URL, an Amazon offer for Best Buy's shopper.
 const PLAIN: &str = "test-fixture-card";
@@ -77,47 +77,6 @@ async fn decode_qr(tab: &Tab) -> Result<String> {
         ))
     })?;
     Ok(found.getText().to_owned())
-}
-
-/// Makes the viewport a 320 × 568 phone with a 2× screen.
-async fn small_phone(tab: &Tab) -> Result<()> {
-    tab.page()
-        .execute(SetDeviceMetricsOverrideParams::new(320, 568, 2.0, true))
-        .await?;
-    let width: u32 = tab.eval("document.documentElement.clientWidth").await?;
-    assert_eq!(width, 320);
-    Ok(())
-}
-
-/// Fails if the page scrolls sideways or anything sticks out of the screen.
-async fn assert_fits(tab: &Tab, what: &str) -> Result<()> {
-    let found: Vec<String> = tab
-        .eval(
-            r#"(() => {
-  const width = document.documentElement.clientWidth;
-  const found = [];
-  if (document.documentElement.scrollWidth > width) {
-    found.push(`the page is ${document.documentElement.scrollWidth} px wide in ${width} px`);
-  }
-  for (const el of document.querySelectorAll("main *")) {
-    const box = el.getBoundingClientRect();
-    if (box.width > 1 && box.height > 1 && (box.left < -0.5 || box.right > width + 0.5)) {
-      found.push(`${el.tagName.toLowerCase()}.${[...el.classList].join(".")} spans ${Math.round(box.left)} to ${Math.round(box.right)} px`);
-    }
-  }
-  return found;
-})()"#,
-        )
-        .await?;
-    if found.is_empty() {
-        return Ok(());
-    }
-    let shot = tab.screenshot(what).await?;
-    Err(Error::new(format!(
-        "{what} doesn't fit 320 px:\n  {}\n  screenshot: {}",
-        found.join("\n  "),
-        shot.display()
-    )))
 }
 
 /// The best-buy policy's quote and check date, from the compiled table.

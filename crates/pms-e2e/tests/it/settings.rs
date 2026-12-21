@@ -14,12 +14,11 @@
 
 use std::time::Duration;
 
-use chromiumoxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
-use chromiumoxide::cdp::browser_protocol::page::{FontSizes, SetFontSizesParams};
 use pms_e2e::{Answer, Error, Fixture, Launch, Result, Session, StaticServer, Tab};
 use serde_json::{Value, json};
 
 use crate::shell::{assert_only_static_server, wait_for_screen};
+use crate::support::{small_phone, text_size};
 
 const SENTINEL: &str = "SENTINEL-KEY-123";
 const SENTINEL_TOKEN: &str = "SENTINEL-TOKEN-123";
@@ -248,33 +247,6 @@ async fn has_store_hooks(tab: &Tab) -> Result<bool> {
 async fn store_hook(tab: &Tab, call: &str) -> Result<()> {
     tab.run(&format!("globalThis.__pmsTestOnlyStore.{call}"))
         .await
-}
-
-/// Makes the viewport a 320 × 568 phone.
-async fn small_phone(tab: &Tab) -> Result<()> {
-    tab.page()
-        .execute(SetDeviceMetricsOverrideParams::new(320, 568, 2.0, true))
-        .await?;
-    let width: u32 = tab.eval("document.documentElement.clientWidth").await?;
-    assert_eq!(width, 320);
-    Ok(())
-}
-
-/// Sets the browser's default text size in px (16 is 100%).
-async fn text_size(tab: &Tab, px: i64) -> Result<()> {
-    let sizes = FontSizes {
-        standard: Some(px),
-        fixed: None,
-    };
-    tab.page().execute(SetFontSizesParams::new(sizes)).await?;
-    let root: String = tab
-        .eval(
-            "new Promise((resolve) => requestAnimationFrame(() =>
-  resolve(getComputedStyle(document.documentElement).fontSize)))",
-        )
-        .await?;
-    assert_eq!(root, format!("{px}px"));
-    Ok(())
 }
 
 #[tokio::test]

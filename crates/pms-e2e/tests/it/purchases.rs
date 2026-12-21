@@ -11,10 +11,10 @@
 use chromiumoxide::cdp::browser_protocol::browser::{
     SetDownloadBehaviorBehavior, SetDownloadBehaviorParams,
 };
-use chromiumoxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
-use pms_e2e::{Error, Launch, Result, Session, StaticServer, Tab};
+use pms_e2e::{Launch, Result, Session, StaticServer, Tab};
 
 use crate::shell::{assert_only_static_server, wait_for_screen};
+use crate::support::{assert_fits, small_phone};
 
 const CARD: &str = "test-fixture-card";
 
@@ -37,7 +37,7 @@ async fn open_card(session: &Session, server: &StaticServer, today: &str) -> Res
 }
 
 /// Types `value` into the field `selector` the way a user's input event does.
-async fn fill(tab: &Tab, selector: &str, value: &str) -> Result<()> {
+pub(crate) async fn fill(tab: &Tab, selector: &str, value: &str) -> Result<()> {
     tab.wait_for_selector(selector).await?;
     tab.run(&format!(
         r#"(() => {{
@@ -62,7 +62,7 @@ async fn texts(tab: &Tab, selector: &str) -> Result<Vec<String>> {
 }
 
 /// Records a purchase from the card: price, day bought, and a receipt day.
-async fn record_purchase(tab: &Tab, bought: &str, received: &str) -> Result<()> {
+pub(crate) async fn record_purchase(tab: &Tab, bought: &str, received: &str) -> Result<()> {
     let closed: bool = tab
         .eval("document.querySelector('#bought-form').hidden")
         .await?;
@@ -402,40 +402,6 @@ async fn a_member_tier_from_settings_lengthens_the_stores_own_window() -> Result
     Ok(())
 }
 
-/// Fails if the page scrolls sideways or anything sticks out of the screen.
-async fn assert_fits(tab: &Tab, what: &str) -> Result<()> {
-    let found: Vec<String> = tab
-        .eval(
-            r#"(() => {
-  const width = document.documentElement.clientWidth;
-  const found = [];
-  if (document.documentElement.scrollWidth > width) {
-    found.push(`the page is ${document.documentElement.scrollWidth} px wide in ${width} px`);
-  }
-  for (const el of document.querySelectorAll("main *")) {
-    const box = el.getBoundingClientRect();
-    if (box.width > 1 && box.height > 1 && (box.left < -0.5 || box.right > width + 0.5)) {
-      found.push(`${el.tagName.toLowerCase()}.${[...el.classList].join(".")} spans ${Math.round(box.left)} to ${Math.round(box.right)} px`);
-    }
-    if (el.matches("button, input, textarea, .bought-channel label") && box.height > 1 && box.height < 43.5 && !el.closest("[hidden]")) {
-      found.push(`${el.tagName.toLowerCase()}.${[...el.classList].join(".")} is ${Math.round(box.height)} px tall`);
-    }
-  }
-  return found;
-})()"#,
-        )
-        .await?;
-    if found.is_empty() {
-        return Ok(());
-    }
-    let shot = tab.screenshot(what).await?;
-    Err(Error::new(format!(
-        "{what} doesn't fit 320 px:\n  {}\n  screenshot: {}",
-        found.join("\n  "),
-        shot.display()
-    )))
-}
-
 #[tokio::test]
 async fn the_form_and_the_list_fit_a_small_phone() -> Result<()> {
     let server = StaticServer::dist().await?;
@@ -443,9 +409,7 @@ async fn the_form_and_the_list_fit_a_small_phone() -> Result<()> {
     let Some(tab) = open_card(&session, &server, "2026-12-20").await? else {
         return Ok(());
     };
-    tab.page()
-        .execute(SetDeviceMetricsOverrideParams::new(320, 568, 2.0, true))
-        .await?;
+    small_phone(&tab).await?;
     tab.click(".bought-open").await?;
     tab.wait_for("!document.querySelector('#bought-form').hidden")
         .await?;

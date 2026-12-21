@@ -9,6 +9,10 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
+use chromiumoxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
+use chromiumoxide::cdp::browser_protocol::page::{FontSizes, SetFontSizesParams};
+use pms_e2e::{Error, Result, Tab};
+
 // tokio's io-util comes with chromiumoxide's websocket client.
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
 use tokio::net::TcpStream;
@@ -165,4 +169,84 @@ pub fn y4m(width: usize, height: usize, frames: usize) -> Vec<u8> {
         clip.extend(std::iter::repeat_n(128u8, samples));
     }
     clip
+}
+
+/// Makes the viewport a 320 × 568 phone.
+pub async fn small_phone(tab: &Tab) -> Result<()> {
+    tab.page()
+        .execute(SetDeviceMetricsOverrideParams::new(320, 568, 2.0, true))
+        .await?;
+    let width: u32 = tab.eval("document.documentElement.clientWidth").await?;
+    assert_eq!(width, 320);
+    Ok(())
+}
+
+/// Sets the browser's default text size in px (16 is 100%), as a user's
+/// text-size setting does, and waits a frame for the page to follow.
+pub async fn text_size(tab: &Tab, px: i64) -> Result<()> {
+    let sizes = FontSizes {
+        standard: Some(px),
+        fixed: None,
+    };
+    tab.page().execute(SetFontSizesParams::new(sizes)).await?;
+    let root: String = tab
+        .eval(
+            "new Promise((resolve) => requestAnimationFrame(() =>
+  resolve(getComputedStyle(document.documentElement).fontSize)))",
+        )
+        .await?;
+    assert_eq!(root, format!("{px}px"));
+    Ok(())
+}
+
+/// What sticks out sideways or scrolls sideways (the page, or any element),
+/// and any case of the nav covering the focused element.
+pub async fn fit_problems(tab: &Tab) -> Result<Vec<String>> {
+    tab.eval(
+        r#"(() => {
+  const width = document.documentElement.clientWidth;
+  const name = (el) => el.tagName.toLowerCase() + [...el.classList].map((c) => "." + c).join("");
+  const found = [];
+  if (document.documentElement.scrollWidth > width) {
+    found.push(`the page is ${document.documentElement.scrollWidth} px wide in ${width} px`);
+  }
+  const focus = document.activeElement;
+  const nav = document.querySelector(".app-nav");
+  if (focus && focus !== document.body && nav && !nav.contains(focus) && !focus.closest("dialog")) {
+    const a = focus.getBoundingClientRect();
+    const b = nav.getBoundingClientRect();
+    if (a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right) {
+      found.push(`the nav covers the focused ${name(focus)}`);
+    }
+  }
+  for (const el of document.querySelectorAll("body *")) {
+    const box = el.getBoundingClientRect();
+    if (box.width > 1 && box.height > 1 && (box.left < -0.5 || box.right > width + 0.5)) {
+      found.push(`${name(el)} spans ${Math.round(box.left)} to ${Math.round(box.right)} px`);
+    }
+    const overflow = getComputedStyle(el).overflowX;
+    if ((overflow === "auto" || overflow === "scroll") && el.scrollWidth > el.clientWidth) {
+      found.push(`${name(el)} scrolls sideways`);
+    }
+  }
+  return found;
+})()"#,
+    )
+    .await
+}
+
+/// Fails if anything sticks out sideways or scrolls sideways, or if the nav
+/// covers the focused element. Saves a screenshot named after `what` if so.
+pub async fn assert_fits(tab: &Tab, what: &str) -> Result<()> {
+    let found = fit_problems(tab).await?;
+    if found.is_empty() {
+        return Ok(());
+    }
+    let width: u32 = tab.eval("document.documentElement.clientWidth").await?;
+    let shot = tab.screenshot(what).await?;
+    Err(Error::new(format!(
+        "{what} doesn't fit {width} px:\n  {}\n  screenshot: {}",
+        found.join("\n  "),
+        shot.display()
+    )))
 }

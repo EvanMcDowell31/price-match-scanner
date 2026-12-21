@@ -7,15 +7,12 @@
 
 use std::time::Duration;
 
-use chromiumoxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
 use chromiumoxide::cdp::browser_protocol::network::OverrideNetworkStateParams;
-use chromiumoxide::cdp::browser_protocol::page::{
-    EventLoadEventFired, FontSizes, SetFontSizesParams,
-};
+use chromiumoxide::cdp::browser_protocol::page::EventLoadEventFired;
 use futures::StreamExt as _;
 use pms_e2e::{Answer, BASE, Error, Launch, NetworkLog, Request, Result, StaticServer, Tab};
 
-use crate::support::TempDir;
+use crate::support::{TempDir, assert_fits, small_phone, text_size};
 
 /// What the shell shows for a product link with a bad barcode number.
 const BAD_PRODUCT_LINK: &str =
@@ -125,81 +122,6 @@ async fn shows(tab: &Tab, screen: &str, hash: &str, current: Option<&str>) -> Re
 /// Clicks the nav's link to `hash`, as a user would.
 async fn tap_nav(tab: &Tab, hash: &str) -> Result<()> {
     tab.click(&format!("nav a[href='{hash}']")).await
-}
-
-/// Makes the viewport a 320 × 568 phone.
-async fn small_phone(tab: &Tab) -> Result<()> {
-    tab.page()
-        .execute(SetDeviceMetricsOverrideParams::new(320, 568, 2.0, true))
-        .await?;
-    let width: u32 = tab.eval("document.documentElement.clientWidth").await?;
-    assert_eq!(width, 320);
-    Ok(())
-}
-
-/// Sets the browser's default text size in px (16 is 100%), as a user's
-/// text-size setting does, and waits a frame for the page to follow.
-async fn text_size(tab: &Tab, px: i64) -> Result<()> {
-    let sizes = FontSizes {
-        standard: Some(px),
-        fixed: None,
-    };
-    tab.page().execute(SetFontSizesParams::new(sizes)).await?;
-    let root: String = tab
-        .eval(
-            "new Promise((resolve) => requestAnimationFrame(() =>
-  resolve(getComputedStyle(document.documentElement).fontSize)))",
-        )
-        .await?;
-    assert_eq!(root, format!("{px}px"));
-    Ok(())
-}
-
-/// Fails if anything sticks out sideways or scrolls sideways (the page, or
-/// any element), or if the nav covers the focused element. Saves a
-/// screenshot named after `what` if so.
-async fn assert_fits(tab: &Tab, what: &str) -> Result<()> {
-    let found: Vec<String> = tab
-        .eval(
-            r#"(() => {
-  const width = document.documentElement.clientWidth;
-  const name = (el) => el.tagName.toLowerCase() + [...el.classList].map((c) => "." + c).join("");
-  const found = [];
-  if (document.documentElement.scrollWidth > width) {
-    found.push(`the page is ${document.documentElement.scrollWidth} px wide in ${width} px`);
-  }
-  const focus = document.activeElement;
-  const nav = document.querySelector(".app-nav");
-  if (focus && focus !== document.body && nav && !nav.contains(focus) && !focus.closest("dialog")) {
-    const a = focus.getBoundingClientRect();
-    const b = nav.getBoundingClientRect();
-    if (a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right) {
-      found.push(`the nav covers the focused ${name(focus)}`);
-    }
-  }
-  for (const el of document.querySelectorAll("body *")) {
-    const box = el.getBoundingClientRect();
-    if (box.width > 1 && box.height > 1 && (box.left < -0.5 || box.right > width + 0.5)) {
-      found.push(`${name(el)} spans ${Math.round(box.left)} to ${Math.round(box.right)} px`);
-    }
-    const overflow = getComputedStyle(el).overflowX;
-    if ((overflow === "auto" || overflow === "scroll") && el.scrollWidth > el.clientWidth) {
-      found.push(`${name(el)} scrolls sideways`);
-    }
-  }
-  return found;
-})()"#,
-        )
-        .await?;
-    if found.is_empty() {
-        return Ok(());
-    }
-    let shot = tab.screenshot(what).await?;
-    Err(Error::new(format!(
-        "{what} doesn't fit 320 px:\n  {}\n  screenshot: {}",
-        found.join("\n  "),
-        shot.display()
-    )))
 }
 
 #[tokio::test]
