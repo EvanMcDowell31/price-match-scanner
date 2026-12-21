@@ -42,11 +42,17 @@ fn store_label(state: AppState) -> String {
     })
 }
 
-/// The lead's words for the report as it stands.
+/// The lead's words for the report as it stands. A new item opened offline
+/// says why there's nothing, not that nothing may match.
 fn lead_words(state: AppState, report: &Report) -> String {
     let pick = report.notes.contains(&Note::PickStore);
     let lead = lead(&report.offers, pick, report.finished);
-    lead_text(&lead, &store_label(state))
+    match lead {
+        Lead::Nothing if report.notes.contains(&Note::NeedsNetwork) => {
+            Note::NeedsNetwork.text().to_owned()
+        }
+        _ => lead_text(&lead, &store_label(state)),
+    }
 }
 
 /// `#/p/<gtin14>`: one product.
@@ -254,7 +260,7 @@ fn LeadSection(report: Signal<Report>) -> impl IntoView {
                     .with(|report| {
                         let pick = report.notes.contains(&Note::PickStore);
                         let lead = lead(&report.offers, pick, report.finished);
-                        let text = lead_text(&lead, &store_label(state));
+                        let text = lead_words(state, report);
                         match lead {
                             Lead::Ask { line, .. } => {
                                 let basis = lead_basis(line);

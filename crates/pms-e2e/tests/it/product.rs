@@ -4,6 +4,7 @@
 //! knows the item, or doesn't, and Open Prices has nothing. The tests pick a
 //! store through the header's picker, as a user does.
 
+use chromiumoxide::cdp::browser_protocol::network::OverrideNetworkStateParams;
 use pms_e2e::{Fixture, Launch, Result, Session, StaticServer, Tab};
 use serde_json::{Value, json};
 
@@ -158,6 +159,53 @@ async fn flow_3_a_typed_amazon_price_gets_a_verdict() -> Result<()> {
     // The card opens from the row.
     tab.click(".product-offer a.product-button").await?;
     wait_for_screen(&tab, "Cashier card").await?;
+
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_static_or_fixture(&log, &server);
+    Ok(())
+}
+
+/// What the lead says for a new item opened with no connection.
+const NEEDS_NETWORK: &str = "You're offline, and this item hasn't been looked up on this device: \
+                             its lookup needs the network.";
+
+/// Tells the page the connection is gone, or back.
+async fn go_offline(tab: &Tab, offline: bool) -> Result<()> {
+    tab.page()
+        .execute(OverrideNetworkStateParams::new(offline, 0.0, -1.0, -1.0))
+        .await?;
+    let banner = if offline { "" } else { "!" };
+    tab.wait_for(&format!(
+        "{banner}document.querySelector('.banner-offline')"
+    ))
+    .await
+}
+
+/// Opens a new item at The Home Depot with no connection.
+async fn open_offline(session: &Session, server: &StaticServer) -> Result<Tab> {
+    let tab = session.open(&server.url("")).await?;
+    wait_for_screen(&tab, "Scan").await?;
+    pick_home_depot(&tab).await?;
+    go_offline(&tab, true).await?;
+    tab.run(&format!("location.hash = '#/p/{GADGET}'")).await?;
+    wait_for_screen(&tab, "Product").await?;
+    tab.wait_for(LEAD_SHOWN).await?;
+    Ok(tab)
+}
+
+/// A new item opened offline says why there's nothing to ask for, not that
+/// no offer is one the store may match.
+#[tokio::test]
+async fn offline_a_new_item_says_it_needs_the_network() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = knows_gadget("Example Gadget", "Example Brand")
+        .start(&server)
+        .await?;
+    let tab = open_offline(&session, &server).await?;
+    // Said once the lookup has ended.
+    assert_eq!(announced(&tab).await?, NEEDS_NETWORK);
+    assert_eq!(text_of(&tab, ".product-lead-text").await?, NEEDS_NETWORK);
 
     tab.assert_clean().await?;
     let log = session.close().await?;
