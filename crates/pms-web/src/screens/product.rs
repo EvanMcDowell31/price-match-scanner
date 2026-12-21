@@ -65,11 +65,23 @@ pub fn ProductScreen(gtin: Gtin14) -> impl IntoView {
     let report = lookup.report();
     let code = CodeKind::of(&gtin);
 
-    // Say the lead once the lookup has finished.
+    // Say the lead once the lookup has finished; a book or a refused code,
+    // which has no lead, says its note.
     Effect::new(move |said: Option<bool>| {
         let finished = report.with(|report| report.finished);
         if finished && said != Some(true) {
-            state.announce(report.with(|report| lead_words(state, report)));
+            state.announce(report.with(|report| {
+                match code {
+                    CodeKind::Retail => lead_words(state, report),
+                    _ => report
+                        .notes
+                        .iter()
+                        .filter(|note| **note != Note::PickStore)
+                        .map(|note| note.text())
+                        .collect::<Vec<_>>()
+                        .join(" "),
+                }
+            }));
         }
         finished
     });

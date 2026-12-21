@@ -75,6 +75,13 @@ async fn text_of(tab: &Tab, selector: &str) -> Result<String> {
     .await
 }
 
+/// What the page's live region says once it says anything.
+async fn announced(tab: &Tab) -> Result<String> {
+    const SAID: &str = "document.querySelector('p.visually-hidden[aria-live]')?.textContent.trim()";
+    tab.wait_for(SAID).await?;
+    tab.eval(&format!("{SAID} ?? ''")).await
+}
+
 const LEAD_SHOWN: &str = "document.querySelector('.product-lead-text')?.textContent.length > 0";
 const ADD: &str = "section[aria-labelledby=product-add-heading] button[type=submit]";
 
@@ -360,6 +367,9 @@ async fn a_book_is_not_looked_up() -> Result<()> {
         .await?;
     let page = text_of(&tab, "main").await?;
     assert!(page.contains("Books aren't looked up"), "{page}");
+    // It says the note it shows, not the lead of a looked-up item.
+    let said = announced(&tab).await?;
+    assert!(said.contains("Books aren't looked up"), "{said}");
     tab.assert_clean().await?;
     // No fixtures at all: the lookup asked nobody.
     let log = session.close().await?;
@@ -377,9 +387,9 @@ async fn a_coupon_says_what_it_is_and_offers_no_edit() -> Result<()> {
     wait_for_screen(&tab, "Scan").await?;
     tab.run("location.hash = '#/p/09912345678909'").await?;
     wait_for_screen(&tab, "Product").await?;
-    // The screen speaks once the (empty) lookup has finished.
-    tab.wait_for("document.querySelector('p.visually-hidden[aria-live]')?.textContent.trim()")
-        .await?;
+    // The screen speaks once the (empty) lookup has finished, and says
+    // what it shows.
+    assert_eq!(announced(&tab).await?, "This is a coupon, not a product.");
     let page = text_of(&tab, "main").await?;
     assert!(page.contains("This is a coupon, not a product."), "{page}");
     for wrong in ["Edit", "No source knows", "Looking this item up"] {
