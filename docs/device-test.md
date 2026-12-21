@@ -116,16 +116,26 @@ If a wrong code was accepted, stop and write down the product, the phone, the co
 Scan or type the code of an item you know a price for.
 
 1. Tap "I'm at" in the header (it may say "Pick your store" first). The box "Which store are you in?" opens. Pick a store, such as one you really shop at.
-2. Look at the top of the Product screen. You should see the name, the brand, and a line that starts "Model number" (or a note that it is not known).
-3. Wait for "Looking for prices…" to finish. The lead line at the top of the list should read one of: "Ask for $X at <store>", "Check first: <store> may match <competitor>'s price…", or a line saying no offer here looks like one the store may match. If you did not pick a store it asks you to pick one.
+2. Look at the top of the Product screen, under the title "Product". The first line is the lead line: what to ask for. Under it you should see the name, the brand, and a line that starts "Model number" (or a note that it is not known).
+3. Wait for "Looking for prices…" to finish. The lead line should read one of: "Ask for $X at <store>", "Check first: <store> may match <competitor>'s price; the store decides at the register. Open its card to see what to confirm.", or a line saying no offer here looks like one the store may match. If you did not pick a store it asks you to pick one.
 4. Look at the chip next to the lead line. It should say "Will match" or "Check first" (or "Won't match" lower down). It is a word plus an icon, not a colour alone.
 5. Scroll to "Check live prices". Tap one button, such as "Check Target". It opens that store's own site in the browser, in a new tab. You should see that store's search for this item (it may find nothing, which is fine). Go back to the app.
 6. Scroll to "Add a price you found". In "Competitor: type to narrow the list", type a store name and choose it from "Competitor".
 7. In "Price", type a price you saw, such as 24.99.
 8. Tap "Add this price".
 9. You should see "Added $24.99 at <store>. Its verdict is in the list above." The price shows under "Prices found" with a chip.
-10. Tap "Edit" near the top. Change "Model number" to a made-up one, such as TEST-123, and tap "Save changes".
-11. You should see "Saved your changes to this product." The model number line now ends "(your edit)".
+10. Add a second price the same way, at another store, such as 99.99.
+11. Under "Prices found", find that second price. Only prices you added have a "Remove" button. Tap "Remove" under it.
+12. You should see "Remove this price? Its card goes with it.", with "Yes, remove it" and "Keep it".
+13. Tap "Keep it". The price should stay.
+14. Tap "Remove" again.
+15. Tap "Yes, remove it". That price should be gone from "Prices found". The first price you added should stay.
+16. Tap "Edit" near the top. Change "Model number" to a made-up one, such as TEST-123, and tap "Save changes".
+17. You should see "Saved your changes to this product." The model number line now ends "(your edit)".
+18. Tap "Scan" at the bottom.
+19. Scan a book's barcode, the one that starts 978 or 979. If you have no book, skip to step 21.
+20. The Product screen should open and say "Book, not looked up: this is a book or magazine number (ISBN or ISSN). Check the stores' own sites instead." It should show "Check live prices" buttons and "Add a price you found", but no lead line and no "Edit".
+21. Scan or type the code of your first item again, to open its Product screen for part 6.
 
 ## 6. The cashier card
 
@@ -144,7 +154,7 @@ Scan or type the code of an item you know a price for.
 3. Leave "Day you bought it" as today, or pick a day.
 4. Pick "In store" or "Online" under "Where you bought it".
 5. Tap "Save purchase".
-6. You should see "Purchase saved."
+6. You should see "Purchase saved." If you typed more than 2 decimals, such as 24.999, it goes on "More than 2 decimals: rounded to $25.00."
 7. Tap "Purchases" at the bottom.
 8. You should see the purchase with its price-adjustment windows: each has a last day and a count such as "26 days left", or "Check the store's policy" when the policy gives no days.
 9. Tap "Add to calendar". You should see "Calendar file downloaded."
@@ -172,7 +182,10 @@ Scan or type the code of an item you know a price for.
 5. Scan, or type, the code you looked up in step 1.
 6. The Product screen should open with the saved data, and the banner should end with a date: "Offline — showing saved data from <date>". The product shows "Saved copy from <date>".
 7. Tap "Open card". It should still open.
-8. Turn airplane mode off. The banner should go away. If a banner says "Update ready", tap "Reload".
+8. Tap "Scan" at the bottom. Scan, or type, the code of a product you have not looked up on this phone.
+9. The lead line at the top of the Product screen should read "You're offline, and this item hasn't been looked up on this device: its lookup needs the network."
+10. Leave that screen open and turn airplane mode off. The banner should go away. Without a tap from you, the screen should look the item up: its name shows (or "No source knows this item yet"), and the lead line changes to one of the lines in part 5, step 3.
+11. If a banner says "Update ready", tap "Reload".
 
 ## 10. Every "Check live" link, once
 
