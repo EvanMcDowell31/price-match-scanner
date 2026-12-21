@@ -12,12 +12,12 @@ mod form;
 mod words;
 
 use leptos::prelude::*;
-use pms_core::{Cents, Gtin14, Product, ProductField};
+use pms_core::{Gtin14, Product, ProductField};
 use pms_policy::{SearchKind, table};
 
 use crate::lookup::{
     CheckLive, CodeKind, Identity, Lookup, LookupOptions, Note, OfferLine, Report, SourceState,
-    UnknownSeller,
+    UnknownSeller, remembered_shelf_price,
 };
 use crate::route::Route;
 use crate::screens::card::text::{
@@ -53,7 +53,11 @@ fn lead_words(state: AppState, report: &Report) -> String {
 #[component]
 pub fn ProductScreen(gtin: Gtin14) -> impl IntoView {
     let state = use_app_state();
-    let shelf = RwSignal::new(None::<Cents>);
+    // Back from a card, the shelf price typed here before still counts.
+    let at = state
+        .settings
+        .with_untracked(|settings| settings.home_store.clone());
+    let shelf = RwSignal::new(remembered_shelf_price(&gtin, at.as_ref()));
     let options = Signal::derive(move || LookupOptions {
         shelf_price: shelf.get(),
         ..LookupOptions::from_settings(&state.settings.read())

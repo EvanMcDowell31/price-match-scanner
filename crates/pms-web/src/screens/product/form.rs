@@ -69,7 +69,12 @@ fn Choice<T: Copy + Send + Sync + 'static>(
 /// say whether there's anything to ask for. Blank means not typed.
 #[component]
 pub fn ShelfPrice(shelf: RwSignal<Option<Cents>>) -> impl IntoView {
-    let text = RwSignal::new(String::new());
+    let text = RwSignal::new(
+        shelf
+            .get_untracked()
+            .map(|price| price.to_string())
+            .unwrap_or_default(),
+    );
     let problem = RwSignal::new(None::<String>);
     view! {
         <section class="product-section" aria-labelledby="product-shelf-heading">

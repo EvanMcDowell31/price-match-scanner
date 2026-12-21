@@ -299,6 +299,14 @@ fn remembered_options(gtin: &Gtin14) -> Option<LookupOptions> {
     OPTIONS.with_borrow(|remembered| remembered.get(gtin).cloned())
 }
 
+/// The shelf price typed for `gtin` earlier in this session, at `store`:
+/// what the product screen shows again when the shopper comes back to it.
+pub fn remembered_shelf_price(gtin: &Gtin14, store: Option<&RetailerId>) -> Option<Cents> {
+    remembered_options(gtin)
+        .filter(|options| options.store.as_ref() == store)
+        .and_then(|options| options.shelf_price)
+}
+
 /// The shopper's offset from UTC in minutes, east positive (UTC−5 is −300).
 fn utc_offset_mins() -> i32 {
     #[cfg(target_arch = "wasm32")]

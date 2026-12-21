@@ -165,6 +165,47 @@ async fn flow_3_a_typed_amazon_price_gets_a_verdict() -> Result<()> {
     Ok(())
 }
 
+/// The shelf price typed on the screen is still there, and still counts,
+/// when the shopper comes back from a card.
+#[tokio::test]
+async fn the_shelf_price_stays_after_a_card() -> Result<()> {
+    const ABOVE_SHELF: &str = "isn't below the shelf price of $20.00";
+    let server = StaticServer::dist().await?;
+    let session = knows_gadget("Example Gadget", "Example Brand")
+        .start(&server)
+        .await?;
+    let tab = open_product(&session, &server, true).await?;
+    tab.wait_for(LEAD_SHOWN).await?;
+    type_into(&tab, "#product-competitor-filter", "amazon").await?;
+    tab.wait_for("document.querySelector('#product-competitor')?.value === 'amazon'")
+        .await?;
+    type_into(&tab, "#product-price", "25.00").await?;
+    tab.click(ADD).await?;
+    tab.wait_for("document.querySelector('.product-offer a.product-button')")
+        .await?;
+    type_into(&tab, "#product-shelf", "20").await?;
+    let above = format!("document.body.innerText.includes({ABOVE_SHELF:?})");
+    tab.wait_for(&above).await?;
+
+    tab.click(".product-offer a.product-button").await?;
+    wait_for_screen(&tab, "Cashier card").await?;
+    tab.run("history.back()").await?;
+    wait_for_screen(&tab, "Product").await?;
+    tab.wait_for("document.querySelector('.product-offer .verdict-label')")
+        .await?;
+    let shelf: String = tab
+        .eval("document.querySelector('#product-shelf').value")
+        .await?;
+    assert_eq!(shelf, "$20.00", "the shelf price field");
+    let counted: bool = tab.eval(&above).await?;
+    assert!(counted, "the verdict still weighs the shelf price");
+
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_static_or_fixture(&log, &server);
+    Ok(())
+}
+
 #[tokio::test]
 async fn a_typed_price_with_no_store_picked_says_to_pick_one() -> Result<()> {
     let server = StaticServer::dist().await?;
