@@ -1507,6 +1507,7 @@ pub mod conformance {
             Ok(Sample {
                 settings: Settings {
                     home_store: Some(retailer("best-buy")?),
+                    ..Settings::default()
                 },
                 keys,
                 product: product(&gtin14, ago(now, 1), false),
@@ -2646,7 +2647,7 @@ mod tests {
         .unwrap();
         assert_eq!(
             block_on(list_records_json(&*store, "settings")).unwrap(),
-            r#"[{"home_store":"target"}]"#
+            r#"[{"home_store":"target","member_tiers":{},"proof":"live_page","searchapi_calls_per_scan":2,"kroger_search":false,"serper":false,"best_buy":false}]"#
         );
         assert!(
             block_on(put_record_json(

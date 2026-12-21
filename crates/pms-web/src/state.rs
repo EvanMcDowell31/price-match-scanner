@@ -3,24 +3,56 @@
 //!
 //! Every field is a signal, so `AppState` is `Copy`: move it into closures.
 
+use std::collections::BTreeMap;
+
 use jiff::civil::Date;
 use leptos::prelude::*;
-use pms_core::RetailerId;
+use pms_core::{ProofForm, RetailerId};
 use serde::{Deserialize, Serialize};
 
 use crate::clock;
 use crate::route::Route;
+use crate::transport::budget::DEFAULT_SEARCHAPI_CALLS_PER_SCAN;
 
 /// The user's settings. Every field has a default and unknown fields are
 /// ignored, so settings saved by an older or newer version still load.
 ///
-/// T38 adds fields here; T31 stores them ([`load_settings`],
-/// [`save_settings`]).
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+/// T31 stores them ([`load_settings`], [`save_settings`]); the Settings screen
+/// (T38) changes them.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
     /// The store the user is at ("I'm at"), picked in the header.
     pub home_store: Option<RetailerId>,
+    /// The tier the user holds at a store, by the policy's own name for it
+    /// (`member_tiers` in that store's policy). No entry means no tier.
+    pub member_tiers: BTreeMap<RetailerId, String>,
+    /// What the user would rather show where a policy allows either.
+    pub proof: ProofForm,
+    /// How many SearchApi calls one scan may make; the lookup passes it to
+    /// `transport::begin_scan`.
+    pub searchapi_calls_per_scan: u32,
+    /// SearchApi's Kroger search, which stays off until the owner turns it
+    /// on (docs/PLAN.md 9).
+    pub kroger_search: bool,
+    /// Serper, off until the owner turns it on.
+    pub serper: bool,
+    /// Best Buy through the relay, off until the owner turns it on.
+    pub best_buy: bool,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            home_store: None,
+            member_tiers: BTreeMap::new(),
+            proof: ProofForm::LivePage,
+            searchapi_calls_per_scan: DEFAULT_SEARCHAPI_CALLS_PER_SCAN,
+            kroger_search: false,
+            serper: false,
+            best_buy: false,
+        }
+    }
 }
 
 /// Everything the screens share.
@@ -168,6 +200,24 @@ mod tests {
     }
 
     #[test]
+    fn the_defaults_keep_the_unreviewed_sources_off() {
+        let settings = Settings::default();
+        assert!(settings.member_tiers.is_empty());
+        assert_eq!(settings.proof, ProofForm::LivePage);
+        assert_eq!(settings.searchapi_calls_per_scan, 2);
+        assert!(!settings.kroger_search && !settings.serper && !settings.best_buy);
+        // An old save, from before these fields, loads with them.
+        let old: Settings = serde_json::from_str(r#"{"home_store":"target"}"#).unwrap();
+        assert_eq!(
+            old,
+            Settings {
+                home_store: Some(retailer("target")),
+                ..Settings::default()
+            }
+        );
+    }
+
+    #[test]
     fn unknown_fields_are_ignored() {
         let settings: Settings = serde_json::from_str(
             r#"{"home_store":"target","proof":"screenshot","tiers":{"costco":"executive"},"v":2}"#,
@@ -180,13 +230,22 @@ mod tests {
     fn settings_round_trip() {
         let settings = Settings {
             home_store: Some(retailer("best-buy")),
+            member_tiers: BTreeMap::from([(retailer("costco"), "executive".to_owned())]),
+            proof: ProofForm::PrintedAd,
+            searchapi_calls_per_scan: 3,
+            kroger_search: true,
+            serper: true,
+            best_buy: true,
         };
         let json = serde_json::to_string(&settings).unwrap();
-        assert_eq!(json, r#"{"home_store":"best-buy"}"#);
+        assert_eq!(
+            json,
+            r#"{"home_store":"best-buy","member_tiers":{"costco":"executive"},"proof":"printed_ad","searchapi_calls_per_scan":3,"kroger_search":true,"serper":true,"best_buy":true}"#
+        );
         assert_eq!(serde_json::from_str::<Settings>(&json).unwrap(), settings);
         assert_eq!(
             serde_json::to_string(&Settings::default()).unwrap(),
-            r#"{"home_store":null}"#
+            r#"{"home_store":null,"member_tiers":{},"proof":"live_page","searchapi_calls_per_scan":2,"kroger_search":false,"serper":false,"best_buy":false}"#
         );
     }
 
@@ -201,6 +260,7 @@ mod tests {
         assert_eq!(block_on(load_settings()), Ok(Settings::default()));
         let settings = Settings {
             home_store: Some(retailer("home-depot")),
+            ..Settings::default()
         };
         block_on(save_settings(&settings)).unwrap();
         assert_eq!(block_on(load_settings()), Ok(settings));

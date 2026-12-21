@@ -919,4 +919,171 @@ textarea {
 /* == end purchases == */
 
 /* == settings (T38) == */
+/* The Settings screen: stacked sections, each a heading and its controls.
+   Every rule sits under .settings-section so no other screen is touched. */
+.settings-section {
+  --problem: #9c1c14;
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  .settings-section {
+    --problem: #f2b8b5;
+  }
+}
+
+.settings-section h2 {
+  margin: 0.5rem 0;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.settings-section h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.settings-section .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+}
+
+.settings-section .field label {
+  font-weight: 600;
+}
+
+.settings-section .field input,
+.settings-section .field select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.settings-section .hint,
+.settings-section .source-why {
+  margin: 0;
+  color: var(--muted);
+}
+
+.settings-section .problem {
+  margin: 0.25rem 0;
+  color: var(--problem);
+  font-weight: 600;
+}
+
+.settings-section .problem::before {
+  content: "Problem: ";
+}
+
+.settings-section .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.settings-section .actions button {
+  flex: none;
+  max-width: 100%;
+}
+
+.settings-section .danger {
+  border-color: var(--problem);
+  color: var(--problem);
+}
+
+.settings-section .confirm,
+.settings-section .warning,
+.settings-section .credit-strong {
+  margin: 0.5rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--notice-bg);
+  color: var(--notice-fg);
+}
+
+.settings-section .confirm p,
+.settings-section .warning {
+  margin-top: 0;
+}
+
+.settings-section .credit-strong {
+  font-weight: 700;
+}
+
+/* A switch or a radio: the control and its words on one row, the whole row
+   a tap target. */
+.settings-section .switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin: 0.25rem 0;
+}
+
+.settings-section .switch input {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+
+.settings-section .choices {
+  margin: 1rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.settings-section .source-list,
+.settings-section .credits,
+.settings-section .packages {
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-section .source {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-section .source p {
+  margin: 0;
+}
+
+/* On and Off are words, not colours. */
+.settings-section .source-state {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  font-weight: 700;
+}
+
+.settings-section .credits li {
+  margin: 0.25rem 0;
+}
+
+.settings-section .packages {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+
+.settings-section summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.settings-section .relay-result,
+.settings-section .storage-line {
+  margin: 0.25rem 0;
+}
 /* == end settings == */

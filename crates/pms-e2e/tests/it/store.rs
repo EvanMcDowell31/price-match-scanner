@@ -253,7 +253,15 @@ async fn the_picked_store_is_saved_and_survives_a_reload() -> Result<()> {
         .await?;
 
     // Saved as JSON text under an explicit key.
-    let want = json!({ "home_store": "home-depot" });
+    let want = json!({
+        "home_store": "home-depot",
+        "member_tiers": {},
+        "proof": "live_page",
+        "searchapi_calls_per_scan": 2,
+        "kroger_search": false,
+        "serper": false,
+        "best_buy": false,
+    });
     wait_for_saved_settings(&tab, &want).await?;
 
     reload(&tab).await?;
