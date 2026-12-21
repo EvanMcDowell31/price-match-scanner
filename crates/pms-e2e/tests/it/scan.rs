@@ -230,7 +230,11 @@ async fn scans(symbology: Symbology) -> Result<()> {
     let digits = default_digits(symbology);
     let clip = label_file(&dir, symbology.name(), &encode(symbology, digits).unwrap());
     let server = StaticServer::dist().await?;
-    let session = Launch::new().fake_camera(&clip).start(&server).await?;
+    let session = Launch::new()
+        .fake_camera(&clip)
+        .open_sources_not_found()
+        .start(&server)
+        .await?;
     let tab = open_scan(&session, &server, &[RECORDER, NO_DETECTOR]).await?;
     tab.wait_for("document.querySelector('.scan')?.dataset.decoder === 'worker'")
         .await?;
@@ -271,7 +275,7 @@ async fn scans(symbology: Symbology) -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    assert_only_static_server(&log, &server);
+    crate::product::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
@@ -298,7 +302,11 @@ async fn flow_1_scans_a_upc_e() -> Result<()> {
 #[tokio::test]
 async fn flow_2_a_denied_camera_leaves_typed_entry() -> Result<()> {
     let server = StaticServer::dist().await?;
-    let session = Launch::new().deny_camera().start(&server).await?;
+    let session = Launch::new()
+        .deny_camera()
+        .open_sources_not_found()
+        .start(&server)
+        .await?;
     let tab = open_scan(&session, &server, &[RECORDER]).await?;
     start_camera(&tab).await?;
 
@@ -326,7 +334,7 @@ async fn flow_2_a_denied_camera_leaves_typed_entry() -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    assert_only_static_server(&log, &server);
+    crate::product::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
@@ -352,7 +360,11 @@ async fn flow_8_the_native_detector_only_with_all_four_formats() -> Result<()> {
     let upc_a = default_digits(Symbology::UpcA);
     let clip = label_file(&dir, "upc-a", &encode(Symbology::UpcA, upc_a).unwrap());
     let server = StaticServer::dist().await?;
-    let session = Launch::new().fake_camera(&clip).start(&server).await?;
+    let session = Launch::new()
+        .fake_camera(&clip)
+        .open_sources_not_found()
+        .start(&server)
+        .await?;
 
     // All four: the stub reads, and its code wins over the camera's.
     let all = detector_stub(&["qr_code", "ean_13", "ean_8", "upc_a", "upc_e"]);
@@ -388,7 +400,7 @@ async fn flow_8_the_native_detector_only_with_all_four_formats() -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    assert_only_static_server(&log, &server);
+    crate::product::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
@@ -398,7 +410,11 @@ async fn a_dead_worker_is_replaced_quietly_once() -> Result<()> {
     let digits = default_digits(Symbology::Ean13);
     let clip = label_file(&dir, "ean-13", &encode(Symbology::Ean13, digits).unwrap());
     let server = StaticServer::dist().await?;
-    let session = Launch::new().fake_camera(&clip).start(&server).await?;
+    let session = Launch::new()
+        .fake_camera(&clip)
+        .open_sources_not_found()
+        .start(&server)
+        .await?;
     let tab = open_scan(&session, &server, &[RECORDER, NO_DETECTOR, WORKERS]).await?;
     tab.wait_for("document.querySelector('.scan')?.dataset.decoder === 'worker'")
         .await?;
@@ -434,7 +450,7 @@ async fn a_dead_worker_is_replaced_quietly_once() -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    assert_only_static_server(&log, &server);
+    crate::product::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
@@ -522,7 +538,10 @@ document.dispatchEvent(new Event("visibilitychange"));"#,
 #[tokio::test]
 async fn a4_typed_books_coupons_and_store_codes() -> Result<()> {
     let server = StaticServer::dist().await?;
-    let session = Launch::new().start(&server).await?;
+    let session = Launch::new()
+        .open_sources_not_found()
+        .start(&server)
+        .await?;
     let tab = open_scan(&session, &server, &[RECORDER]).await?;
 
     type_code(&tab, "9780306406157").await?;
@@ -559,6 +578,6 @@ async fn a4_typed_books_coupons_and_store_codes() -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    assert_only_static_server(&log, &server);
+    crate::product::assert_static_or_fixture(&log, &server);
     Ok(())
 }

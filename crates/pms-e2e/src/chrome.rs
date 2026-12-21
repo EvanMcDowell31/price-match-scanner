@@ -66,6 +66,35 @@ impl Launch {
         self
     }
 
+    /// Answers the sources that need no key (Open Food Facts, Open Products
+    /// Facts, Open Beauty Facts and Open Prices) with "not found", for a test
+    /// that opens a product screen and doesn't care what it finds. The first
+    /// fixture that matches a request answers it, so add a test's own
+    /// fixtures for these hosts before this.
+    pub fn open_sources_not_found(self) -> Self {
+        const NOT_FOUND: &str = r#"{"status":0,"status_verbose":"product not found"}"#;
+        let databases = [
+            "https://world.openfoodfacts.org",
+            "https://world.openproductsfacts.org",
+            "https://world.openbeautyfacts.org",
+        ];
+        databases
+            .into_iter()
+            .map(|origin| {
+                Fixture::bytes(
+                    &format!("{origin}/api/v2/product/*"),
+                    "application/json",
+                    NOT_FOUND,
+                )
+            })
+            .chain([Fixture::bytes(
+                "https://prices.openfoodfacts.org/api/v1/prices?*",
+                "application/json",
+                r#"{"items":[],"total":0}"#,
+            )])
+            .fold(self, Launch::fixture)
+    }
+
     /// The command-line flags beyond chromiumoxide's defaults (which
     /// include `--headless`). The profile is set separately.
     fn flags(&self) -> Result<Vec<(&'static str, String)>> {

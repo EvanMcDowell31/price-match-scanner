@@ -8,7 +8,7 @@
 //! `wake.rs` keeps the screen on.
 
 mod qr;
-mod text;
+pub(crate) mod text;
 mod wake;
 
 #[cfg(feature = "test-clock")]
@@ -28,7 +28,7 @@ use crate::verdict::VerdictChip;
 use text::{CardText, OwnSite, PolicyWords, QrWords};
 
 /// The shopper's offset from UTC in minutes, east positive.
-fn utc_offset_mins() -> i32 {
+pub(crate) fn utc_offset_mins() -> i32 {
     #[cfg(target_arch = "wasm32")]
     {
         // JavaScript counts minutes west of UTC, and may give a fraction.

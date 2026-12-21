@@ -556,6 +556,204 @@ textarea {
 /* == end scan == */
 
 /* == product (T35) == */
+/* The product screen: one column at any width. The lead line is the biggest
+   text; everything wraps (body text breaks anywhere), and every control is at
+   least 44 px tall. Links styled as buttons are `a.product-button`. */
+.product-identity,
+.product-lead,
+.product-section {
+  min-width: 0;
+  margin: 0 0 1.25rem;
+}
+
+.product-identity p,
+.product-lead p {
+  margin: 0 0 0.25rem;
+}
+
+.product-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.product-model strong {
+  font-size: 1.125rem;
+}
+
+.product-label,
+.product-note,
+.product-credit,
+.product-barcode {
+  color: var(--muted);
+}
+
+.product-note,
+.product-credit {
+  font-size: 0.9rem;
+}
+
+.product-lead {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.product-lead-text {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.product-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.product-edit-button,
+.product-button,
+.product-primary {
+  /* May shrink (its label wraps between words) but never past the row. */
+  flex: 0 1 auto;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--fg);
+  text-align: center;
+  text-decoration: none;
+}
+
+.product-edit-button {
+  margin-top: 0.5rem;
+}
+
+.product-button {
+  margin-top: 0.25rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.product-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.product-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.product-offers,
+.product-live,
+.product-sources,
+.product-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-offer {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.product-offer-head {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.product-competitor,
+.product-price {
+  font-weight: 700;
+}
+
+.product-facts li {
+  font-size: 0.95rem;
+}
+
+.product-offer .verdict {
+  margin: 0.5rem 0;
+}
+
+.product-live li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.product-sources li {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.product-sources li > span {
+  display: inline;
+}
+
+.product-unknown summary {
+  min-height: 44px;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.product-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.product-field label {
+  font-weight: 600;
+}
+
+.product-field input,
+.product-field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.product-saved {
+  margin: 0;
+  font-weight: 600;
+}
+
+.product-error {
+  margin: 0;
+  color: #b3261e;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .product-error {
+    color: #f2b8b5;
+  }
+}
 /* == end product == */
 
 /* == verdict (T36) == */

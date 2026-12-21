@@ -10,7 +10,9 @@ use std::time::Duration;
 use chromiumoxide::cdp::browser_protocol::network::OverrideNetworkStateParams;
 use chromiumoxide::cdp::browser_protocol::page::EventLoadEventFired;
 use futures::StreamExt as _;
-use pms_e2e::{Answer, BASE, Error, Launch, NetworkLog, Request, Result, StaticServer, Tab};
+use pms_e2e::{
+    Answer, BASE, Error, Fixture, Launch, NetworkLog, Request, Result, StaticServer, Tab,
+};
 
 use crate::support::{TempDir, assert_fits, small_phone, text_size};
 
@@ -171,12 +173,22 @@ async fn typed_and_linked_hashes_reach_every_screen() -> Result<()> {
     Ok(())
 }
 
-/// The product and card screens, which the nav doesn't link to. They will
-/// look things up once T34 and T35 land; this test then needs fixtures.
+/// The product and card screens, which the nav doesn't link to. The product
+/// screen looks the item up, so the test answers each source from a fixture:
+/// Open Food Facts knows the first barcode, and nothing knows the second.
 #[tokio::test]
 async fn product_and_card_links_open_their_screens() -> Result<()> {
     let server = StaticServer::dist().await?;
-    let session = Launch::new().start(&server).await?;
+    let known = Fixture::bytes(
+        "https://world.openfoodfacts.org/api/v2/product/0012345678905.json*",
+        "application/json",
+        r#"{"status":1,"product":{"product_name":"Example Gadget","brands":"Example Brand"}}"#,
+    );
+    let session = Launch::new()
+        .fixture(known)
+        .open_sources_not_found()
+        .start(&server)
+        .await?;
     let tab = session.open(&server.url("")).await?;
     small_phone(&tab).await?;
     shows(&tab, "Scan", "", Some("#/scan")).await?;
@@ -221,7 +233,7 @@ async fn product_and_card_links_open_their_screens() -> Result<()> {
     linked.assert_clean().await?;
 
     let log = session.close().await?;
-    assert_only_static_server(&log, &server);
+    crate::product::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
