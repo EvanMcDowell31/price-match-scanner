@@ -366,3 +366,34 @@ async fn a_book_is_not_looked_up() -> Result<()> {
     crate::shell::assert_only_static_server(&log, &server);
     Ok(())
 }
+
+/// A coupon gets no lookup and no Edit, so once the screen has settled it
+/// offers neither: it says what the code is.
+#[tokio::test]
+async fn a_coupon_says_what_it_is_and_offers_no_edit() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = Launch::new().start(&server).await?;
+    let tab = session.open(&server.url("")).await?;
+    wait_for_screen(&tab, "Scan").await?;
+    tab.run("location.hash = '#/p/09912345678909'").await?;
+    wait_for_screen(&tab, "Product").await?;
+    // The screen speaks once the (empty) lookup has finished.
+    tab.wait_for("document.querySelector('p.visually-hidden[aria-live]')?.textContent.trim()")
+        .await?;
+    let page = text_of(&tab, "main").await?;
+    assert!(page.contains("This is a coupon, not a product."), "{page}");
+    for wrong in ["Edit", "No source knows", "Looking this item up"] {
+        assert!(
+            !page.contains(wrong),
+            "the coupon's screen says {wrong:?}: {page}"
+        );
+    }
+    let edit: u32 = tab
+        .eval("document.querySelectorAll('.product-edit-button').length")
+        .await?;
+    assert_eq!(edit, 0);
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    crate::shell::assert_only_static_server(&log, &server);
+    Ok(())
+}

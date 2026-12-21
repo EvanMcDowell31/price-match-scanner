@@ -125,6 +125,10 @@ fn IdentitySection(
                 <p class="product-barcode">{barcode.clone()}</p>
             }
             .into_any(),
+            // Never looked up, nor edited: the notes say what the code is.
+            (_, CodeKind::Refused(_)) => {
+                view! { <p class="product-barcode">{barcode.clone()}</p> }.into_any()
+            }
             (Some(identity), _) => identity_view(identity).into_any(),
             (None, _) => {
                 let words = if report.finished {
