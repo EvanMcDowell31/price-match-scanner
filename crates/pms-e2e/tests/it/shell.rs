@@ -7,6 +7,7 @@
 
 use std::time::Duration;
 
+use chromiumoxide::cdp::browser_protocol::emulation::SetTimezoneOverrideParams;
 use chromiumoxide::cdp::browser_protocol::network::OverrideNetworkStateParams;
 use chromiumoxide::cdp::browser_protocol::page::EventLoadEventFired;
 use futures::StreamExt as _;
@@ -478,6 +479,50 @@ async fn only_a_test_build_takes_today_from_the_address() -> Result<()> {
             .await?;
         assert_eq!(shown, Some(local));
         other.assert_clean().await?;
+    }
+    tab.assert_clean().await?;
+
+    let log = session.close().await?;
+    assert_only_static_server(&log, &server);
+    Ok(())
+}
+
+/// Midnight while the app stays open and in view, say between two scans:
+/// the next screen goes by the new day. The page's time zone jumps across
+/// the date line to move the local date on. Test builds only, which mark
+/// the date in use.
+#[tokio::test]
+async fn the_next_screen_goes_by_a_new_day() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = Launch::new().start(&server).await?;
+    let tab = session.open(&server.url("#/settings")).await?;
+    shows(&tab, "Settings", "#/settings", Some("#/settings")).await?;
+    let local_date = r#"(() => {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+})()"#;
+    tab.page()
+        .execute(SetTimezoneOverrideParams::new("Pacific/Pago_Pago"))
+        .await?;
+    tab.page().reload().await?;
+    shows(&tab, "Settings", "#/settings", Some("#/settings")).await?;
+    let first: Option<String> = tab
+        .eval("document.documentElement.dataset.today ?? null")
+        .await?;
+    if let Some(first) = first {
+        let west: String = tab.eval(local_date).await?;
+        assert_eq!(first, west);
+        // Fourteen hours ahead of UTC is always a later date than eleven behind.
+        tab.page()
+            .execute(SetTimezoneOverrideParams::new("Pacific/Kiritimati"))
+            .await?;
+        let east: String = tab.eval(local_date).await?;
+        assert!(east > first, "{east} is after {first}");
+        tap_nav(&tab, "#/purchases").await?;
+        shows(&tab, "Purchases", "#/purchases", Some("#/purchases")).await?;
+        let today: String = tab.eval("document.documentElement.dataset.today").await?;
+        assert_eq!(today, east, "the new screen's today");
     }
     tab.assert_clean().await?;
 

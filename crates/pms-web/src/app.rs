@@ -204,17 +204,15 @@ mod browser {
     use crate::state::AppState;
 
     /// Shows the hash's screen now, then on every `hashchange`; reads today
-    /// again whenever the page comes back into view.
+    /// again on every screen change and whenever the page comes back into
+    /// view.
     pub fn start(state: AppState) {
         show_hash(state);
         // The listeners live as long as the page.
         let _ = window_event_listener_untyped("hashchange", move |_| show_hash(state));
         let _ = window_event_listener_untyped("visibilitychange", move |_| {
             if document().visibility_state() == web_sys::VisibilityState::Visible {
-                let today = clock::today();
-                if state.today.get_untracked() != today {
-                    state.today.set(today);
-                }
+                read_today(state);
             }
         });
         // Test builds mark the date in use, for the e2e tests.
@@ -229,7 +227,16 @@ mod browser {
         });
     }
 
+    /// Midnight may have passed since today was last read.
+    fn read_today(state: AppState) {
+        let today = clock::today();
+        if state.today.get_untracked() != today {
+            state.today.set(today);
+        }
+    }
+
     fn show_hash(state: AppState) {
+        read_today(state);
         let hash = window().location().hash().unwrap_or_default();
         let resolved = super::resolve(&hash);
         if let Some(notice) = resolved.notice {
