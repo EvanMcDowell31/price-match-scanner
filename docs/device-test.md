@@ -131,7 +131,7 @@ Scan or type the code of an item you know a price for.
 14. Tap "Remove" again.
 15. Tap "Yes, remove it". That price should be gone from "Prices found". The first price you added should stay.
 16. Tap "Edit" near the top. Change "Model number" to a made-up one, such as TEST-123, and tap "Save changes".
-17. You should see "Saved your changes to this product." The model number line now ends "(your edit)".
+17. The form should close, and the model number line now ends "(your edit)". A screen reader says "Saved your changes to this product."
 18. Tap "Scan" at the bottom.
 19. Scan a book's barcode, the one that starts 978 or 979. If you have no book, skip to step 21.
 20. The Product screen should open and say "Book, not looked up: this is a book or magazine number (ISBN or ISSN). Check the stores' own sites instead." It should show "Check live prices" buttons and "Add a price you found", but no lead line and no "Edit".
@@ -154,10 +154,10 @@ Scan or type the code of an item you know a price for.
 3. Leave "Day you bought it" as today, or pick a day.
 4. Pick "In store" or "Online" under "Where you bought it".
 5. Tap "Save purchase".
-6. You should see "Purchase saved." If you typed more than 2 decimals, such as 24.999, it goes on "More than 2 decimals: rounded to $25.00."
-7. Tap "Purchases" at the bottom.
+6. The app should move to Purchases, and the purchase line should start "Paid $X on <day>". A screen reader says "Purchase saved." If you typed more than 2 decimals, such as 24.999, the price shows rounded ($25.00), and a screen reader also says "More than 2 decimals: rounded to $25.00."
+7. If you are not on Purchases, tap "Purchases" at the bottom.
 8. You should see the purchase with its price-adjustment windows: each has a last day and a count such as "26 days left", or "Check the store's policy" when the policy gives no days.
-9. Tap "Add to calendar". You should see "Calendar file downloaded."
+9. Tap "Add to calendar". The phone should download a calendar file, or offer to add it to your calendar. A screen reader says "Calendar file downloaded."
 10. Open the downloaded .ics file (iPhone: Files app, Downloads; Android: the Downloads notification). Add the reminder to the phone's calendar.
 11. Open the Calendar app. The reminder should be on the last day, with the store's name.
 12. Back in the app, delete the test purchase: tap "Delete", then "Yes, delete it".
@@ -167,7 +167,7 @@ Scan or type the code of an item you know a price for.
 1. Tap "Settings" at the bottom.
 2. Under "Where you shop", check "You're at <store>." matches the store you picked. Tap "Change store" and pick another. Check the header changed to "I'm at <that store>".
 3. Under "Member tiers", pick a tier for a store that has one. Reload the page. The tier should still be set.
-4. Scroll to "Your data". Leave "Include keys" unticked. Tap "Export a backup". You should see "Backup saved." and a file is saved to the phone.
+4. Scroll to "Your data". Leave "Include keys" unticked. Tap "Export a backup". You should see "Saved <file name>, without your keys." and a file is saved to the phone. A screen reader says "Backup saved."
 5. Change the store again, to prove the import does something.
 6. Under "Restore", tap "Backup file" and choose the file you just saved.
 7. Tap "Import the backup". You should see "Imported ..." or "Nothing in the file was new."
