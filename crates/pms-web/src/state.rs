@@ -65,7 +65,8 @@ pub struct AppState {
     /// nothing writes settings: a save would put the defaults over them.
     pub settings_ready: RwSignal<bool>,
     /// Today's date where the browser is ([`clock::today`]), read again
-    /// whenever the page comes back into view.
+    /// every minute, on every screen change and whenever the page comes
+    /// back into view.
     pub today: RwSignal<Date>,
     /// Whether the browser is online (`navigator.onLine` and the
     /// `online`/`offline` events). The app shows "Offline — showing saved

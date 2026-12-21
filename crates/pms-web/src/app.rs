@@ -32,6 +32,16 @@ pub const OFFLINE: &str = "Offline — showing saved data";
 /// The banner shown when a new version waits.
 pub const UPDATE_READY: &str = "Update ready";
 
+/// Moves today on to `date` once midnight has passed, so a screen left in
+/// view shows the new day; the same date sets nothing, so nothing redraws.
+/// The page calls it with the browser's date every minute, on each screen
+/// change and whenever the page comes back into view.
+pub fn roll_today(state: AppState, date: jiff::civil::Date) {
+    if state.today.get_untracked() != date {
+        state.today.set(date);
+    }
+}
+
 /// The page title for a screen.
 pub fn page_title(route: &Route) -> String {
     format!("{} – {APP_NAME}", route.name())
@@ -204,17 +214,21 @@ mod browser {
     use crate::state::AppState;
 
     /// Shows the hash's screen now, then on every `hashchange`; reads today
-    /// again on every screen change and whenever the page comes back into
-    /// view.
+    /// again every minute, on every screen change and whenever the page
+    /// comes back into view.
     pub fn start(state: AppState) {
         show_hash(state);
-        // The listeners live as long as the page.
+        // The listeners and the timer live as long as the page.
         let _ = window_event_listener_untyped("hashchange", move |_| show_hash(state));
         let _ = window_event_listener_untyped("visibilitychange", move |_| {
             if document().visibility_state() == web_sys::VisibilityState::Visible {
                 read_today(state);
             }
         });
+        set_interval(
+            move || read_today(state),
+            std::time::Duration::from_secs(60),
+        );
         // Test builds mark the date in use, for the e2e tests.
         #[cfg(feature = "test-clock")]
         Effect::new(move |_| {
@@ -229,10 +243,7 @@ mod browser {
 
     /// Midnight may have passed since today was last read.
     fn read_today(state: AppState) {
-        let today = clock::today();
-        if state.today.get_untracked() != today {
-            state.today.set(today);
-        }
+        super::roll_today(state, clock::today());
     }
 
     fn show_hash(state: AppState) {
@@ -320,5 +331,16 @@ mod tests {
             page_title(&Route::Purchases),
             "Purchases – Price Match Scanner"
         );
+    }
+
+    #[test]
+    fn a_new_day_moves_today_on() {
+        let state = AppState::new();
+        let day = jiff::civil::date(2026, 12, 19);
+        state.today.set(day);
+        roll_today(state, day);
+        assert_eq!(state.today.get_untracked(), day);
+        roll_today(state, day.tomorrow().unwrap());
+        assert_eq!(state.today.get_untracked(), jiff::civil::date(2026, 12, 20));
     }
 }
