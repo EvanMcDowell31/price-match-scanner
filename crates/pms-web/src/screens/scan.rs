@@ -29,7 +29,8 @@ pub const EIGHT_QUESTION: &str = "Small-package UPC-E or EAN-8?";
 pub enum Outcome {
     /// Look it up: its product screen.
     Product(Gtin14),
-    /// An ISBN or ISSN: [`BOOK`].
+    /// An ISBN or ISSN: its product screen, which says [`BOOK`] and looks
+    /// nothing up.
     Book,
     /// Not looked up, with the reason.
     Refused(&'static str),
@@ -133,16 +134,14 @@ fn arrive(state: AppState, message: RwSignal<Option<String>>, gtin: &Gtin14, sai
         None => state.announce(text),
     };
     match outcome(gtin) {
-        Outcome::Product(gtin) => {
+        // A book opens its screen too: its note, the stores to check and
+        // a price the shopper found.
+        Outcome::Product(_) | Outcome::Book => {
             message.set(None);
             if let Some(said) = &said {
                 state.announce(said.clone());
             }
-            state.navigate(&Route::Product(gtin));
-        }
-        Outcome::Book => {
-            message.set(Some(BOOK.to_owned()));
-            say(BOOK);
+            state.navigate(&Route::Product(gtin.clone()));
         }
         Outcome::Refused(why) => {
             message.set(Some(why.to_owned()));

@@ -70,6 +70,10 @@ const RECORDER: &str = r#"(() => {
 /// browser has.
 const NO_DETECTOR: &str = "delete globalThis.BarcodeDetector;";
 
+/// The book's note on its product screen, once it shows.
+const BOOK_NOTE: &str = "document.querySelector('.product-note')?.textContent\
+                         .toLowerCase().includes('book, not looked up')";
+
 /// Keeps every worker the page starts, so a test can kill one.
 const WORKERS: &str = r#"(() => {
   globalThis.__pmsWorkers = [];
@@ -217,13 +221,6 @@ async fn type_code(tab: &Tab, code: &str) -> Result<()> {
     tab.click(".scan-typed button[type='submit']").await
 }
 
-/// The message under the camera, once there is one.
-async fn message(tab: &Tab) -> Result<String> {
-    tab.wait_for_selector(".scan-message").await?;
-    tab.eval("document.querySelector('.scan-message').textContent.trim()")
-        .await
-}
-
 /// Flow 1 for one format: tap, two reads, the camera off, the product.
 async fn scans(symbology: Symbology) -> Result<()> {
     let dir = TempDir::new("scan");
@@ -297,6 +294,34 @@ async fn flow_1_scans_a_upc_a() -> Result<()> {
 #[tokio::test]
 async fn flow_1_scans_a_upc_e() -> Result<()> {
     scans(Symbology::UpcE).await
+}
+
+/// A scanned book opens its product screen, as a typed one does.
+#[tokio::test]
+async fn a_scanned_book_opens_its_screen() -> Result<()> {
+    let dir = TempDir::new("scan");
+    let clip = label_file(
+        &dir,
+        "book",
+        &encode(Symbology::Ean13, "9780306406157").unwrap(),
+    );
+    let server = StaticServer::dist().await?;
+    let session = Launch::new().fake_camera(&clip).start(&server).await?;
+    let tab = open_scan(&session, &server, &[RECORDER, NO_DETECTOR]).await?;
+    start_camera(&tab).await?;
+
+    let caught = scanned(&tab).await?;
+    assert_eq!(caught.gtin, "09780306406157", "{caught:?}");
+    let hash: String = tab.eval("location.hash").await?;
+    assert_eq!(hash, "#/p/09780306406157");
+    tab.wait_for(BOOK_NOTE).await?;
+    assert_camera_off(&tab, "after the book").await?;
+
+    tab.assert_clean().await?;
+    // A book is looked up nowhere.
+    let log = session.close().await?;
+    assert_only_static_server(&log, &server);
+    Ok(())
 }
 
 #[tokio::test]
@@ -544,12 +569,16 @@ async fn a4_typed_books_coupons_and_store_codes() -> Result<()> {
         .await?;
     let tab = open_scan(&session, &server, &[RECORDER]).await?;
 
+    // A book opens its screen as a retail code does: its note, then the
+    // stores to check and a price found.
     type_code(&tab, "9780306406157").await?;
-    let said = message(&tab).await?;
-    assert!(
-        said.to_lowercase().contains("book, not looked up"),
-        "{said}"
-    );
+    wait_for_screen(&tab, "Product").await?;
+    let hash: String = tab.eval("location.hash").await?;
+    assert_eq!(hash, "#/p/09780306406157");
+    tab.wait_for(BOOK_NOTE).await?;
+    tab.wait_for_selector("#product-price").await?;
+    tab.click("nav a[href='#/scan']").await?;
+    wait_for_screen(&tab, "Scan").await?;
 
     let refused = |code: &str| match classify(&normalize(code, None).unwrap()).lookup() {
         Lookup::Refuse(why) => why.to_owned(),
