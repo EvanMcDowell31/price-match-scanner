@@ -279,6 +279,22 @@ impl Lookup {
             run::reload_saved(&*store, &gtin, Timestamp::now(), &SignalSink(found)).await;
         });
     }
+
+    /// Removes the price the user typed whose [`OfferLine::id`] is `id`,
+    /// then reads the saved data again so the report drops it.
+    ///
+    /// # Errors
+    /// Why it wasn't removed, in words.
+    pub async fn remove_typed(self, id: OfferId) -> Result<(), String> {
+        let key = ids::typed_key(&id).ok_or("it isn't a price you typed")?;
+        let store = self.store.try_get_value().ok_or("the screen has closed")?;
+        store
+            .delete::<crate::store::TypedPriceRecord>(&key)
+            .await
+            .map_err(|err| err.to_string())?;
+        self.reload_saved();
+        Ok(())
+    }
 }
 
 /// Found data kept in a signal: changes after the screen has gone are

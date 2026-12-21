@@ -11,6 +11,7 @@
 use pms_core::{Gtin14, Offer, SourceId};
 
 use crate::route::OfferId;
+use crate::store::TypedPriceRecord;
 
 /// Where an offer id points.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -148,6 +149,14 @@ pub(crate) fn parse(id: &OfferId) -> Option<OfferKey> {
     })
 }
 
+/// The store key of the typed price `id` names, or `None` unless `id` is
+/// a typed price's.
+pub(crate) fn typed_key(id: &OfferId) -> Option<String> {
+    parse(id)
+        .filter(|key| key.source == SourceId::Typed)
+        .map(|key| format!("{}{}", TypedPriceRecord::prefix_for(&key.gtin), key.part))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -256,6 +265,17 @@ mod tests {
                 part: "1797000000123".to_owned(),
             })
         );
+    }
+
+    #[test]
+    fn a_typed_prices_id_gives_its_store_key() {
+        let typed = typed_id(&gtin(), "1797000000123").unwrap();
+        assert_eq!(
+            typed_key(&typed).as_deref(),
+            Some("00012345678905/1797000000123")
+        );
+        let found = offer_id(&gtin(), SourceId::OpenPrices, &offer(999, None)).unwrap();
+        assert_eq!(typed_key(&found), None);
     }
 
     #[test]

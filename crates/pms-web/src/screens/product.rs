@@ -12,14 +12,14 @@ mod form;
 mod words;
 
 use leptos::prelude::*;
-use pms_core::{Gtin14, Product, ProductField};
+use pms_core::{Gtin14, Product, ProductField, SourceId};
 use pms_policy::{SearchKind, table};
 
 use crate::lookup::{
     CheckLive, CodeKind, Identity, Lookup, LookupOptions, Note, OfferLine, Report, SourceState,
     UnknownSeller, remembered_shelf_price,
 };
-use crate::route::Route;
+use crate::route::{OfferId, Route};
 use crate::screens::card::text::{
     barcode_text, seen_text, seller_text, shipping_text, source_name, stock_text,
 };
@@ -101,7 +101,7 @@ pub fn ProductScreen(gtin: Gtin14) -> impl IntoView {
             <LeadSection report />
             {identity}
             <ShelfPrice shelf />
-            <OffersSection report />
+            <OffersSection report lookup />
             <UnknownSellers report />
             <CheckLiveSection report />
             <AddPrice gtin=gtin.clone() lookup />
@@ -111,7 +111,7 @@ pub fn ProductScreen(gtin: Gtin14) -> impl IntoView {
         CodeKind::Book => view! {
             {identity}
             <NotesSection report />
-            <OffersSection report />
+            <OffersSection report lookup />
             <CheckLiveSection report />
             <AddPrice gtin=gtin.clone() lookup />
         }
@@ -312,9 +312,9 @@ fn CardButton(line: OfferLine) -> impl IntoView {
     })
 }
 
-/// Every offer in the lookup's order.
+/// Every offer in the lookup's order; a price the user typed has "Remove".
 #[component]
-fn OffersSection(report: Signal<Report>) -> impl IntoView {
+fn OffersSection(report: Signal<Report>, lookup: Lookup) -> impl IntoView {
     let offers = move || report.with(|report| report.offers.clone());
     let empty = move || report.with(|report| report.offers.is_empty());
     view! {
@@ -342,15 +342,110 @@ fn OffersSection(report: Signal<Report>) -> impl IntoView {
                         let current = Memo::new(move |_| {
                             report.with(|report| report.offers.iter().find(|l| l.id == id).cloned())
                         });
+                        let remove = (line.offer.source == SourceId::Typed)
+                            .then(|| {
+                                let label = format!(
+                                    "Remove your price: {} at {}",
+                                    line.competitor_name,
+                                    line.offer.price,
+                                );
+                                view! { <RemoveTyped id=line.id.clone() label lookup /> }
+                            });
                         view! {
                             <li class="product-offer">
                                 {move || current.get().map(|line| view! { <OfferRow line /> })}
+                                {remove}
                             </li>
                         }
                     }
                 />
             </ul>
         </section>
+    }
+}
+
+/// "Remove" under a price the user typed. It asks first, with the focus on
+/// keeping the price; once removed, the screen says so.
+#[component]
+fn RemoveTyped(id: OfferId, label: String, lookup: Lookup) -> impl IntoView {
+    let state = use_app_state();
+    let asking = RwSignal::new(false);
+    let working = RwSignal::new(false);
+    let button = NodeRef::<leptos::html::Button>::new();
+    let question = format!("product-remove-{}", id.as_str().replace('/', "-"));
+    let id = StoredValue::new(id);
+    let remove = Callback::new(move |()| {
+        if working.get_untracked() {
+            return;
+        }
+        working.set(true);
+        let id = id.get_value();
+        leptos::task::spawn_local(async move {
+            match lookup.remove_typed(id).await {
+                Ok(()) => state.announce("Price removed."),
+                Err(err) => {
+                    working.set(false);
+                    asking.set(false);
+                    state.notify(format!("The price could not be removed: {err}."));
+                }
+            }
+        });
+    });
+    let keep = Callback::new(move |()| {
+        asking.set(false);
+        // Back on "Remove" once it shows again.
+        request_animation_frame(move || {
+            if let Some(button) = button.get_untracked()
+                && let Err(err) = button.focus()
+            {
+                leptos::logging::error!("focusing the button failed: {err:?}");
+            }
+        });
+    });
+    view! {
+        <div class="product-remove">
+            <button
+                type="button"
+                node_ref=button
+                aria-label=label
+                hidden=move || asking.get()
+                on:click=move |_| asking.set(true)
+            >
+                "Remove"
+            </button>
+            <Show when=move || asking.get()>
+                <RemoveQuestion id=question.clone() remove keep working />
+            </Show>
+        </div>
+    }
+}
+
+/// The question "Remove" asks. The focus goes to "Keep it", the safe answer.
+#[component]
+fn RemoveQuestion(
+    /// The question's element id.
+    id: String,
+    remove: Callback<()>,
+    keep: Callback<()>,
+    working: RwSignal<bool>,
+) -> impl IntoView {
+    let no = NodeRef::<leptos::html::Button>::new();
+    no.on_load(|button| {
+        if let Err(err) = button.focus() {
+            leptos::logging::error!("focusing the button failed: {err:?}");
+        }
+    });
+    let labelled = id.clone();
+    view! {
+        <div class="product-confirm" role="group" aria-labelledby=labelled>
+            <p id=id>"Remove this price? Its card goes with it."</p>
+            <button type="button" disabled=move || working.get() on:click=move |_| remove.run(())>
+                "Yes, remove it"
+            </button>
+            <button type="button" node_ref=no on:click=move |_| keep.run(())>
+                "Keep it"
+            </button>
+        </div>
     }
 }
 

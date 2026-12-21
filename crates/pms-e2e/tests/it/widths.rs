@@ -1036,6 +1036,16 @@ async fn the_product_screen_fits_every_phone() -> Result<()> {
         .state(&tab, Spec::new("product-found").primary(LEAD))
         .await?;
 
+    // The typed price's "Remove", asking first.
+    tab.click(".product-remove button").await?;
+    tab.wait_for_selector(".product-confirm").await?;
+    sweep
+        .state(&tab, Spec::new("product-remove").primary(LEAD))
+        .await?;
+    tab.click(".product-confirm button:last-of-type").await?;
+    tab.wait_for("!document.querySelector('.product-confirm')")
+        .await?;
+
     // A price the form refuses, in words.
     fill(&tab, "#product-price", "abc").await?;
     tab.click("section[aria-labelledby=product-add-heading] button[type=submit]")

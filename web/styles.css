@@ -743,6 +743,26 @@ textarea {
   font-weight: 600;
 }
 
+.product-remove {
+  margin-top: 0.5rem;
+}
+
+.product-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.product-confirm p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.product-remove button {
+  flex: none;
+  max-width: 100%;
+}
+
 .product-error {
   margin: 0;
   color: #b3261e;

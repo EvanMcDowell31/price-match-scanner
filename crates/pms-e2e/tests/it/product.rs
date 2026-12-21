@@ -729,3 +729,90 @@ async fn the_lead_keeps_focus_while_the_report_changes() -> Result<()> {
     assert_static_or_fixture(&log, &server);
     Ok(())
 }
+
+/// Waits for the focus to be on the control that says `text`. A focus
+/// change alone isn't a DOM change, so it listens for focus too.
+async fn focus_on(tab: &Tab, text: &str) -> Result<()> {
+    let script = format!(
+        r#"new Promise((resolve) => {{
+  let done = false;
+  const check = () => {{ if (document.activeElement?.textContent.trim() === {text}) finish(true); }};
+  const observer = new MutationObserver(check);
+  const timer = setTimeout(() => finish(false), 15000);
+  function finish(ok) {{
+    if (done) return;
+    done = true;
+    observer.disconnect();
+    removeEventListener("focusin", check, true);
+    clearTimeout(timer);
+    resolve(ok);
+  }}
+  observer.observe(document, {{ subtree: true, childList: true, attributes: true }});
+  addEventListener("focusin", check, true);
+  check();
+}})"#,
+        text = Value::String(text.to_owned())
+    );
+    if tab.eval::<bool>(&script).await? {
+        return Ok(());
+    }
+    let focus: String = tab
+        .eval("document.activeElement?.outerHTML ?? 'nothing'")
+        .await?;
+    Err(pms_e2e::Error::new(format!(
+        "the focus never reached {text:?}: it is on {focus}"
+    )))
+}
+
+/// A price the shopper typed has "Remove", behind a question whose safe
+/// answer has the focus; a source's price has none. Removed, it is gone
+/// from the device too.
+#[tokio::test]
+async fn a_typed_price_can_be_removed() -> Result<()> {
+    const ROWS: &str = "document.querySelectorAll('section[aria-labelledby=product-offers-heading] \
+                        .product-offer').length";
+    let server = StaticServer::dist().await?;
+    let session = knows_gadget_with_prices().start(&server).await?;
+    let tab = open_product(&session, &server, true).await?;
+    tab.wait_for(&format!("{ROWS} === 1")).await?;
+    add_quietly(&tab, "amazon", "24.99").await?;
+    tab.wait_for(&format!("{ROWS} === 2")).await?;
+    let label: Vec<String> = tab
+        .eval("[...document.querySelectorAll('.product-remove button')].map((b) => b.getAttribute('aria-label'))")
+        .await?;
+    assert_eq!(label, ["Remove your price: Amazon at $24.99"]);
+
+    // Asked first, with the focus on keeping it; kept, the focus is back.
+    tab.click(".product-remove button").await?;
+    tab.wait_for_text(
+        ".product-confirm p",
+        "Remove this price? Its card goes with it.",
+    )
+    .await?;
+    focus_on(&tab, "Keep it").await?;
+    tab.click(".product-confirm button:last-of-type").await?;
+    tab.wait_for("!document.querySelector('.product-confirm')")
+        .await?;
+    focus_on(&tab, "Remove").await?;
+    assert_eq!(tab.eval::<u32>(ROWS).await?, 2);
+
+    tab.click(".product-remove button").await?;
+    tab.wait_for_text(".product-confirm button", "Yes, remove it")
+        .await?;
+    tab.click(".product-confirm button").await?;
+    tab.wait_for(&format!("{ROWS} === 1")).await?;
+    tab.wait_for("document.querySelector('p.visually-hidden[aria-live]')?.textContent.trim() === 'Price removed.'")
+        .await?;
+
+    tab.page().reload().await?;
+    wait_for_screen(&tab, "Product").await?;
+    announced(&tab).await?;
+    assert_eq!(tab.eval::<u32>(ROWS).await?, 1);
+    let row = text_of(&tab, ".product-offer").await?;
+    assert!(row.contains("Walmart"), "{row}");
+
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_static_or_fixture(&log, &server);
+    Ok(())
+}
