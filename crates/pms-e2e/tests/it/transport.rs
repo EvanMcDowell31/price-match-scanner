@@ -453,7 +453,18 @@ async fn offline_says_offline_and_sends_nothing() -> Result<()> {
         .execute(OverrideNetworkStateParams::new(true, 0.0, -1.0, -1.0))
         .await?;
     tab.wait_for("navigator.onLine === false").await?;
-    let before = session.network().requests().len();
+    // Only requests to the API count: the page may still be fetching its own
+    // files (the decoder worker's, the service worker's) at this point, as
+    // it was on CI's slower runner.
+    let to_api = || {
+        session
+            .network()
+            .requests()
+            .into_iter()
+            .filter(|r| r.url.starts_with(OFF))
+            .count()
+    };
+    let before = to_api();
     let outcome = send(
         &tab,
         &get(&format!("{OFF}/api/v2/product/1.json")),
@@ -461,7 +472,7 @@ async fn offline_says_offline_and_sends_nothing() -> Result<()> {
     )
     .await?;
     assert_eq!(outcome, json!({ "error": "offline" }));
-    assert_eq!(session.network().requests().len(), before);
+    assert_eq!(to_api(), before, "nothing goes to the API while offline");
     tab.page()
         .execute(OverrideNetworkStateParams::new(false, 0.0, -1.0, -1.0))
         .await?;
