@@ -466,6 +466,15 @@ pub fn is_web_url(url: &str) -> bool {
     })
 }
 
+/// What a source said for a field the user typed over, kept so that
+/// clearing the user's value shows the source's again.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Covered {
+    pub field: ProductField,
+    pub source: SourceId,
+    pub value: String,
+}
+
 /// A product as the sources described it, kept 30 days
 /// ([`PRODUCT_MAX_AGE`]); fields from Best Buy go after 72 hours
 /// ([`BEST_BUY_MAX_AGE`]). Fields the user corrected carry
@@ -478,6 +487,9 @@ pub struct ProductRecord {
     /// The sources asked, whether or not they knew the product.
     #[serde(default)]
     pub sources_asked: Vec<SourceId>,
+    /// What the sources said under the fields the user typed.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub covered: Vec<Covered>,
 }
 
 impl ProductRecord {
@@ -486,6 +498,7 @@ impl ProductRecord {
             product,
             fetched_at,
             sources_asked,
+            covered: Vec::new(),
         }
     }
 
@@ -515,10 +528,13 @@ impl ProductRecord {
     }
 
     pub fn has_best_buy_fields(&self) -> bool {
-        self.product
-            .field_sources
-            .iter()
-            .any(|(_, source)| *source == SourceId::BestBuy)
+        self.has_fields_from(SourceId::BestBuy)
+    }
+
+    /// Whether `source` gave any field, shown or typed over.
+    pub fn has_fields_from(&self, source: SourceId) -> bool {
+        self.product.field_sources.iter().any(|(_, s)| *s == source)
+            || self.covered.iter().any(|covered| covered.source == source)
     }
 
     /// The record without the fields Best Buy gave.
@@ -542,6 +558,9 @@ impl ProductRecord {
         product
             .field_sources
             .retain(|(_, source)| *source != SourceId::BestBuy);
+        record
+            .covered
+            .retain(|covered| covered.source != SourceId::BestBuy);
         record
     }
 }
@@ -2591,6 +2610,30 @@ mod tests {
         );
         let product: ProductRecord = serde_json::from_str(&json).unwrap();
         assert!(product.sources_asked.is_empty());
+        assert!(product.covered.is_empty());
+    }
+
+    #[test]
+    fn best_buy_values_under_typed_fields_go_after_72_hours_too() {
+        let mut record = conformance::product(&gtin(1).unwrap(), now(), false);
+        record.product.model = Some("MY-1".to_owned());
+        record
+            .product
+            .field_sources
+            .push((ProductField::Model, SourceId::Typed));
+        record.covered = vec![Covered {
+            field: ProductField::Model,
+            source: SourceId::BestBuy,
+            value: "DR-100".to_owned(),
+        }];
+        assert!(record.has_best_buy_fields());
+        let stripped = record.as_of(now() + hours(73)).unwrap();
+        assert_eq!(stripped.freshness, Freshness::Stale);
+        assert!(stripped.record.covered.is_empty());
+        assert_eq!(stripped.record.product, record.product);
+        // An empty list is left out of the saved JSON.
+        let json = serde_json::to_string(&stripped.record).unwrap();
+        assert!(!json.contains("covered"), "{json}");
     }
 
     #[test]

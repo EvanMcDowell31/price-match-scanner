@@ -11,7 +11,7 @@ use super::words::{
     self, CHANNELS, Competitor, Entry, PROOFS, SELLERS, STOCKS, competitors, filter_competitors,
     parse_price, parse_url, proof_index,
 };
-use crate::lookup::Lookup;
+use crate::lookup::{Lookup, merge};
 use crate::state::{AppState, use_app_state};
 use crate::store::{ProductRecord, TypedPriceRecord, new_id, use_store};
 
@@ -388,6 +388,15 @@ pub fn corrected(mut product: Product, brand: &str, model: &str, size: &str) -> 
     product
 }
 
+/// The saved `record` with the three corrected fields typed in
+/// ([`corrected`]). What a source said under a typed field is kept, and
+/// shows again once the user clears theirs.
+fn with_fields(mut record: ProductRecord, brand: &str, model: &str, size: &str) -> ProductRecord {
+    let typed = corrected(record.product.clone(), brand, model, size);
+    (record.product, record.covered) = merge::retyped(&record.product, &record.covered, &typed);
+    record
+}
+
 /// Saves the corrected fields into the saved product, which the lookup then
 /// reads back.
 async fn save_fields(
@@ -404,11 +413,7 @@ async fn save_fields(
         .await
         .map_err(|err| format!("The saved product could not be read: {err}"))?;
     let record = match saved {
-        Some(cached) => {
-            let mut record = cached.record;
-            record.product = corrected(record.product, &brand, &model, &size);
-            record
-        }
+        Some(cached) => with_fields(cached.record, &brand, &model, &size),
         None => ProductRecord::new(
             corrected(Product::bare(gtin), &brand, &model, &size),
             now,
@@ -570,5 +575,23 @@ mod tests {
                 .iter()
                 .any(|(f, _)| *f == ProductField::Model)
         );
+    }
+
+    #[test]
+    fn clearing_a_typed_brand_brings_back_the_sources() {
+        let saved = ProductRecord::new(
+            product(),
+            Timestamp::UNIX_EPOCH,
+            vec![SourceId::OpenFoodFacts],
+        );
+        let typed = with_fields(saved, "Mine", "", "");
+        assert_eq!(typed.product.brand.as_deref(), Some("Mine"));
+        // Read back as a reload reads it.
+        let json = serde_json::to_string(&typed).unwrap();
+        let read: ProductRecord = serde_json::from_str(&json).unwrap();
+        let cleared = with_fields(read, "", "", "");
+        // Open Food Facts' brand, at once and with no request.
+        assert_eq!(cleared.product, product());
+        assert_eq!(cleared, with_fields(cleared.clone(), "", "", ""));
     }
 }

@@ -8,6 +8,8 @@
 
 use pms_core::{Gtin14, Product, ProductField, SourceId};
 
+use crate::store::Covered;
+
 /// Who wins a field, first to last.
 pub(crate) const ORDER: [SourceId; 6] = [
     SourceId::Typed,
@@ -120,14 +122,22 @@ pub(crate) fn parts_of(product: &Product) -> Vec<Part> {
 }
 
 /// The product to show: the saved product's parts, with each source that
-/// answered in this lookup replacing its own part (`None`: it doesn't know
-/// the item, so what it said before goes). What the user typed stays.
+/// answered in this lookup replacing its own part ([`answered`]).
 pub(crate) fn identity(
     gtin: &Gtin14,
     saved: Option<&Product>,
     answers: &[(SourceId, Option<Product>)],
 ) -> Product {
-    let mut parts = saved.map(parts_of).unwrap_or_default();
+    merge(
+        gtin,
+        &answered(saved.map(parts_of).unwrap_or_default(), answers),
+    )
+}
+
+/// `parts` with each source that answered replacing its own part (`None`:
+/// it doesn't know the item, so what it said before goes). What the user
+/// typed stays.
+pub(crate) fn answered(mut parts: Vec<Part>, answers: &[(SourceId, Option<Product>)]) -> Vec<Part> {
     for (source, answer) in answers {
         if *source == SourceId::Typed {
             continue;
@@ -137,7 +147,75 @@ pub(crate) fn identity(
             parts.push((*source, answer.clone()));
         }
     }
-    merge(gtin, &parts)
+    parts
+}
+
+/// A saved record's parts: its product's ([`parts_of`]), with what the
+/// sources said under the user's fields (`covered`) back in their parts.
+pub(crate) fn record_parts(product: &Product, covered: &[Covered]) -> Vec<Part> {
+    let mut parts = parts_of(product);
+    for covered in covered {
+        if covered.source == SourceId::Typed {
+            continue;
+        }
+        if !parts.iter().any(|(s, _)| *s == covered.source) {
+            parts.push((covered.source, Product::bare(product.gtin14.clone())));
+        }
+        let Some((_, part)) = parts.iter_mut().find(|(s, _)| *s == covered.source) else {
+            continue;
+        };
+        let slot = slot(part, covered.field);
+        if slot.is_none() {
+            *slot = Some(covered.value.clone());
+            part.field_sources.push((covered.field, covered.source));
+        }
+    }
+    parts
+}
+
+/// What a record keeps of `parts`: the merged product, and what each
+/// source said under every field the user typed, so that clearing the
+/// user's value shows the sources' again.
+pub(crate) fn kept(gtin: &Gtin14, parts: &[Part]) -> (Product, Vec<Covered>) {
+    let product = merge(gtin, parts);
+    let mut ordered: Vec<&Part> = parts.iter().collect();
+    ordered.sort_by_key(|(source, _)| rank(*source));
+    let mut covered = Vec::new();
+    for (field, winner) in &product.field_sources {
+        if *winner != SourceId::Typed {
+            continue;
+        }
+        for (source, part) in &ordered {
+            if let Some(text) = usable(value(part, *field))
+                && *source != SourceId::Typed
+            {
+                covered.push(Covered {
+                    field: *field,
+                    source: *source,
+                    value: text.to_owned(),
+                });
+            }
+        }
+    }
+    (product, covered)
+}
+
+/// A saved record's product and covered values once the user's own values
+/// are those `typed` carries ([`SourceId::Typed`] in its `field_sources`):
+/// under a field the user no longer types, the sources' value is back.
+pub(crate) fn retyped(
+    product: &Product,
+    covered: &[Covered],
+    typed: &Product,
+) -> (Product, Vec<Covered>) {
+    let mut parts = record_parts(product, covered);
+    parts.retain(|(source, _)| *source != SourceId::Typed);
+    parts.extend(
+        parts_of(typed)
+            .into_iter()
+            .filter(|(source, _)| *source == SourceId::Typed),
+    );
+    kept(&product.gtin14, &parts)
 }
 
 /// Whether the product says anything beyond its barcode.
@@ -367,6 +445,50 @@ mod tests {
             &[(OpenFoodFacts, Some(part(OpenFoodFacts, &[(Name, "N")]).1))],
         );
         assert_eq!(said(&fresh), want(&[(Name, "N", OpenFoodFacts)]));
+    }
+
+    #[test]
+    fn what_the_user_typed_over_stays_under_it_until_they_clear_it() {
+        let brand = |source, text: &str| Covered {
+            field: Brand,
+            source,
+            value: text.to_owned(),
+        };
+        let saved = merge(
+            &gtin(),
+            &[
+                part(OpenFoodFacts, &[(Name, "Gadget"), (Brand, "Acme")]),
+                part(UpcItemDb, &[(Model, "X-1")]),
+            ],
+        );
+        let (typed, under) = retyped(&saved, &[], &part(Typed, &[(Brand, "Mine")]).1);
+        assert_eq!(
+            said(&typed),
+            want(&[
+                (Name, "Gadget", OpenFoodFacts),
+                (Brand, "Mine", Typed),
+                (Model, "X-1", UpcItemDb),
+            ])
+        );
+        assert_eq!(under, vec![brand(OpenFoodFacts, "Acme")]);
+
+        // A source that answers again says what lies under the user's
+        // brand; one that no longer knows the item takes its value away.
+        let upc = part(UpcItemDb, &[(Brand, "Acme Co"), (Model, "X-1")]).1;
+        let parts = answered(record_parts(&typed, &under), &[(UpcItemDb, Some(upc))]);
+        let (again, under) = kept(&gtin(), &parts);
+        assert_eq!(again, typed);
+        assert_eq!(
+            under,
+            vec![brand(OpenFoodFacts, "Acme"), brand(UpcItemDb, "Acme Co")]
+        );
+        let parts = answered(record_parts(&again, &under), &[(OpenFoodFacts, None)]);
+        assert_eq!(kept(&gtin(), &parts).1, vec![brand(UpcItemDb, "Acme Co")]);
+
+        // Cleared, the first source's brand is back, with nothing under it.
+        let (cleared, under) = retyped(&again, &under, &Product::bare(gtin()));
+        assert_eq!(cleared, saved);
+        assert!(under.is_empty());
     }
 
     #[test]

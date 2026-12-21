@@ -175,16 +175,12 @@ impl OnDevice {
         self.lists.iter().find(|list| list.record.source == source)
     }
 
-    /// Whether the saved product has fields from `source`.
+    /// Whether the saved product has fields from `source`, shown or typed
+    /// over.
     fn knew(&self, source: SourceId) -> bool {
-        self.product.as_ref().is_some_and(|product| {
-            product
-                .record
-                .product
-                .field_sources
-                .iter()
-                .any(|(_, s)| *s == source)
-        })
+        self.product
+            .as_ref()
+            .is_some_and(|product| product.record.has_fields_from(source))
     }
 
     fn asked(&self, source: SourceId) -> bool {
@@ -678,11 +674,11 @@ impl Run<'_> {
             .iter()
             .map(|(source, product, _)| (*source, product.clone()))
             .collect();
-        let product = merge::identity(
-            self.gtin,
-            current.as_ref().map(|record| &record.product),
-            &given,
-        );
+        let saved = current
+            .as_ref()
+            .map(|record| merge::record_parts(&record.product, &record.covered))
+            .unwrap_or_default();
+        let (product, covered) = merge::kept(self.gtin, &merge::answered(saved, &given));
         let mut asked = current
             .as_ref()
             .map(|record| record.sources_asked.clone())
@@ -699,7 +695,8 @@ impl Run<'_> {
         let has_best_buy = product
             .field_sources
             .iter()
-            .any(|(_, source)| *source == SourceId::BestBuy);
+            .any(|(_, source)| *source == SourceId::BestBuy)
+            || covered.iter().any(|c| c.source == SourceId::BestBuy);
         let fetched_at = match (has_best_buy, best_buy_now) {
             (true, Some(at)) => at.min(now),
             _ => answers
@@ -708,7 +705,8 @@ impl Run<'_> {
                 .chain(current.as_ref().map(|record| record.fetched_at))
                 .fold(now, Timestamp::min),
         };
-        let record = ProductRecord::new(product.clone(), fetched_at, asked);
+        let mut record = ProductRecord::new(product.clone(), fetched_at, asked);
+        record.covered = covered;
         if let Err(err) = self.env.store.put(&record).await {
             leptos::logging::warn!("The product could not be saved: {err}");
         }

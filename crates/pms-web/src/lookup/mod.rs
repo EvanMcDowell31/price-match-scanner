@@ -12,7 +12,7 @@ mod card;
 #[cfg(all(feature = "test-clock", target_arch = "wasm32"))]
 mod hook;
 mod ids;
-mod merge;
+pub(crate) mod merge;
 mod report;
 mod run;
 mod words;

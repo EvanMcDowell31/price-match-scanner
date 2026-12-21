@@ -359,6 +359,66 @@ async fn editing_the_model_number_survives_a_reload() -> Result<()> {
     Ok(())
 }
 
+/// Types `brand` in the Edit form ("" clears it) and saves.
+async fn edit_brand(tab: &Tab, brand: &str) -> Result<()> {
+    tab.click(".product-edit-button").await?;
+    tab.wait_for("document.querySelector('#product-edit-brand')")
+        .await?;
+    tab.run(&format!(
+        r##"(() => {{
+  const field = document.querySelector("#product-edit-brand");
+  field.value = {brand};
+  field.dispatchEvent(new Event("input", {{ bubbles: true }}));
+}})()"##,
+        brand = Value::String(brand.to_owned())
+    ))
+    .await?;
+    tab.click(".product-edit button[type=submit]").await?;
+    tab.wait_for("!document.querySelector('.product-edit')")
+        .await
+}
+
+/// A brand typed over Open Food Facts' and then cleared shows Open Food
+/// Facts' again at once, and after a reload, with no request for it.
+#[tokio::test]
+async fn clearing_a_typed_brand_brings_back_the_sources() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = knows_gadget("Example Gadget", "Example Brand")
+        .start(&server)
+        .await?;
+    let tab = open_product(&session, &server, true).await?;
+    tab.wait_for_text(".product-brand", "Example Brand").await?;
+    tab.wait_for(LEAD_SHOWN).await?;
+    edit_brand(&tab, "My Brand").await?;
+    tab.wait_for_text(".product-brand", "My Brand (your edit)")
+        .await?;
+
+    // A reload asks Open Food Facts nothing more: its answer is saved.
+    tab.page().reload().await?;
+    wait_for_screen(&tab, "Product").await?;
+    tab.wait_for(LEAD_SHOWN).await?;
+    tab.wait_for_text(".product-brand", "My Brand (your edit)")
+        .await?;
+    edit_brand(&tab, "").await?;
+    tab.wait_for_text(".product-brand", "Example Brand").await?;
+
+    tab.page().reload().await?;
+    wait_for_screen(&tab, "Product").await?;
+    tab.wait_for(LEAD_SHOWN).await?;
+    tab.wait_for_text(".product-brand", "Example Brand").await?;
+
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_static_or_fixture(&log, &server);
+    let asked = log
+        .requests()
+        .iter()
+        .filter(|r| r.url.starts_with("https://world.openfoodfacts.org/"))
+        .count();
+    assert_eq!(asked, 1, "Open Food Facts is asked on the first visit only");
+    Ok(())
+}
+
 #[tokio::test]
 async fn a_hostile_name_renders_as_text() -> Result<()> {
     let server = StaticServer::dist().await?;
