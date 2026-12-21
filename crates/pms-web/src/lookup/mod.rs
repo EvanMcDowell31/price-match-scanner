@@ -209,6 +209,17 @@ impl Lookup {
                 });
             }
         };
+        // Ended offline: ask again once the connection is back.
+        if let Some(state) = app_state {
+            let again = begin.clone();
+            Effect::new(move |_| {
+                let ended_offline = found.with_untracked(|found| found.offline && found.finished);
+                if state.online.get() && ended_offline {
+                    found.update(|found| found.finished = false);
+                    again();
+                }
+            });
+        }
         match app_state {
             // Settings not read yet: the options are still the defaults.
             Some(state) if !state.settings_ready.get_untracked() => {

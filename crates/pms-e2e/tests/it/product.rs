@@ -213,6 +213,34 @@ async fn offline_a_new_item_says_it_needs_the_network() -> Result<()> {
     Ok(())
 }
 
+/// Opened offline, the item is looked up once the connection comes back:
+/// the screen doesn't stay saying it's offline.
+#[tokio::test]
+async fn back_online_the_item_is_looked_up() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = knows_gadget("Example Gadget", "Example Brand")
+        .start(&server)
+        .await?;
+    let tab = open_offline(&session, &server).await?;
+    assert_eq!(announced(&tab).await?, NEEDS_NETWORK);
+
+    go_offline(&tab, false).await?;
+    tab.wait_for_text(".product-name", "Example Gadget").await?;
+    tab.wait_for(&format!(
+        "document.querySelector('p.visually-hidden[aria-live]')?.textContent.trim() !== {:?}",
+        NEEDS_NETWORK
+    ))
+    .await?;
+    let lead = text_of(&tab, ".product-lead-text").await?;
+    assert_ne!(lead, NEEDS_NETWORK);
+    assert_eq!(announced(&tab).await?, lead, "the new lead is said");
+
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_static_or_fixture(&log, &server);
+    Ok(())
+}
+
 /// The shelf price typed on the screen is still there, and still counts,
 /// when the shopper comes back from a card.
 #[tokio::test]
