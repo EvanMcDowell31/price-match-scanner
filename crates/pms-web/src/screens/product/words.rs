@@ -128,8 +128,10 @@ pub fn lead_text(lead: &Lead<'_>, store: &str) -> String {
         Lead::Looking => "Looking for prices…".to_owned(),
         Lead::Ask { ask, .. } => format!("Ask for {ask} at {store}"),
         Lead::Check { line } => format!(
-            "Check first: {store} may match {}'s price. Open its card to see what to confirm.",
-            line.competitor_name
+            "Check first: {store} may match {}'s price; {}. Open its card to see what to \
+             confirm.",
+            line.competitor_name,
+            pms_policy::STORE_DECIDES
         ),
         Lead::Nothing => format!(
             "No offer here looks like one {store} may match. Check live prices below, or add a \
@@ -464,8 +466,12 @@ mod tests {
         ];
         let got = lead(&offers, false, true);
         assert_eq!(lead_id(&got), Some("c".to_owned()));
-        let words = lead_text(&got, "Best Buy");
-        assert!(words.starts_with("Check first: Best Buy may match Target's price."));
+        // The verdict word, then the register (plan 4).
+        assert_eq!(
+            lead_text(&got, "Best Buy"),
+            "Check first: Best Buy may match Target's price; the store decides at the \
+             register. Open its card to see what to confirm."
+        );
     }
 
     #[test]

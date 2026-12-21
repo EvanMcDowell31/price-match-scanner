@@ -605,6 +605,28 @@ async fn add_quietly(tab: &Tab, competitor: &str, price: &str) -> Result<()> {
 /// The lead keeps its place while the report changes under it: focus on
 /// its "Open card" and its open "Why" survive another price arriving that
 /// doesn't change what to ask for.
+/// A "Check first" lead says that the store decides at the register, on
+/// the screen and in the live region.
+#[tokio::test]
+async fn a_check_first_lead_says_the_store_decides() -> Result<()> {
+    const CHECK: &str = "Check first: Staples may match Walmart's price; the store decides at \
+                         the register. Open its card to see what to confirm.";
+    let server = StaticServer::dist().await?;
+    let session = knows_gadget_with_prices().start(&server).await?;
+    let tab = session.open(&server.url("")).await?;
+    wait_for_screen(&tab, "Scan").await?;
+    pick_store(&tab, "staples", "Staples").await?;
+    tab.run(&format!("location.hash = '#/p/{GADGET}'")).await?;
+    wait_for_screen(&tab, "Product").await?;
+    assert_eq!(announced(&tab).await?, CHECK);
+    assert_eq!(text_of(&tab, ".product-lead-text").await?, CHECK);
+
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_static_or_fixture(&log, &server);
+    Ok(())
+}
+
 #[tokio::test]
 async fn the_lead_keeps_focus_while_the_report_changes() -> Result<()> {
     let server = StaticServer::dist().await?;
