@@ -1,5 +1,5 @@
-//! Phone widths and accessibility on every screen but the product screen
-//! (T51a; docs/PLAN.md A5, 7.4).
+//! Phone widths and accessibility on every screen (T51a, T51b; docs/PLAN.md
+//! A5, 7.4).
 //!
 //! Each test brings one screen state up, then calls [`Sweep::state`], which
 //! runs every check at every viewport in the same tab (changing the
@@ -34,8 +34,9 @@
 //! and 390 × 844, the page also fits at 200% text and honours
 //! `prefers-reduced-motion`.
 //!
-//! The fixture-based states need a `--features test-clock` build and are
-//! skipped (with a message) in a production build.
+//! The card states and the product screen offline need a `--features
+//! test-clock` build and are skipped (with a message) in a production build.
+//! Every other product state is answered by fixtures in any build.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Instant;
@@ -47,12 +48,14 @@ use chromiumoxide::cdp::browser_protocol::emulation::{
     SetSafeAreaInsetsOverrideParams,
 };
 use chromiumoxide::cdp::browser_protocol::network::OverrideNetworkStateParams;
-use pms_e2e::{BASE, Launch, Result, StaticServer, Tab};
+use jiff::{SignedDuration, Timestamp};
+use pms_e2e::{BASE, Fixture, Launch, Result, StaticServer, Tab};
 use serde::Deserialize;
+use serde_json::{Value, json};
 
 use crate::purchases::{fill, record_purchase};
 use crate::shell::{assert_only_static_server, wait_for_screen};
-use crate::support::{TempDir, fit_problems, text_size};
+use crate::support::{TempDir, assert_static_or_fixture, fit_problems, text_size};
 
 /// The vendored axe-core 4.14.1, injected by the test only.
 const AXE: &str = include_str!("../../vendor/axe-core/axe.min.js");
@@ -915,6 +918,228 @@ async fn settings_fits_every_phone() -> Result<()> {
     tab.assert_clean().await?;
     let log = session.close().await?;
     assert_only_static_server(&log, &server);
+    sweep.finish()
+}
+
+/// A valid UPC-A as GTIN-14, and its GTIN-13: Open Food Facts knows it.
+const GADGET: &str = "00012345678905";
+const GADGET_13: &str = "0012345678905";
+/// An ISBN, a coupon and a valid code no source knows, as GTIN-14.
+const BOOK: &str = "09780306406157";
+const COUPON: &str = "09912345678909";
+const UNKNOWN: &str = "00009800895007";
+
+/// The product screen's primaries (A5): the lead line and its verdict.
+const LEAD: &[&str] = &[".product-lead-text", ".product-lead .verdict-word"];
+
+/// Open Food Facts knows `GADGET`, and Open Prices has three prices for it:
+/// Walmart's (Staples says check first), Lowe's (Staples won't match) and a
+/// shop with no policy on file. Every other code is unknown everywhere.
+fn product_fixtures() -> Launch {
+    let day = (Timestamp::now() - SignedDuration::from_hours(24)).to_string()[..10].to_owned();
+    let price = |price: f64, location: Value| {
+        json!({ "price": price, "currency": "USD", "date": day, "price_per": "UNIT",
+                "location": location })
+    };
+    let prices = json!({ "items": [
+        price(19.49, json!({ "osm_brand": "Walmart" })),
+        price(20.49, json!({ "osm_brand": "Lowe's" })),
+        price(17.99, json!({ "osm_name": "Corner Shop" })),
+    ]});
+    let found = json!({
+        "status": 1,
+        "product": { "product_name": "Example Gadget", "brands": "Example Brand", "quantity": "1 unit" },
+    });
+    Launch::new()
+        .fixture(Fixture::bytes(
+            &format!("https://world.openfoodfacts.org/api/v2/product/{GADGET_13}.json*"),
+            "application/json",
+            found.to_string(),
+        ))
+        .fixture(Fixture::bytes(
+            &format!("https://prices.openfoodfacts.org/api/v1/prices?product_code={GADGET_13}&*"),
+            "application/json",
+            prices.to_string(),
+        ))
+        .open_sources_not_found()
+}
+
+/// Opens `code`'s product screen from wherever the tab is.
+async fn open_product(tab: &Tab, code: &str) -> Result<()> {
+    type_hash(tab, &format!("#/p/{code}")).await?;
+    wait_for_screen(tab, "Product").await
+}
+
+/// Picks the store whose name starts the picker's list for `filter`.
+async fn pick_store(tab: &Tab, filter: &str, name: &str) -> Result<()> {
+    tab.click(".store-button").await?;
+    tab.wait_for("document.querySelector('dialog.picker').open")
+        .await?;
+    fill(tab, "#store-filter", filter).await?;
+    tab.wait_for_text(".picker-list li:first-child button", name)
+        .await?;
+    tab.click(".picker-list li:first-child button").await?;
+    tab.wait_for_text(".store-button", &format!("I'm at {name}"))
+        .await
+}
+
+/// Waits until the first `selector` says `words`, among others.
+async fn says(tab: &Tab, selector: &str, words: &str) -> Result<()> {
+    tab.wait_for(&format!(
+        "document.querySelector({})?.textContent.includes({})",
+        Value::String(selector.to_owned()),
+        Value::String(words.to_owned())
+    ))
+    .await
+}
+
+/// GADGET's three source offers and the shop with no policy are listed.
+async fn gadget_listed(tab: &Tab) -> Result<()> {
+    tab.wait_for(
+        "document.querySelectorAll('section[aria-labelledby=product-offers-heading] .product-offer').length >= 2 \
+         && document.querySelector('.product-unknown')",
+    )
+    .await
+}
+
+/// The product screen (T51b): GADGET with no store picked; at Staples with a
+/// verdict of each kind and the sellers with no policy on file; the price
+/// form with a field error; the Edit form; a book; a coupon; a code nobody
+/// knows; and, in a test-clock build, offline with stale saved prices.
+#[tokio::test]
+async fn the_product_screen_fits_every_phone() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = product_fixtures().start(&server).await?;
+    let tab = session.open(&server.url("")).await?;
+    wait_for_screen(&tab, "Scan").await?;
+    let mut sweep = Sweep::new();
+
+    // No store picked: the lead asks for one.
+    open_product(&tab, GADGET).await?;
+    gadget_listed(&tab).await?;
+    tab.wait_for_text(
+        ".product-lead-text",
+        "Pick the store you're at to see which prices it may match.",
+    )
+    .await?;
+    sweep
+        .state(
+            &tab,
+            Spec::new("product-no-store").primary(&[".product-lead-text"]),
+        )
+        .await?;
+
+    // At Staples, with a typed Office Depot price: one verdict of each kind.
+    pick_store(&tab, "staples", "Staples").await?;
+    fill(&tab, "#product-competitor-filter", "office depot").await?;
+    fill(&tab, "#product-price", "18.99").await?;
+    tab.click("section[aria-labelledby=product-add-heading] button[type=submit]")
+        .await?;
+    tab.wait_for_text(".product-lead-text", "Ask for $18.99 at Staples")
+        .await?;
+    let words: BTreeSet<String> = tab
+        .eval("[...document.querySelectorAll('.product-offer .verdict-label')].map((el) => el.textContent.trim())")
+        .await?;
+    assert_eq!(
+        words,
+        BTreeSet::from(["Will match", "Check first", "Won't match"].map(str::to_owned)),
+        "the found state should show each verdict"
+    );
+    sweep
+        .state(&tab, Spec::new("product-found").primary(LEAD))
+        .await?;
+
+    // A price the form refuses, in words.
+    fill(&tab, "#product-price", "abc").await?;
+    tab.click("section[aria-labelledby=product-add-heading] button[type=submit]")
+        .await?;
+    says(&tab, ".product-error", "Price:").await?;
+    sweep
+        .state(&tab, Spec::new("product-add-error").primary(LEAD))
+        .await?;
+
+    // Edit: brand, model number and size.
+    tab.click(".product-edit-button").await?;
+    tab.wait_for_selector("#product-edit-model").await?;
+    sweep
+        .state(&tab, Spec::new("product-edit").primary(LEAD))
+        .await?;
+
+    // A book, a coupon and a code nobody knows.
+    open_product(&tab, BOOK).await?;
+    tab.wait_for_text(".product-name", "Book, not looked up")
+        .await?;
+    sweep
+        .state(&tab, Spec::new("product-book").primary(&[".product-name"]))
+        .await?;
+    open_product(&tab, COUPON).await?;
+    says(&tab, "main", "This is a coupon, not a product.").await?;
+    sweep.state(&tab, Spec::new("product-coupon")).await?;
+    open_product(&tab, UNKNOWN).await?;
+    says(
+        &tab,
+        ".product-lead-text",
+        "No offer here looks like one Staples may match",
+    )
+    .await?;
+    sweep
+        .state(
+            &tab,
+            Spec::new("product-not-found").primary(&[".product-lead-text"]),
+        )
+        .await?;
+
+    // Offline, a day later as far as the saved prices know.
+    let test_build: bool = tab
+        .eval("typeof globalThis.__pmsTestOnlyStore === 'object'")
+        .await?;
+    if test_build {
+        tab.service_worker().await?;
+        open_product(&tab, GADGET).await?;
+        gadget_listed(&tab).await?;
+        let aged: u64 = tab
+            .eval(
+                r#"(async () => {
+  const store = globalThis.__pmsTestOnlyStore;
+  const lists = JSON.parse(await store.list("offers"));
+  for (const list of lists) {
+    const fetched = Date.parse(list.fetched_at) - 26 * 3600 * 1000;
+    list.fetched_at = new Date(fetched).toISOString();
+    list.expires_at = new Date(fetched + 3600 * 1000).toISOString();
+    await store.put("offers", JSON.stringify(list));
+  }
+  return lists.length;
+})()"#,
+            )
+            .await?;
+        assert!(aged >= 1, "no saved prices to age");
+        tab.page()
+            .execute(OverrideNetworkStateParams::new(true, 0.0, -1.0, -1.0))
+            .await?;
+        tab.page().reload().await?;
+        wait_for_screen(&tab, "Product").await?;
+        says(
+            &tab,
+            ".banner-offline p",
+            "Offline — showing saved data from",
+        )
+        .await?;
+        says(&tab, "main", "may be out of date").await?;
+        sweep
+            .state(&tab, Spec::new("product-offline").primary(LEAD))
+            .await?;
+        tab.page()
+            .execute(OverrideNetworkStateParams::new(false, 0.0, -1.0, -1.0))
+            .await?;
+    } else {
+        eprintln!(
+            "skipped the offline product state: this build has no store hook (--features test-clock)"
+        );
+    }
+
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_static_or_fixture(&log, &server);
     sweep.finish()
 }
 

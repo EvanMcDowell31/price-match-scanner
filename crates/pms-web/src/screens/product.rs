@@ -74,9 +74,13 @@ pub fn ProductScreen(gtin: Gtin14) -> impl IntoView {
         finished
     });
 
+    let identity = view! { <IdentitySection gtin=gtin.clone() report lookup code /> };
+    // A retail item leads with what to ask for (plan 1.3 step 8), so it
+    // shows without scrolling on the smallest phone.
     let body = match code {
         CodeKind::Retail => view! {
             <LeadSection report />
+            {identity}
             <ShelfPrice shelf />
             <OffersSection report />
             <UnknownSellers report />
@@ -86,16 +90,20 @@ pub fn ProductScreen(gtin: Gtin14) -> impl IntoView {
         }
         .into_any(),
         CodeKind::Book => view! {
+            {identity}
             <NotesSection report />
             <CheckLiveSection report />
             <AddPrice gtin=gtin.clone() lookup />
         }
         .into_any(),
-        CodeKind::Refused(_) => view! { <NotesSection report /> }.into_any(),
+        CodeKind::Refused(_) => view! {
+            {identity}
+            <NotesSection report />
+        }
+        .into_any(),
     };
     view! {
         <ScreenHeading>"Product"</ScreenHeading>
-        <IdentitySection gtin report lookup code />
         {body}
     }
 }
