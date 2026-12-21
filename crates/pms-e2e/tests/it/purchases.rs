@@ -359,6 +359,49 @@ async fn the_empty_screen_says_how_to_add_a_purchase() -> Result<()> {
     Ok(())
 }
 
+#[tokio::test]
+async fn a_member_tier_from_settings_lengthens_the_stores_own_window() -> Result<()> {
+    let server = StaticServer::dist().await?;
+    let session = Launch::new().start(&server).await?;
+    let Some(tab) = open_card(&session, &server, "2026-12-20").await? else {
+        return Ok(());
+    };
+    // Best Buy's paid members get 60 days (data/overlay/best-buy.toml), past
+    // the holiday terms' 15 January.
+    tab.run("location.hash = '#/settings'").await?;
+    wait_for_screen(&tab, "Settings").await?;
+    tab.wait_for_selector("[data-settings-ready=true]").await?;
+    fill(&tab, "#tier-best-buy", "My Best Buy Plus or Total").await?;
+    tab.run(&format!(
+        "location.hash = {}",
+        js(&format!("#/card/{CARD}"))
+    ))
+    .await?;
+    wait_for_screen(&tab, "Cashier card").await?;
+    tab.click(".bought-open").await?;
+    tab.wait_for("!document.querySelector('#bought-form').hidden")
+        .await?;
+    assert_eq!(
+        texts(&tab, ".bought-tier").await?,
+        ["Your member tier from Settings, My Best Buy Plus or Total, is saved with this purchase."]
+    );
+    record_purchase(&tab, "2026-12-20", "2026-12-20").await?;
+    tab.wait_for_selector(".purchase").await?;
+    let days: Vec<String> = tab
+        .eval("[...document.querySelectorAll('.window time')].map((t) => t.dateTime)")
+        .await?;
+    assert_eq!(days, ["2027-02-18"]);
+    let notes = texts(&tab, ".window-notes").await?;
+    assert!(
+        notes[0].contains("60 days for My Best Buy Plus or Total members."),
+        "{notes:?}"
+    );
+    tab.assert_clean().await?;
+    let log = session.close().await?;
+    assert_only_static_server(&log, &server);
+    Ok(())
+}
+
 /// Fails if the page scrolls sideways or anything sticks out of the screen.
 async fn assert_fits(tab: &Tab, what: &str) -> Result<()> {
     let found: Vec<String> = tab

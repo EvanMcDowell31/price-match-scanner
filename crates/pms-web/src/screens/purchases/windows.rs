@@ -135,7 +135,7 @@ pub fn engine_windows(table: &Table, purchase: &PurchaseRecord) -> Vec<Window> {
     let input = Purchase {
         date: purchase.purchased_on,
         received: purchase.received_on,
-        member_tier: None,
+        member_tier: purchase.member_tier.clone(),
     };
     windows(policy, &input)
 }
@@ -202,6 +202,7 @@ pub(super) mod tests {
             received_on: None,
             note: None,
             matched_offer: None,
+            member_tier: None,
             saved_at: Timestamp::UNIX_EPOCH,
         }
     }
@@ -289,6 +290,28 @@ pub(super) mod tests {
         assert_eq!(competitor.last_day_text, "Check the store's policy");
         assert!(!competitor.has_reminder);
         assert!(!competitor.notes.is_empty());
+    }
+
+    #[test]
+    fn the_member_tier_saved_with_a_purchase_sets_the_stores_window() {
+        // Best Buy: 15 days, which its holiday terms stretch to 15 January
+        // for a purchase on 20 December; 60 days for its paid members.
+        let mut purchase = record("best-buy", date(2026, 12, 20));
+        purchase.member_tier = Some("My Best Buy Plus or Total".to_owned());
+        let shown = rows(table(), &purchase, date(2026, 12, 20));
+        assert_eq!(shown[0].last_day, Some(date(2027, 2, 18)));
+        assert!(
+            shown[0]
+                .notes
+                .iter()
+                .any(|note| note == "60 days for My Best Buy Plus or Total members."),
+            "{:?}",
+            shown[0].notes
+        );
+        // A tier the policy doesn't list changes nothing.
+        purchase.member_tier = Some("Gold".to_owned());
+        let shown = rows(table(), &purchase, date(2026, 12, 20));
+        assert_eq!(shown[0].last_day, Some(date(2027, 1, 15)));
     }
 
     #[test]

@@ -769,6 +769,13 @@ pub struct PurchaseRecord {
     /// The competitor's offer the user asked the store to match, if any.
     #[serde(default)]
     pub matched_offer: Option<Offer>,
+    /// The member tier the user held at the store when they saved the
+    /// purchase (Settings › Where you shop), by the policy's name for it. A
+    /// tier can lengthen the store's own window (pms-policy's
+    /// `Purchase::member_tier`). Left out of the JSON when there is none, so
+    /// older saves and exports keep their shape.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub member_tier: Option<String>,
     pub saved_at: Timestamp,
 }
 
@@ -1473,6 +1480,7 @@ pub mod conformance {
             received_on: Some(date(2026, 12, day)),
             note: Some(TRICKY.to_owned()),
             matched_offer: Some(offer(SourceId::Serper, 11_999, now)?),
+            member_tier: None,
             saved_at: now,
         })
     }

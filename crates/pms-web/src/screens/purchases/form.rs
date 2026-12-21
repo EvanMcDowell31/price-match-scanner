@@ -87,6 +87,8 @@ pub struct FormInput {
     pub channel: Channel,
     pub received_on: String,
     pub note: String,
+    /// The member tier Settings holds for the store, which the form shows.
+    pub member_tier: Option<String>,
 }
 
 /// The field a [`FormError`] is about.
@@ -171,6 +173,7 @@ pub fn build(
         received_on,
         note: (!note.is_empty()).then(|| note.to_owned()),
         matched_offer: Some(keep_own_record(seed.offer.clone())),
+        member_tier: input.member_tier.clone(),
         saved_at: now,
     })
 }
@@ -203,6 +206,14 @@ pub fn BoughtButton(seed: BoughtSeed) -> impl IntoView {
     let first = RwSignal::new(false);
     let saving = RwSignal::new(false);
     let counts_from = seed.counts_from;
+    // The tier Settings holds for this store: the form shows it, and the
+    // purchase keeps it, since it can lengthen the store's window.
+    let store_id = seed.store.clone();
+    let tier = Memo::new(move |_| {
+        state
+            .settings
+            .with(|settings| settings.member_tiers.get(&store_id).cloned())
+    });
     let seed = StoredValue::new(seed);
 
     let show = {
@@ -231,6 +242,7 @@ pub fn BoughtButton(seed: BoughtSeed) -> impl IntoView {
             channel: channel.get_untracked(),
             received_on: received_on.get_untracked(),
             note: note.get_untracked(),
+            member_tier: tier.get_untracked(),
         };
         let record = seed.with_value(|seed| build(seed, &input, new_id(now), now));
         let record = match record {
@@ -379,6 +391,18 @@ pub fn BoughtButton(seed: BoughtSeed) -> impl IntoView {
                         on:input=move |ev| note.set(event_target_value(&ev))
                     ></textarea>
                 </div>
+                {move || {
+                    tier.get()
+                        .map(|name| {
+                            view! {
+                                <p class="bought-help bought-tier">
+                                    {format!(
+                                        "Your member tier from Settings, {name}, is saved with this purchase.",
+                                    )}
+                                </p>
+                            }
+                        })
+                }}
                 <div class="bought-actions">
                     <button type="submit" class="bought-save" disabled=move || saving.get()>
                         "Save purchase"
@@ -435,6 +459,7 @@ mod tests {
             channel: Channel::InStore,
             received_on: String::new(),
             note: String::new(),
+            member_tier: None,
         }
     }
 
@@ -469,7 +494,37 @@ mod tests {
         assert_eq!(record.product_name.as_deref(), Some("Headphones"));
         assert_eq!(record.store.as_str(), "best-buy");
         assert_eq!(record.matched_offer, Some(offer(SourceId::Serper)));
+        assert_eq!(record.member_tier, None);
         assert_eq!(record.validate(), Ok(()));
+    }
+
+    #[test]
+    fn the_purchase_keeps_the_member_tier_the_form_shows() {
+        let tier = "My Best Buy Plus or Total".to_owned();
+        let record = built(&FormInput {
+            member_tier: Some(tier.clone()),
+            ..input()
+        })
+        .unwrap();
+        assert_eq!(record.member_tier, Some(tier));
+    }
+
+    #[test]
+    fn a_purchase_without_a_tier_saves_as_before_and_reads_back() {
+        let record = built(&input()).unwrap();
+        let json = serde_json::to_value(&record).unwrap();
+        assert!(json.get("member_tier").is_none(), "{json}");
+        let back: PurchaseRecord = serde_json::from_value(json).unwrap();
+        assert_eq!(back, record);
+
+        let tiered = PurchaseRecord {
+            member_tier: Some("IKEA Family".to_owned()),
+            ..record
+        };
+        let json = serde_json::to_string(&tiered).unwrap();
+        assert!(json.contains(r#""member_tier":"IKEA Family""#), "{json}");
+        let back: PurchaseRecord = serde_json::from_str(&json).unwrap();
+        assert_eq!(back, tiered);
     }
 
     use crate::store::Record as _;
