@@ -113,7 +113,21 @@ fn typed_problem(err: &GtinError) -> String {
 /// Sends a code where it goes: its product, or a message on this screen.
 /// `said` is what the live region says first (the scanned code).
 fn arrive(state: AppState, message: RwSignal<Option<String>>, gtin: &Gtin14, said: Option<String>) {
-    // T31: record the scan in the store's `scans` (the last 200) once the store is on main.
+    // Recorded in the store's `scans` (the last 200); a failure only warns.
+    let scan = crate::store::ScanRecord {
+        gtin14: gtin.clone(),
+        scanned_at: jiff::Timestamp::now(),
+        method: if said.is_some() {
+            crate::store::ScanMethod::Camera
+        } else {
+            crate::store::ScanMethod::Typed
+        },
+    };
+    leptos::task::spawn_local(async move {
+        if let Err(err) = crate::store::app_store().record_scan(&scan).await {
+            leptos::logging::warn!("The scan could not be recorded: {err}");
+        }
+    });
     let say = |text: &str| match &said {
         Some(said) => state.announce(format!("{said} {text}")),
         None => state.announce(text),

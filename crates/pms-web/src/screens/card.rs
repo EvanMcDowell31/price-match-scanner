@@ -41,22 +41,25 @@ fn utc_offset_mins() -> i32 {
 }
 
 /// The offer for `id`: a seeded one in test-clock builds, else the saved one.
-fn load(id: &OfferId, today: Date) -> Option<CardData> {
+async fn load(id: OfferId, today: Date) -> Option<CardData> {
     #[cfg(feature = "test-clock")]
-    if let Some(data) = fixture::seeded(id, today) {
+    if let Some(data) = fixture::seeded(&id, today) {
         return Some(data);
     }
-    let _ = today;
-    card_data(id)
+    card_data(&id, today).await
 }
 
-/// `#/card/<offer-id>`: the card for one offer.
+/// `#/card/<offer-id>`: the card for one offer, once the store has read it.
 #[component]
 pub fn CardScreen(offer: OfferId) -> impl IntoView {
     let state = use_app_state();
-    match load(&offer, state.today.get_untracked()) {
-        Some(data) => view! { <CardView data /> }.into_any(),
-        None => view! { <MissingOffer /> }.into_any(),
+    let today = state.today.get_untracked();
+    let data = LocalResource::new(move || load(offer.clone(), today));
+    move || {
+        data.get().map(|data| match data {
+            Some(data) => view! { <CardView data /> }.into_any(),
+            None => view! { <MissingOffer /> }.into_any(),
+        })
     }
 }
 

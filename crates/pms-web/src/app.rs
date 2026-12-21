@@ -25,8 +25,8 @@ use crate::ui::LiveRegion;
 /// The app's name, as the header and the page title show it.
 pub const APP_NAME: &str = "Price Match Scanner";
 
-/// The banner shown while the browser is offline. T34 adds the date of the
-/// saved data.
+/// The banner shown while the browser is offline; while a lookup shows
+/// saved data, [`crate::lookup::offline_banner`] adds its date.
 pub const OFFLINE: &str = "Offline — showing saved data";
 
 /// The banner shown when a new version waits.
@@ -144,7 +144,9 @@ fn Banners() -> impl IntoView {
                     .then(|| {
                         view! {
                             <div class="banner banner-offline">
-                                <p>{OFFLINE}</p>
+                                <p>
+                                    {move || crate::lookup::offline_banner(state.saved_from.get())}
+                                </p>
                             </div>
                         }
                     })

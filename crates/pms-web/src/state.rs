@@ -78,6 +78,9 @@ pub struct AppState {
     /// until the user dismisses it or another notice replaces it; set it to
     /// `None` once it no longer applies.
     pub notice: RwSignal<Option<String>>,
+    /// The day of the oldest data a lookup shows, which the offline banner
+    /// adds ("… from 2026-12-19"); set by the lookup while it lives.
+    pub saved_from: RwSignal<Option<Date>>,
     /// The screen on show. Move with [`AppState::navigate`].
     pub route: ReadSignal<Route>,
     pub(crate) set_route: WriteSignal<Route>,
@@ -97,6 +100,7 @@ impl AppState {
             online: RwSignal::new(true),
             update_ready: RwSignal::new(false),
             notice: RwSignal::new(None),
+            saved_from: RwSignal::new(None),
             route,
             set_route,
             announcement: RwSignal::new(String::new()),
