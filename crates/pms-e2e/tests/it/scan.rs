@@ -275,7 +275,7 @@ async fn scans(symbology: Symbology) -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    crate::product::assert_static_or_fixture(&log, &server);
+    crate::support::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
@@ -334,7 +334,7 @@ async fn flow_2_a_denied_camera_leaves_typed_entry() -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    crate::product::assert_static_or_fixture(&log, &server);
+    crate::support::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
@@ -400,7 +400,7 @@ async fn flow_8_the_native_detector_only_with_all_four_formats() -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    crate::product::assert_static_or_fixture(&log, &server);
+    crate::support::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
@@ -450,7 +450,7 @@ async fn a_dead_worker_is_replaced_quietly_once() -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    crate::product::assert_static_or_fixture(&log, &server);
+    crate::support::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
@@ -578,6 +578,6 @@ async fn a4_typed_books_coupons_and_store_codes() -> Result<()> {
 
     tab.assert_clean().await?;
     let log = session.close().await?;
-    crate::product::assert_static_or_fixture(&log, &server);
+    crate::support::assert_static_or_fixture(&log, &server);
     Ok(())
 }

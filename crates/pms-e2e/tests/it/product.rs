@@ -4,35 +4,15 @@
 //! knows the item, or doesn't, and Open Prices has nothing. The tests pick a
 //! store through the header's picker, as a user does.
 
-use pms_e2e::{Answer, Fixture, Launch, NetworkLog, Result, Session, StaticServer, Tab};
+use pms_e2e::{Fixture, Launch, Result, Session, StaticServer, Tab};
 use serde_json::{Value, json};
 
 use crate::shell::wait_for_screen;
-use crate::support::{assert_fits, small_phone, text_size};
+use crate::support::{assert_fits, assert_static_or_fixture, small_phone, text_size};
 
 /// A valid UPC-A as GTIN-14, and its GTIN-13 (what Open Food Facts is asked).
 const GADGET: &str = "00012345678905";
 const GADGET_13: &str = "0012345678905";
-
-/// Checks every request went to the static server or was answered from a
-/// fixture. (A request to anything else is failed by the harness, and
-/// `Session::close` reports it.)
-pub(crate) fn assert_static_or_fixture(log: &NetworkLog, server: &StaticServer) {
-    let origin = format!("{}/", server.origin());
-    let elsewhere: Vec<_> = log
-        .requests()
-        .into_iter()
-        .filter(|request| match request.answer {
-            Answer::Server => !request.url.starts_with(&origin),
-            Answer::Fixture | Answer::Preflight => false,
-            Answer::Blocked => true,
-        })
-        .collect();
-    assert!(
-        elsewhere.is_empty(),
-        "requests that went neither to the static server nor to a fixture: {elsewhere:#?}"
-    );
-}
 
 /// Open Food Facts knows `GADGET`, as `name` by `brand`.
 fn knows_gadget(name: &str, brand: &str) -> Launch {

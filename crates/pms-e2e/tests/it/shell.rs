@@ -233,7 +233,7 @@ async fn product_and_card_links_open_their_screens() -> Result<()> {
     linked.assert_clean().await?;
 
     let log = session.close().await?;
-    crate::product::assert_static_or_fixture(&log, &server);
+    crate::support::assert_static_or_fixture(&log, &server);
     Ok(())
 }
 
