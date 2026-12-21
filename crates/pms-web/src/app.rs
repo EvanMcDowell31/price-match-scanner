@@ -78,10 +78,14 @@ pub fn App(state: AppState) -> impl IntoView {
             Ok(settings) => state.settings.set(settings),
             Err(err) => state.notify(format!("Your settings could not be read: {err}")),
         }
+        state.settings_ready.set(true);
     });
 
     view! {
-        <div class="app">
+        <div
+            class="app"
+            data-settings-ready=move || if state.settings_ready.get() { "true" } else { "false" }
+        >
             <header class="app-header">
                 <p class="app-name">{APP_NAME}</p>
                 <StorePicker />

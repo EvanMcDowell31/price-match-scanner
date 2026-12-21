@@ -213,13 +213,15 @@ fn sample_counts() -> BTreeMap<&'static str, usize> {
 async fn open_app(server: &StaticServer, session: &Session) -> Result<Tab> {
     let tab = session.open(&server.url("")).await?;
     wait_for_screen(&tab, "Scan").await?;
+    tab.wait_for_selector("[data-settings-ready=true]").await?;
     Ok(tab)
 }
 
 /// Reloads the page and waits for the app's first screen again.
 async fn reload(tab: &Tab) -> Result<()> {
     tab.page().reload().await?;
-    wait_for_screen(tab, "Scan").await
+    wait_for_screen(tab, "Scan").await?;
+    tab.wait_for_selector("[data-settings-ready=true]").await
 }
 
 #[tokio::test]

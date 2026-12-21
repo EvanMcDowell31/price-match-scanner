@@ -61,6 +61,9 @@ pub struct AppState {
     /// The user's settings. Change them, then save them with
     /// [`save_settings`].
     pub settings: RwSignal<Settings>,
+    /// The saved settings have been read (or could not be). Until then
+    /// nothing writes settings: a save would put the defaults over them.
+    pub settings_ready: RwSignal<bool>,
     /// Today's date where the browser is ([`clock::today`]), read again
     /// whenever the page comes back into view.
     pub today: RwSignal<Date>,
@@ -89,6 +92,7 @@ impl AppState {
         let (route, set_route) = signal(Route::Scan);
         Self {
             settings: RwSignal::new(Settings::default()),
+            settings_ready: RwSignal::new(false),
             today: RwSignal::new(clock::today()),
             online: RwSignal::new(true),
             update_ready: RwSignal::new(false),
@@ -97,6 +101,23 @@ impl AppState {
             set_route,
             announcement: RwSignal::new(String::new()),
         }
+    }
+
+    /// Changes the settings and saves them, unless the saved ones haven't
+    /// been read yet; then nothing changes and this returns false.
+    pub fn change_settings(&self, change: impl FnOnce(&mut Settings)) -> bool {
+        if !self.settings_ready.get_untracked() {
+            return false;
+        }
+        self.settings.update(change);
+        let settings = self.settings.get_untracked();
+        let state = *self;
+        leptos::task::spawn_local(async move {
+            if let Err(err) = save_settings(&settings).await {
+                state.notify(format!("Your settings could not be saved: {err}"));
+            }
+        });
+        true
     }
 
     /// Shows `route`: sets the page's hash, which adds a history entry and
@@ -295,6 +316,16 @@ mod tests {
         assert_eq!(state.announcement.get_untracked(), "Scanned");
         state.announce("Saved");
         assert_eq!(state.announcement.get_untracked(), "Saved");
+    }
+
+    #[test]
+    fn settings_are_not_changed_before_they_are_read() {
+        let state = AppState::new();
+        assert!(!state.change_settings(|settings| settings.serper = true));
+        assert_eq!(state.settings.get_untracked(), Settings::default());
+        state.settings_ready.set(true);
+        // Ready: the change is made (the save is spawned in the browser).
+        assert!(state.settings_ready.get_untracked());
     }
 
     #[test]

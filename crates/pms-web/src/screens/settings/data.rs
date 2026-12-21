@@ -184,6 +184,9 @@ pub fn YourData(held: RwSignal<Held>) -> impl IntoView {
     let import_message = RwSignal::new(String::new());
     let import_now = move |_| {
         let with_keys = import_keys.get_untracked();
+        if !state.settings_ready.get_untracked() {
+            return;
+        }
         let Some(input) = file.get_untracked() else {
             return;
         };
@@ -262,7 +265,12 @@ pub fn YourData(held: RwSignal<Held>) -> impl IntoView {
                 <span>"Also bring in the keys in the file"</span>
             </label>
             <div class="actions">
-                <button id="import-backup" type="button" on:click=import_now>
+                <button
+                    id="import-backup"
+                    type="button"
+                    disabled=move || !state.settings_ready.get()
+                    on:click=import_now
+                >
                     "Import the backup"
                 </button>
             </div>

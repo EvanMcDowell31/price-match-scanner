@@ -45,6 +45,8 @@ async fn open_settings(launch: Launch) -> Result<(StaticServer, Session, Tab)> {
     let session = launch.start(&server).await?;
     let tab = session.open(&server.url("#/settings")).await?;
     wait_for_screen(&tab, "Settings").await?;
+    // Settings can't be changed until the app has read the saved ones.
+    tab.wait_for_selector("[data-settings-ready=true]").await?;
     Ok((server, session, tab))
 }
 
@@ -373,6 +375,7 @@ async fn a_key_reaches_only_its_provider_and_shows_only_masked() -> Result<()> {
     // After a reload the key is still saved, and still only masked.
     tab.page().reload().await?;
     wait_for_screen(&tab, "Settings").await?;
+    tab.wait_for_selector("[data-settings-ready=true]").await?;
     tab.wait_for("document.body.innerText.includes('Saved: ••••-123')")
         .await?;
     assert_not_on_page(&tab, SENTINEL).await?;
@@ -404,6 +407,7 @@ async fn a_key_reaches_only_its_provider_and_shows_only_masked() -> Result<()> {
     );
     tab.page().reload().await?;
     wait_for_screen(&tab, "Settings").await?;
+    tab.wait_for_selector("[data-settings-ready=true]").await?;
     assert!(raw_store(&tab, "keys").await?.is_empty());
     assert_not_on_page(&tab, SENTINEL).await?;
 
@@ -459,9 +463,6 @@ async fn a_short_key_shows_no_characters_and_a_bad_one_is_refused() -> Result<()
 #[tokio::test]
 async fn choices_are_saved_and_come_back_after_a_reload() -> Result<()> {
     let (server, session, tab) = open_settings(Launch::new()).await?;
-    // At start the app reads the saved settings once and puts them on
-    // screen, replacing any change made before that lands: let it finish.
-    tokio::time::sleep(Duration::from_millis(750)).await;
     // The Kroger search, Serper and Best Buy start off.
     let switches: Vec<bool> = tab
         .eval("[...document.querySelectorAll('input[role=switch]')].map((el) => el.checked)")
@@ -506,6 +507,7 @@ async fn choices_are_saved_and_come_back_after_a_reload() -> Result<()> {
 
     tab.page().reload().await?;
     wait_for_screen(&tab, "Settings").await?;
+    tab.wait_for_selector("[data-settings-ready=true]").await?;
     let shown: Value = tab
         .eval(&format!(
             "({{ switches: [...document.querySelectorAll('input[role=switch]')].map((el) => el.checked), \
@@ -709,6 +711,7 @@ async fn a_backup_leaves_the_keys_out_unless_asked_and_imports_back() -> Result<
     store_hook(&tab, "sample()").await?;
     tab.page().reload().await?;
     wait_for_screen(&tab, "Settings").await?;
+    tab.wait_for_selector("[data-settings-ready=true]").await?;
     tab.wait_for("document.body.innerText.includes('Saved: ••••')")
         .await?;
     capture_downloads(&tab).await?;

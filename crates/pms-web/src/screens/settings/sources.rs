@@ -205,6 +205,8 @@ pub fn Sources(held: RwSignal<Held>, health: RwSignal<Option<Health>>) -> impl I
                         <input
                             type="checkbox"
                             role="switch"
+                            disabled=move || !state.settings_ready.get()
+
                             prop:checked=move || state.settings.with(|s| switch.is_on(s))
                             on:change=move |event| {
                                 let on = event_target_checked(&event);
@@ -241,6 +243,8 @@ pub fn Sources(held: RwSignal<Held>, health: RwSignal<Option<Health>>) -> impl I
                 <label for="searchapi-calls">"SearchApi calls per scan (1 to 5)"</label>
                 <input
                     id="searchapi-calls"
+                    disabled=move || !state.settings_ready.get()
+
                     type="number"
                     inputmode="numeric"
                     min=MIN_CALLS

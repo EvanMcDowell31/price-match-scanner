@@ -11,7 +11,7 @@ use leptos::prelude::*;
 use pms_core::RetailerId;
 use pms_policy::{Table, normalize_name};
 
-use crate::state::{AppState, save_settings, use_app_state};
+use crate::state::{AppState, use_app_state};
 
 /// One store in the picker.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -112,7 +112,13 @@ pub fn StorePicker() -> impl IntoView {
         })
     });
     view! {
-        <button type="button" class="store-button" aria-haspopup="dialog" on:click=open>
+        <button
+            type="button"
+            class="store-button"
+            aria-haspopup="dialog"
+            disabled=move || !state.settings_ready.get()
+            on:click=open
+        >
             {label}
         </button>
         <dialog class="picker" node_ref=dialog aria-labelledby="picker-title">
@@ -152,6 +158,7 @@ pub fn StorePicker() -> impl IntoView {
                             <li>
                                 <button
                                     type="button"
+                                    disabled=move || !state.settings_ready.get()
                                     aria-current=current
                                     on:click=move |_| pick(id.clone())
                                 >
@@ -171,15 +178,7 @@ pub fn StorePicker() -> impl IntoView {
 
 /// Makes `id` the user's store, and saves the settings.
 fn choose(state: AppState, id: RetailerId) {
-    state
-        .settings
-        .update(|settings| settings.home_store = Some(id));
-    let settings = state.settings.get_untracked();
-    leptos::task::spawn_local(async move {
-        if let Err(err) = save_settings(&settings).await {
-            state.notify(format!("Your store choice could not be saved: {err}"));
-        }
-    });
+    state.change_settings(|settings| settings.home_store = Some(id));
 }
 
 #[cfg(test)]

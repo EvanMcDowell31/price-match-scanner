@@ -14,7 +14,7 @@ use pms_core::{ProofForm, RetailerId};
 use pms_policy::Table;
 use pms_sources::relay::Health;
 
-use crate::state::{AppState, Settings, save_settings, use_app_state};
+use crate::state::{AppState, Settings, use_app_state};
 use crate::store_picker::store_name;
 use crate::ui::ScreenHeading;
 
@@ -26,13 +26,7 @@ mod sources;
 
 /// Changes the settings and saves them; a failed save shows as a notice.
 fn update_settings(state: AppState, change: impl FnOnce(&mut Settings)) {
-    state.settings.update(change);
-    let settings = state.settings.get_untracked();
-    leptos::task::spawn_local(async move {
-        if let Err(err) = save_settings(&settings).await {
-            state.notify(format!("Your settings could not be saved: {err}"));
-        }
-    });
+    state.change_settings(change);
 }
 
 /// A store whose policy lists member tiers.
@@ -138,6 +132,7 @@ fn WhereYouShop() -> impl IntoView {
                 <div class="field">
                     <label for=id.clone()>{store.name.clone()}</label>
                     <select
+                        disabled=move || !state.settings_ready.get()
                         id=id
                         on:change=move |event| {
                             let tier = event_target_value(&event);
@@ -162,6 +157,8 @@ fn WhereYouShop() -> impl IntoView {
                 <label class="switch">
                     <input
                         type="radio"
+                        disabled=move || !state.settings_ready.get()
+
                         name="proof"
                         prop:checked=move || state.settings.with(|s| s.proof == form)
                         on:change=move |_| update_settings(state, |settings| settings.proof = form)
