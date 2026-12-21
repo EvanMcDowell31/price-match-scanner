@@ -109,6 +109,11 @@ async fn the_card_form_checks_what_it_is_given() -> Result<()> {
         texts(&tab, "#bought-price-error").await?,
         ["a price can't contain 'f': use digits, one decimal point and commas between thousands"]
     );
+    // As in the product form, a price is more than nothing.
+    fill(&tab, "#bought-price", "0").await?;
+    tab.click(".bought-save").await?;
+    tab.wait_for_text("#bought-price-error", "type a price above $0.00")
+        .await?;
 
     fill(&tab, "#bought-price", "265.99").await?;
     fill(&tab, "#bought-received", "2026-12-19").await?;
@@ -121,6 +126,19 @@ async fn the_card_form_checks_what_it_is_given() -> Result<()> {
     );
     let hash: String = tab.eval("location.hash").await?;
     assert_eq!(hash, format!("#/card/{CARD}"), "nothing was saved");
+
+    // More than 2 decimals round to the cent, said in the product form's
+    // words.
+    fill(&tab, "#bought-price", "265.999").await?;
+    fill(&tab, "#bought-received", "").await?;
+    tab.click(".bought-save").await?;
+    wait_for_screen(&tab, "Purchases").await?;
+    assert_eq!(
+        texts(&tab, "p.visually-hidden[aria-live]").await?,
+        ["Purchase saved. More than 2 decimals: rounded to $266.00."]
+    );
+    let paid = texts(&tab, ".purchase-paid").await?;
+    assert!(paid[0].starts_with("Paid $266.00 on"), "{paid:?}");
 
     tab.assert_clean().await?;
     let log = session.close().await?;

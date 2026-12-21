@@ -31,6 +31,7 @@ use crate::verdict::VerdictChip;
 
 use form::{AddPrice, EditFields, ShelfPrice};
 use words::{Lead, lead, lead_basis, lead_text, proof_label, saved_words, typed_by_user};
+pub(crate) use words::{parse_price, rounded_note};
 
 /// The name of the store you're at, or what to call it before one is picked.
 fn store_label(state: AppState) -> String {

@@ -11,6 +11,7 @@ use pms_policy::policy::WindowStart;
 
 use crate::lookup::CardData;
 use crate::route::Route;
+use crate::screens::product::{parse_price, rounded_note};
 use crate::state::use_app_state;
 use crate::store::{PurchaseRecord, new_id, use_store};
 
@@ -126,7 +127,17 @@ pub fn keep_own_record(mut offer: Offer) -> Offer {
     offer
 }
 
-/// Reads the form into a purchase with id `id`, saved at `now`.
+/// What the live region says once the purchase is saved: with more than 2
+/// decimals in `price`, the product form's note on the rounding too.
+pub fn saved_words(price: &str) -> String {
+    match parse_price(price) {
+        Ok(price) if price.rounded => format!("Purchase saved. {}", rounded_note(price.cents)),
+        _ => "Purchase saved.".to_owned(),
+    }
+}
+
+/// Reads the form into a purchase with id `id`, saved at `now`. The price
+/// reads as the product form's does: above $0.00, rounded to the cent.
 ///
 /// # Errors
 /// [`FormError`] for a price that isn't an amount, a date that isn't a date,
@@ -137,10 +148,12 @@ pub fn build(
     id: String,
     now: Timestamp,
 ) -> Result<PurchaseRecord, FormError> {
-    let price_paid = Cents::parse(&input.price).map_err(|err| FormError {
-        field: Field::Price,
-        message: err.to_string(),
-    })?;
+    let price_paid = parse_price(&input.price)
+        .map_err(|message| FormError {
+            field: Field::Price,
+            message,
+        })?
+        .cents;
     if input.bought_on.trim().is_empty() {
         return Err(FormError {
             field: Field::BoughtOn,
@@ -256,10 +269,11 @@ pub fn BoughtButton(seed: BoughtSeed) -> impl IntoView {
         error.set(None);
         saving.set(true);
         let store = store.clone();
+        let said = saved_words(&input.price);
         leptos::task::spawn_local(async move {
             match store.save_purchase(&record).await {
                 Ok(()) => {
-                    state.announce("Purchase saved.");
+                    state.announce(said);
                     state.navigate(&Route::Purchases);
                 }
                 Err(err) => {
@@ -531,23 +545,40 @@ mod tests {
 
     #[test]
     fn prices_parse_as_cents_and_bad_ones_are_refused() {
+        // As the product form reads them: more than 2 decimals round.
         for (text, cents) in [
             ("$1,299.99", 129_999),
             ("12", 1_200),
             (" 0.5 ", 50),
-            ("0", 0),
+            ("1.999", 200),
+            ("12.345", 1_235),
         ] {
             let mut typed = input();
             typed.price = text.to_owned();
             assert_eq!(built(&typed).unwrap().price_paid, Cents(cents), "{text}");
         }
-        for text in ["", "abc", "-5", "1.999", "1,2"] {
+        for text in ["", "abc", "-5", "0", "0.004", "1,2"] {
             let mut typed = input();
             typed.price = text.to_owned();
             let err = built(&typed).unwrap_err();
             assert_eq!(err.field, Field::Price, "{text}");
             assert!(!err.message.is_empty());
         }
+        let mut free = input();
+        free.price = "0.00".to_owned();
+        assert_eq!(
+            built(&free).unwrap_err().message,
+            "type a price above $0.00"
+        );
+    }
+
+    #[test]
+    fn a_rounded_price_is_said_in_the_product_forms_words() {
+        assert_eq!(saved_words("265.99"), "Purchase saved.");
+        assert_eq!(
+            saved_words("265.999"),
+            "Purchase saved. More than 2 decimals: rounded to $266.00."
+        );
     }
 
     #[test]
