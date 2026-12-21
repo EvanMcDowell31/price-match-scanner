@@ -178,7 +178,7 @@ After the first load, the shell, both wasm files and the policies are precached.
 2. It checks that `wasm-bindgen` and `wasm-bindgen-cli-support` have the same version in Cargo.lock (0.2.130). If they differ, it stops with a clear message instead of failing later on a schema mismatch.
 3. `wasm_bindgen_cli_support::Bindgen::new().input_path(p).web(true)?.typescript(false).generate(out)` runs for each module.
 4. Files are renamed with a content hash (sha2 0.11.3). `index.html`, `manifest.webmanifest`, `boot.js`, `decoder-worker.js` and `sw.js` are rendered from `web/` with the precache list, VERSION and the relay origin. It writes `.nojekyll`, plus a `404.html` that links back to `./`.
-5. It prints raw and gzip sizes and fails over budget: app wasm 700 KB gzip, decoder 450 KB gzip, both starting values.
+5. It prints raw and gzip sizes and fails over budget: app wasm 700 KB gzip, decoder 450 KB gzip, both starting values. The budgets hold only for the production build; a test build (`--features`) is measured but not held to them.
 6. `--wasm-opt` is optional. It uses the `wasm-opt` crate 0.133.0, which builds Binaryen with cmake (present at /opt/homebrew/bin/cmake). Use it only if the budgets fail.
 
 **Release profile:**

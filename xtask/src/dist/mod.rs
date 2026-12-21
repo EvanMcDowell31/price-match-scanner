@@ -158,7 +158,14 @@ fn dist(options: &Options) -> Result<()> {
     check::no_name_section(&site.files)?;
     write_site(&options.out, &site.files)?;
 
-    let sizes = check::sizes(&site.files);
+    let mut sizes = check::sizes(&site.files);
+    if !options.features.is_empty() {
+        // The budgets are for what a phone downloads. A test build carries
+        // fixtures and the fake clock, so it is measured but not held to them.
+        for size in &mut sizes {
+            size.budget = None;
+        }
+    }
     let features = if options.features.is_empty() {
         String::new()
     } else {
